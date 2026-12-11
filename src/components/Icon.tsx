@@ -1,3 +1,4 @@
+import { View } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 export type IconName =
@@ -36,9 +37,18 @@ export function Icon({ name, size = 20, color, strokeWidth = 2 }: IconProps) {
     fill: 'none',
   };
   return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" accessible={false}>
-      {renderGlyph(name, common)}
-    </Svg>
+    // Le prop di accessibilità stanno sulla View: react-native-svg sul web passa al <svg> del DOM
+    // le prop che non conosce (es. accessible={false} → warning di React).
+    <View
+      aria-hidden
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      pointerEvents="none"
+    >
+      <Svg width={size} height={size} viewBox="0 0 24 24">
+        {renderGlyph(name, common)}
+      </Svg>
+    </View>
   );
 }
 

@@ -60,30 +60,33 @@ export function CodeView({ number, format, size = 120, showNumber = true }: Code
 
   return (
     <View style={styles.container}>
-      {code.kind === 'linear' ? (
-        <Svg
-          width="100%"
-          height={size}
-          viewBox={`0 0 ${code.modules.length + LINEAR_QUIET * 2} 1`}
-          preserveAspectRatio="none"
-          accessibilityRole="image"
-          accessibilityLabel={label}
-          testID="code-linear"
-        >
-          <Path d={linearPath(code.modules)} fill={COLORS.codeInk} />
-        </Svg>
-      ) : (
-        <Svg
-          width={size}
-          height={size}
-          viewBox={`0 0 ${code.matrix.size + QR_QUIET * 2} ${code.matrix.size + QR_QUIET * 2}`}
-          accessibilityRole="image"
-          accessibilityLabel={label}
-          testID="code-qr"
-        >
-          <Path d={matrixPath(code.matrix.size, code.matrix.modules)} fill={COLORS.codeInk} />
-        </Svg>
-      )}
+      {/* Ruolo ed etichetta sulla View: sul web react-native-svg li passerebbe al DOM così come sono. */}
+      <View
+        accessible
+        accessibilityRole="image"
+        accessibilityLabel={label}
+        testID={code.kind === 'linear' ? 'code-linear' : 'code-qr'}
+        style={code.kind === 'linear' ? styles.linear : null}
+      >
+        {code.kind === 'linear' ? (
+          <Svg
+            width="100%"
+            height={size}
+            viewBox={`0 0 ${code.modules.length + LINEAR_QUIET * 2} 1`}
+            preserveAspectRatio="none"
+          >
+            <Path d={linearPath(code.modules)} fill={COLORS.codeInk} />
+          </Svg>
+        ) : (
+          <Svg
+            width={size}
+            height={size}
+            viewBox={`0 0 ${code.matrix.size + QR_QUIET * 2} ${code.matrix.size + QR_QUIET * 2}`}
+          >
+            <Path d={matrixPath(code.matrix.size, code.matrix.modules)} fill={COLORS.codeInk} />
+          </Svg>
+        )}
+      </View>
       {showNumber ? (
         <Text style={styles.number} selectable>
           {formatCardNumber(number)}
@@ -95,6 +98,7 @@ export function CodeView({ number, format, size = 120, showNumber = true }: Code
 
 const styles = StyleSheet.create({
   container: { width: '100%', alignItems: 'center', gap: SPACING.lg },
+  linear: { width: '100%' },
   number: {
     ...TYPOGRAPHY.code,
     color: COLORS.codeInk,
