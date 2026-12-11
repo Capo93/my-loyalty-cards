@@ -27,4 +27,4 @@ Rispetta la regola fissa che vieta commit diretti sui branch protetti, anche com
 - Solo commit locali: scartato perché il lavoro non sarebbe stato condiviso.
 
 ## Consequences
-Finché main non esiste non c'è una draft PR: il link resta da aggiungere nel report quando la PR verrà aperta.
+Aggiornamento del 2026-12-11: su richiesta esplicita della persona sono stati creati `main` e `develop` sul commit di bootstrap `8f2e074`, senza nuovi commit su quei branch. `develop` è il branch predefinito e la draft PR [#2](https://github.com/Capo93/my-loyalty-cards/pull/2) punta a `develop`.

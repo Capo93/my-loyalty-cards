@@ -15,7 +15,7 @@ Feature: [[GH-1-init-progetto]] · branch `feat/1-init-progetto` · issue [#1](h
 
 ## Summary
 
-Prima versione dell'app con Expo SDK 58 / React Native 0.88 in TypeScript strict: le 8 schermate della issue (consultazione e aggiunta in 2 passi) più la schermata Modifica, con dati persistiti in locale e codici generati in SVG. Tutti i controlli automatici passano. La resa visiva e le funzioni native (fotocamera, luminosità, alert) **non** sono ancora state verificate su un dispositivo. La draft PR non c'è ancora: `main` non esiste ([[GH-1-d1-repo-vuoto-solo-branch-feature]]).
+Prima versione dell'app con Expo SDK 58 / React Native 0.88 in TypeScript strict: le 8 schermate della issue (consultazione e aggiunta in 2 passi) più la schermata Modifica, con dati persistiti in locale e codici generati in SVG. Tutti i controlli automatici passano. La resa visiva e le funzioni native (fotocamera, luminosità, alert) **non** sono ancora state verificate su un dispositivo. Draft PR [#2](https://github.com/Capo93/my-loyalty-cards/pull/2) verso `develop`.
 
 ## Done
 
@@ -58,6 +58,7 @@ Follow-up emersi:
 - [ ] **Da decidere con una persona:** gift card con PIN o valore economico in `expo-secure-store` invece di AsyncStorage (CLAUDE.md riserva secure-store ai dati sensibili).
 - [ ] Spostare in `src/theme` gli ultimi valori di spaziatura ancora sparsi (es. `padding: 14` in BrandTile, `gap: 14` nel dettaglio brand, `height: 28` nelle etichette).
 - [ ] Ripristinare la luminosità anche quando l'app va in background con la sovraimpressione aperta.
+- [ ] Aggiornare `.claude/devkit.json` (oggi `base_branch: main`) se `develop` diventa il branch di integrazione, poi rigenerare AGENTS.md.
 - [ ] Rigenerare la sezione generata di AGENTS.md con lo script di setup del devkit (riporta ancora "verifica: nessuno configurato", [[GH-1-d6-comandi-di-verifica]]).
 - [ ] Un codice Aztec, Data Matrix o PDF417 scansionato viene mostrato come QR ([[codici-a-barre-e-qr]]): verificare in cassa o salvare la simbologia originale.
 - [ ] `supportsTablet: true` con orientamento solo verticale (default dello scaffold, sezione `ios` non toccata): verificare su iPad.
@@ -71,11 +72,11 @@ Follow-up emersi:
 
 ## Blocked
 
-- Draft PR: bloccata finché `main` non viene inizializzato da una persona ([[GH-1-d1-repo-vuoto-solo-branch-feature]]). Il branch è pubblicato su origin; la PR `feat/1-init-progetto → main` va aperta come draft dopo l'inizializzazione.
+none. Il blocco iniziale (`main` assente) è stato risolto su richiesta della persona: `main` e `develop` sono stati creati sul commit di bootstrap `8f2e074` e `develop` è il branch predefinito ([[GH-1-d1-repo-vuoto-solo-branch-feature]]).
 
 ## MR
 
-Nessuna, per ora (vedi Blocked). Branch: `feat/1-init-progetto`.
+Draft PR [#2](https://github.com/Capo93/my-loyalty-cards/pull/2): `feat/1-init-progetto` → `develop`.
 
 ## Related
 
