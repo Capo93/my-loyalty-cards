@@ -1,0 +1,30 @@
+import { buildCode, formatCardNumber, formatFromScannedType, scannedSymbologyLabel } from './code';
+
+describe('code', () => {
+  it('usa EAN-13 per numeri EAN validi, Code 128 per gli altri', () => {
+    expect(buildCode('4006381333931', 'barcode')).toMatchObject({
+      kind: 'linear',
+      symbology: 'EAN-13',
+    });
+    expect(buildCode('8012345674821', 'barcode')).toMatchObject({
+      kind: 'linear',
+      symbology: 'Code 128',
+    });
+    expect(buildCode('8012345674821', 'qr')).toMatchObject({ kind: 'matrix' });
+    expect(buildCode('', 'barcode')).toEqual({ kind: 'invalid' });
+    expect(buildCode('caffè', 'barcode')).toEqual({ kind: 'invalid' });
+  });
+
+  it('formatta il numero', () => {
+    expect(formatCardNumber('4006381333931')).toBe('4 006381 333931');
+    expect(formatCardNumber('12345678')).toBe('1234 5678');
+  });
+
+  it('interpreta i tipi rilevati in scansione', () => {
+    expect(scannedSymbologyLabel('ean13')).toBe('EAN-13');
+    expect(scannedSymbologyLabel('foo')).toBe('FOO');
+    expect(formatFromScannedType('qr')).toBe('qr');
+    expect(formatFromScannedType('datamatrix')).toBe('qr');
+    expect(formatFromScannedType('code128')).toBe('barcode');
+  });
+});
