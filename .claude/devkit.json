@@ -1,0 +1,66 @@
+{
+  "_doc": "Edit freely. Every key is explained in docs/devkit-json.md of wavelop-devkit (README: 'Guida ai settings').",
+  "_configured": true,
+  "forge": "github",
+  "base_branch": "main",
+  "integration_branch": "",
+  "release_branch_pattern": "",
+  "protected_branches": [
+    "main",
+    "master",
+    "develop",
+    "development",
+    "release/*"
+  ],
+  "branch_prefix": {
+    "feature": "feat/",
+    "fix": "fix/",
+    "hotfix": "hotfix/",
+    "remediation": "fix/review-"
+  },
+  "verify": {
+    "commands": [
+      "npx tsc --noEmit",
+      "npm run lint",
+      "npm test"
+    ]
+  },
+  "raw": {
+    "path": "raw"
+  },
+  "journal": {
+    "path": "tmp"
+  },
+  "wiki": {
+    "path": "docs/wiki",
+    "repo": "",
+    "format": "obsidian",
+    "actor": "claude-code/devkit-0.2",
+    "ticket_pattern": "[A-Z][A-Z0-9]+-\\d+"
+  },
+  "kb": {
+    "mode": "local",
+    "repo": "",
+    "branch": "main",
+    "path": "projects/workspace",
+    "local_path": "docs/kb",
+    "cache_dir": "~/.cache/wavelop-kb"
+  },
+  "review": {
+    "ai_reviewer_authors": [
+      "coderabbitai[bot]",
+      "copilot-pull-request-reviewer[bot]"
+    ],
+    "remediation_policy": "stacked"
+  },
+  "grill": {
+    "skill": "grill-me",
+    "mode": "auto"
+  },
+  "agents": {
+    "enabled": true,
+    "project": "L'app iOS raccoglie in un unico posto carte fedeltà, gift card e raccolte punti, mostrandone il codice (barcode o QR) alla cassa. Il mockup copre 8 schermate da 390×844 pt, divise in due flussi: consultazione e aggiunta di una nuova carta.",
+    "language": "it",
+    "extra_rules": []
+  }
+}

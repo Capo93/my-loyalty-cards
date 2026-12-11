@@ -1,0 +1,13 @@
+{
+  "enabledPlugins": {
+    "wavelop-devkit@wavelop": true
+  },
+  "extraKnownMarketplaces": {
+    "wavelop": {
+      "source": {
+        "source": "github",
+        "repo": "Wavelop/wavelop_agent-devkit"
+      }
+    }
+  }
+}
