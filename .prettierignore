@@ -1,0 +1,13 @@
+node_modules
+.expo
+dist
+tmp
+ios
+android
+.devcontainer
+.claude
+docs
+package-lock.json
+AGENTS.md
+CLAUDE.md
+skills-lock.json
