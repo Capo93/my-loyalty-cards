@@ -11,7 +11,7 @@ import { COLORS, RADII, SPACING, TYPOGRAPHY } from '@/theme';
 
 import { BrandTile } from '../components/BrandTile';
 import { useBrandSummaries } from '../hooks/useCardsData';
-import { useCardsStore } from '../store/useCardsStore';
+import { useStorageStatus } from '../store/useStorageStatus';
 import { countLabel, filterSummaries } from '../selectors';
 import type { BrandSummary } from '../types';
 
@@ -22,7 +22,7 @@ const isPlaceholder = (item: GridItem): item is { placeholder: true } => 'placeh
 export function HomeScreen() {
   const router = useRouter();
   const summaries = useBrandSummaries();
-  const hydrationError = useCardsStore((s) => s.hydrationError);
+  const storage = useStorageStatus();
   const [query, setQuery] = useState('');
 
   const cardCount = useMemo(() => summaries.reduce((n, s) => n + s.cards.length, 0), [summaries]);
@@ -77,10 +77,12 @@ export function HomeScreen() {
         />
       </View>
 
-      {hydrationError ? (
+      {storage.status !== 'ok' ? (
         <Text style={styles.warning} accessibilityRole="alert">
-          Non è stato possibile leggere tutte le carte salvate. Una copia dei dati è stata
-          conservata.
+          {storage.status === 'failed'
+            ? 'Non è stato possibile leggere le carte salvate.'
+            : 'Alcune carte salvate non erano leggibili e sono state escluse.'}
+          {storage.backupSaved ? ' Una copia dei dati originali è stata conservata.' : ''}
         </Text>
       ) : null}
 

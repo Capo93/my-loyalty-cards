@@ -1,14 +1,16 @@
+import { waitFor } from '@testing-library/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { SAMPLE_BRANDS } from '../catalog';
 import { makeCard, resetStore } from '../testUtils';
-import { CARDS_STORAGE_KEY, useCardsStore } from './useCardsStore';
+import { CARDS_BACKUP_KEY, CARDS_STORAGE_KEY, useCardsStore } from './useCardsStore';
+import { useStorageStatus } from './useStorageStatus';
 
 describe('useCardsStore', () => {
   beforeEach(async () => {
     await AsyncStorage.clear();
     resetStore();
-    useCardsStore.setState({ hydrationError: false });
+    useStorageStatus.setState({ status: 'ok', backupSaved: false });
   });
 
   it('aggiunge una carta a un brand esistente', () => {
@@ -67,7 +69,6 @@ describe('useCardsStore', () => {
   });
 
   it('scarta solo i record non validi e conserva gli altri', async () => {
-    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
     const valid = makeCard({ brandId: 'cinema-lux' });
     const orphan = makeCard({ brandId: 'sconosciuto' });
     const badAlias = { ...makeCard({ brandId: 'cinema-lux' }), alias: 'x'.repeat(40) };
@@ -89,20 +90,35 @@ describe('useCardsStore', () => {
     const state = useCardsStore.getState();
     expect(state.cards.map((c) => c.id)).toEqual([valid.id]);
     expect(state.brands).toHaveLength(SAMPLE_BRANDS.length);
-    expect(state.hydrationError).toBe(false);
-    const keys = await AsyncStorage.getAllKeys();
-    expect(keys.some((k) => k.startsWith(`${CARDS_STORAGE_KEY}/backup-`))).toBe(true);
-    warn.mockRestore();
+    expect(useStorageStatus.getState().status).toBe('partial');
+    await waitFor(() => expect(useStorageStatus.getState().backupSaved).toBe(true));
+    const backup = await AsyncStorage.getItem(CARDS_BACKUP_KEY);
+    expect(backup).toContain('SSSS');
+    // Lo stato ripulito viene riscritto: al prossimo avvio non c'è più nulla da scartare.
+    await waitFor(async () =>
+      expect(await AsyncStorage.getItem(CARDS_STORAGE_KEY)).not.toContain('SSSS'),
+    );
+    useStorageStatus.setState({ status: 'ok' });
+    await useCardsStore.persist.rehydrate();
+    expect(useStorageStatus.getState().status).toBe('ok');
+    expect(useCardsStore.getState().cards.map((c) => c.id)).toEqual([valid.id]);
   });
 
   it('con un blob illeggibile parte vuota, segnala l\u2019errore e conserva una copia', async () => {
     await AsyncStorage.setItem(CARDS_STORAGE_KEY, '{rotto');
     await useCardsStore.persist.rehydrate();
-    expect(useCardsStore.getState().hydrationError).toBe(true);
+    expect(useStorageStatus.getState().status).toBe('failed');
     expect(useCardsStore.getState().cards).toEqual([]);
-    await new Promise((r) => setTimeout(r, 0));
-    const keys = await AsyncStorage.getAllKeys();
-    expect(keys.some((k) => k.startsWith(`${CARDS_STORAGE_KEY}/backup-`))).toBe(true);
+    await waitFor(() => expect(useStorageStatus.getState().backupSaved).toBe(true));
+    expect(await AsyncStorage.getItem(CARDS_BACKUP_KEY)).toBe('{rotto');
+    // Il dato originale non viene sovrascritto finché l'utente non salva.
+    expect(await AsyncStorage.getItem(CARDS_STORAGE_KEY)).toBe('{rotto');
+  });
+
+  it('al primo avvio (storage vuoto) non segnala errori né crea backup', async () => {
+    await useCardsStore.persist.rehydrate();
+    expect(useStorageStatus.getState().status).toBe('ok');
+    expect(await AsyncStorage.getItem(CARDS_BACKUP_KEY)).toBeNull();
   });
 
   it('non salva dati che non saprebbe rileggere', () => {

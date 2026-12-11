@@ -14,12 +14,11 @@ import {
   persistedEnvelopeSchema,
 } from '../schemas';
 import type { Brand, CardPatch, LoyaltyCard, NewCardInput } from '../types';
+import { useStorageStatus } from './useStorageStatus';
 
 interface CardsState {
   brands: Brand[];
   cards: LoyaltyCard[];
-  /** true se la lettura dello storage è fallita: l'app parte vuota e lo segnala. */
-  hydrationError: boolean;
   /** Salva una carta; se il brand è nuovo lo crea. Restituisce la carta creata. */
   addCard: (input: NewCardInput) => LoyaltyCard;
   updateCard: (id: string, patch: CardPatch) => void;
@@ -31,17 +30,25 @@ export const CARDS_STORAGE_KEY = 'my-loyalty-cards/cards';
 const initialData = {
   brands: [...SAMPLE_BRANDS],
   cards: [] as LoyaltyCard[],
-  hydrationError: false,
 };
 
-/** Copia il dato illeggibile su una chiave di backup prima che un salvataggio lo sovrascriva. */
-function backupUnreadableData() {
-  storage
-    .getItem(CARDS_STORAGE_KEY)
-    .then((raw) =>
-      raw ? storage.setItem(`${CARDS_STORAGE_KEY}/backup-${Date.now()}`, raw) : undefined,
-    )
-    .catch(() => undefined);
+export const CARDS_BACKUP_KEY = `${CARDS_STORAGE_KEY}/backup`;
+
+/**
+ * Copia il dato grezzo su un'unica chiave di backup, solo se non ne esiste già una:
+ * la prima copia (la più completa) non viene mai sovrascritta.
+ */
+async function backupRawData(): Promise<boolean> {
+  try {
+    const raw = await storage.getItem(CARDS_STORAGE_KEY);
+    if (!raw) return false;
+    if ((await storage.getItem(CARDS_BACKUP_KEY)) === null) {
+      await storage.setItem(CARDS_BACKUP_KEY, raw);
+    }
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /** Valida record per record: un elemento non valido viene scartato senza perdere gli altri. */
@@ -121,29 +128,35 @@ export const useCardsStore = create<CardsState>()(
       partialize: ({ brands, cards }) => ({ brands, cards }),
       // I dati letti dallo storage sono esterni: si validano prima di usarli.
       merge: (persisted, current) => {
+        // Primo avvio: nessun dato salvato, niente da segnalare.
+        if (persisted === undefined || persisted === null) return current;
         const envelope = persistedEnvelopeSchema.safeParse(persisted);
         if (!envelope.success) {
-          backupUnreadableData();
-          return { ...current, hydrationError: true };
+          useStorageStatus.setState({ status: 'failed' });
+          backupRawData().then((saved) => useStorageStatus.setState({ backupSaved: saved }));
+          return current;
         }
         const brands = validItems(envelope.data.brands, brandSchema);
         const known = new Set(brands.valid.map((b) => b.id));
         const cards = validItems(envelope.data.cards, cardSchema);
         const kept = cards.valid.filter((c) => known.has(c.brandId));
         if (brands.dropped > 0 || kept.length < envelope.data.cards.length) {
-          console.warn(
-            `Carte: scartati ${brands.dropped} brand e ${envelope.data.cards.length - kept.length} carte non validi`,
-          );
-          backupUnreadableData();
+          useStorageStatus.setState({ status: 'partial' });
+          // Dopo il backup si riscrive lo stato ripulito, così lo scarto non si ripete a ogni avvio.
+          backupRawData().then((saved) => {
+            useStorageStatus.setState({ backupSaved: saved });
+            if (saved) useCardsStore.setState({});
+          });
         }
         const missingSamples = SAMPLE_BRANDS.filter((b) => !known.has(b.id));
         return { ...current, brands: [...brands.valid, ...missingSamples], cards: kept };
       },
       // Lettura fallita (JSON corrotto, storage non accessibile): l'app non deve restare sulla splash.
+      // Non si chiama useCardsStore.setState qui: scriverebbe subito sullo storage.
       onRehydrateStorage: () => (_state, error) => {
         if (error) {
-          backupUnreadableData();
-          useCardsStore.setState({ hydrationError: true });
+          useStorageStatus.setState({ status: 'failed' });
+          backupRawData().then((saved) => useStorageStatus.setState({ backupSaved: saved }));
         }
       },
     },

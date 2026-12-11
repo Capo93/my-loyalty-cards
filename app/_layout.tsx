@@ -13,6 +13,7 @@ import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useCardsStore } from '@/features/cards/store/useCardsStore';
+import { useStorageStatus } from '@/features/cards/store/useStorageStatus';
 import { useStoreHydrated } from '@/hooks/useStoreHydrated';
 import { COLORS } from '@/theme';
 
@@ -27,9 +28,9 @@ export default function RootLayout() {
     PlusJakartaSans_800ExtraBold,
   });
   const hydrated = useStoreHydrated(useCardsStore.persist);
-  const hydrationError = useCardsStore((s) => s.hydrationError);
+  const storageFailed = useStorageStatus((s) => s.status === 'failed');
   // Se il font non si carica si prosegue con quello di sistema.
-  const ready = (fontsLoaded || fontError !== null) && (hydrated || hydrationError);
+  const ready = (fontsLoaded || fontError !== null) && (hydrated || storageFailed);
 
   useEffect(() => {
     if (ready) SplashScreen.hideAsync().catch(() => undefined);

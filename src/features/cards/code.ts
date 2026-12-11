@@ -5,7 +5,7 @@ import { groupDigits } from '@/utils/text';
 
 import type { CodeFormat } from './types';
 
-/** Oltre questa lunghezza un barcode lineare diventa troppo fitto per la cassa: si usa il QR. */
+/** Oltre questa lunghezza un barcode lineare diventa troppo fitto per la cassa. */
 export const MAX_LINEAR_LENGTH = 40;
 
 export type RenderableCode =
@@ -18,11 +18,13 @@ export function buildCode(number: string, format: CodeFormat): RenderableCode {
   const value = number.trim();
   if (value.length === 0) return { kind: 'invalid' };
   try {
-    if (format === 'qr') return { kind: 'matrix', symbology: 'QR code', matrix: encodeQr(value) };
+    // Un barcode oltre MAX_LINEAR_LENGTH sarebbe illeggibile in cassa: si mostra come QR.
+    if (format === 'qr' || value.length > MAX_LINEAR_LENGTH) {
+      return { kind: 'matrix', symbology: 'QR code', matrix: encodeQr(value) };
+    }
     if (isValidEan13(value)) {
       return { kind: 'linear', symbology: 'EAN-13', modules: encodeEan13(value) };
     }
-    if (value.length > MAX_LINEAR_LENGTH) return { kind: 'invalid' };
     if (isCode128Encodable(value)) {
       return { kind: 'linear', symbology: 'Code 128', modules: encodeCode128(value) };
     }
@@ -60,7 +62,11 @@ export function scannedSymbologyLabel(type: string): string {
   return labels[type] ?? type.toUpperCase();
 }
 
-/** Formati bidimensionali: si salvano come QR, gli altri come barcode lineare. */
-export function formatFromScannedType(type: string): CodeFormat {
-  return ['qr', 'aztec', 'datamatrix', 'pdf417'].includes(type) ? 'qr' : 'barcode';
+/**
+ * Formato da salvare per un codice scansionato: i 2D si salvano come QR, i lineari come barcode,
+ * a meno che siano troppo lunghi per restare leggibili.
+ */
+export function formatFromScan(type: string, data: string): CodeFormat {
+  if (['qr', 'aztec', 'datamatrix', 'pdf417'].includes(type)) return 'qr';
+  return data.trim().length > MAX_LINEAR_LENGTH ? 'qr' : 'barcode';
 }

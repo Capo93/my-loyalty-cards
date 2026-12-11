@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { monogram } from '@/utils/text';
 
 import { BRAND_SWATCHES, findSwatch } from './catalog';
-import { aliasSchema } from './schemas';
+import { aliasSchema, brandNameSchema } from './schemas';
 import type { Brand, BrandChoice } from './types';
 
 /** Parametri di rotta tra passo 1 e passo 2: il brand nuovo si crea solo al salvataggio. */
@@ -13,7 +13,7 @@ export type DraftParams =
 const draftSchema = z.union([
   z.object({ brandId: z.string().min(1), alias: aliasSchema.default('') }),
   z.object({
-    brandName: z.string().trim().min(1),
+    brandName: brandNameSchema,
     swatch: z.enum(BRAND_SWATCHES.map((s) => s.key) as [string, ...string[]]),
     alias: aliasSchema.default(''),
   }),

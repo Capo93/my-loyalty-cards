@@ -17,7 +17,7 @@ import { COLORS, SPACING, TYPOGRAPHY } from '@/theme';
 import { ManualEntryLink } from '../components/ManualEntryLink';
 import { ScanResultSheet } from '../components/ScanResultSheet';
 import { Viewfinder } from '../components/Viewfinder';
-import { formatCardNumber, formatFromScannedType, scannedSymbologyLabel } from '../code';
+import { formatCardNumber, formatFromScan, scannedSymbologyLabel } from '../code';
 import { draftToParams, parseDraftParams } from '../draft';
 import { useSaveCard } from '../hooks/useSaveCard';
 import { cardNumberSchema } from '../schemas';
@@ -156,7 +156,7 @@ export function ScanScreen() {
               onRetry={() => setScan({ status: 'scanning' })}
               onSave={() => {
                 if (scan.status === 'found')
-                  save(scan.result.data.trim(), formatFromScannedType(scan.result.type));
+                  save(scan.result.data.trim(), formatFromScan(scan.result.type, scan.result.data));
               }}
             />
           ) : null}

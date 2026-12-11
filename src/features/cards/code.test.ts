@@ -1,4 +1,4 @@
-import { buildCode, formatCardNumber, formatFromScannedType, scannedSymbologyLabel } from './code';
+import { buildCode, formatCardNumber, formatFromScan, scannedSymbologyLabel } from './code';
 
 describe('code', () => {
   it('usa EAN-13 per numeri EAN validi, Code 128 per gli altri', () => {
@@ -13,7 +13,7 @@ describe('code', () => {
     expect(buildCode('8012345674821', 'qr')).toMatchObject({ kind: 'matrix' });
     expect(buildCode('', 'barcode')).toEqual({ kind: 'invalid' });
     expect(buildCode('caffè', 'barcode')).toEqual({ kind: 'invalid' });
-    expect(buildCode('1'.repeat(41), 'barcode')).toEqual({ kind: 'invalid' });
+    expect(buildCode('1'.repeat(41), 'barcode')).toMatchObject({ kind: 'matrix' });
     expect(buildCode('1'.repeat(41), 'qr')).toMatchObject({ kind: 'matrix' });
   });
 
@@ -25,8 +25,9 @@ describe('code', () => {
   it('interpreta i tipi rilevati in scansione', () => {
     expect(scannedSymbologyLabel('ean13')).toBe('EAN-13');
     expect(scannedSymbologyLabel('foo')).toBe('FOO');
-    expect(formatFromScannedType('qr')).toBe('qr');
-    expect(formatFromScannedType('datamatrix')).toBe('qr');
-    expect(formatFromScannedType('code128')).toBe('barcode');
+    expect(formatFromScan('qr', '1')).toBe('qr');
+    expect(formatFromScan('datamatrix', '1')).toBe('qr');
+    expect(formatFromScan('code128', '12345')).toBe('barcode');
+    expect(formatFromScan('code128', 'A'.repeat(41))).toBe('qr');
   });
 });
