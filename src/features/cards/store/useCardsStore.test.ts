@@ -8,6 +8,7 @@ describe('useCardsStore', () => {
   beforeEach(async () => {
     await AsyncStorage.clear();
     resetStore();
+    useCardsStore.setState({ hydrationError: false });
   });
 
   it('aggiunge una carta a un brand esistente', () => {
@@ -65,24 +66,60 @@ describe('useCardsStore', () => {
     expect(useCardsStore.getState().cards).toHaveLength(0);
   });
 
-  it('valida i dati persistiti e scarta quelli corrotti', async () => {
+  it('scarta solo i record non validi e conserva gli altri', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
     const valid = makeCard({ brandId: 'cinema-lux' });
     const orphan = makeCard({ brandId: 'sconosciuto' });
+    const badAlias = { ...makeCard({ brandId: 'cinema-lux' }), alias: 'x'.repeat(40) };
+    const badBrand = {
+      id: 'b',
+      name: 'ßß',
+      monogram: 'SSSS',
+      color: '#000000',
+      onColor: '#FFFFFF',
+    };
     await AsyncStorage.setItem(
       CARDS_STORAGE_KEY,
-      JSON.stringify({ state: { brands: [SAMPLE_BRANDS[6]], cards: [valid, orphan] }, version: 1 }),
+      JSON.stringify({
+        state: { brands: [SAMPLE_BRANDS[6], badBrand], cards: [valid, orphan, badAlias] },
+        version: 1,
+      }),
     );
     await useCardsStore.persist.rehydrate();
     const state = useCardsStore.getState();
     expect(state.cards.map((c) => c.id)).toEqual([valid.id]);
     expect(state.brands).toHaveLength(SAMPLE_BRANDS.length);
+    expect(state.hydrationError).toBe(false);
+    const keys = await AsyncStorage.getAllKeys();
+    expect(keys.some((k) => k.startsWith(`${CARDS_STORAGE_KEY}/backup-`))).toBe(true);
+    warn.mockRestore();
+  });
 
-    await AsyncStorage.setItem(
-      CARDS_STORAGE_KEY,
-      JSON.stringify({ state: { cards: 'rotto' }, version: 1 }),
-    );
-    resetStore();
+  it('con un blob illeggibile parte vuota, segnala l\u2019errore e conserva una copia', async () => {
+    await AsyncStorage.setItem(CARDS_STORAGE_KEY, '{rotto');
     await useCardsStore.persist.rehydrate();
+    expect(useCardsStore.getState().hydrationError).toBe(true);
     expect(useCardsStore.getState().cards).toEqual([]);
+    await new Promise((r) => setTimeout(r, 0));
+    const keys = await AsyncStorage.getAllKeys();
+    expect(keys.some((k) => k.startsWith(`${CARDS_STORAGE_KEY}/backup-`))).toBe(true);
+  });
+
+  it('non salva dati che non saprebbe rileggere', () => {
+    const card = useCardsStore.getState().addCard({
+      brand: { kind: 'new', name: 'ßß', swatchKey: 'rosa' },
+      alias: '',
+      number: '1234',
+      format: 'barcode',
+    });
+    expect(useCardsStore.getState().brands.find((b) => b.id === card.brandId)?.monogram).toBe('SS');
+    expect(() =>
+      useCardsStore.getState().addCard({
+        brand: { kind: 'existing', brandId: 'cinema-lux' },
+        alias: 'x'.repeat(40),
+        number: '1234',
+        format: 'barcode',
+      }),
+    ).toThrow();
   });
 });

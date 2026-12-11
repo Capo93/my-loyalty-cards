@@ -50,13 +50,15 @@ export function CardOverlayScreen() {
     [router],
   );
 
-  const onScrollEnd = useCallback(
+  // onScroll e non onMomentumScrollEnd: react-native-web non emette il secondo,
+  // e su iOS non scatta se si rilascia il dito senza velocità.
+  const onScroll = useCallback(
     (e: NativeSyntheticEvent<NativeScrollEvent>) => {
       const page = Math.round(e.nativeEvent.contentOffset.x / width);
       const next = cards[page];
-      if (next) setCurrentId(next.id);
+      if (next && next.id !== currentId) setCurrentId(next.id);
     },
-    [cards, width],
+    [cards, currentId, width],
   );
 
   const onDelete = useCallback(async () => {
@@ -131,7 +133,9 @@ export function CardOverlayScreen() {
           showsHorizontalScrollIndicator={false}
           initialScrollIndex={index}
           getItemLayout={getItemLayout}
-          onMomentumScrollEnd={onScrollEnd}
+          onScroll={onScroll}
+          scrollEventThrottle={16}
+          testID="card-pager"
           style={styles.list}
         />
       </View>

@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
+import { Dimensions } from 'react-native';
 
 import { confirm } from '@/services/confirm';
 
@@ -51,5 +52,36 @@ describe('Carta in sovraimpressione', () => {
     resetStore([first, makeCard({ brandId: 'mercato-verde' })]);
     await renderRouter(TEST_ROUTES, { initialUrl: `/card/${first.id}` });
     expect(screen.getByLabelText('Carta 1 di 2. Scorri per le altre carte')).toBeOnTheScreen();
+  });
+
+  it('dopo lo scorrimento Elimina agisce sulla carta visibile e la pagina resta coerente', async () => {
+    const [a, b, c] = [
+      makeCard({ brandId: 'mercato-verde', alias: 'A' }),
+      makeCard({ brandId: 'mercato-verde', alias: 'B' }),
+      makeCard({ brandId: 'mercato-verde', alias: 'C' }),
+    ];
+    resetStore([a, b, c]);
+    mockConfirm.mockResolvedValue(true);
+    await renderRouter(TEST_ROUTES, { initialUrl: `/card/${a.id}` });
+    const list = screen.getByTestId('card-pager');
+    const width = Dimensions.get('window').width;
+    await fireEvent.scroll(list, { nativeEvent: { contentOffset: { x: width, y: 0 } } });
+    expect(screen.getByLabelText('Carta 2 di 3. Scorri per le altre carte')).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Elimina' }));
+    await waitFor(() =>
+      expect(useCardsStore.getState().cards.map((x) => x.alias)).toEqual(['A', 'C']),
+    );
+    expect(mockConfirm).toHaveBeenCalledWith(
+      expect.objectContaining({ message: expect.stringContaining('B') }),
+    );
+    expect(
+      await screen.findByLabelText('Carta 2 di 2. Scorri per le altre carte'),
+    ).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Elimina' }));
+    await waitFor(() => expect(useCardsStore.getState().cards.map((x) => x.alias)).toEqual(['A']));
+    await waitFor(() => expect(screen.queryByLabelText(/Scorri per le altre carte/)).toBeNull());
+    expect(screen.getByText('A')).toBeOnTheScreen();
   });
 });

@@ -6,16 +6,17 @@ export function monogram(name: string): string {
     .filter((w) => /[\p{L}\p{N}]/u.test(w));
   if (words.length === 0) return '?';
   const letters = (w: string) => Array.from(w.replace(/[^\p{L}\p{N}]/gu, ''));
-  if (words.length === 1)
-    return letters(words[0] ?? '')
-      .slice(0, 2)
-      .join('')
-      .toUpperCase();
-  return words
-    .slice(0, 2)
-    .map((w) => letters(w)[0] ?? '')
-    .join('')
-    .toUpperCase();
+  const raw =
+    words.length === 1
+      ? letters(words[0] ?? '')
+          .slice(0, 2)
+          .join('')
+      : words
+          .slice(0, 2)
+          .map((w) => letters(w)[0] ?? '')
+          .join('');
+  // toUpperCase può espandere un carattere ("ß" → "SS"): si tronca dopo.
+  return Array.from(raw.toUpperCase()).slice(0, 2).join('');
 }
 
 /** Confronto per la ricerca: minuscole e senza accenti. */

@@ -5,6 +5,9 @@ import { groupDigits } from '@/utils/text';
 
 import type { CodeFormat } from './types';
 
+/** Oltre questa lunghezza un barcode lineare diventa troppo fitto per la cassa: si usa il QR. */
+export const MAX_LINEAR_LENGTH = 40;
+
 export type RenderableCode =
   | { kind: 'linear'; symbology: 'EAN-13' | 'Code 128'; modules: boolean[] }
   | { kind: 'matrix'; symbology: 'QR code'; matrix: QrMatrix }
@@ -19,6 +22,7 @@ export function buildCode(number: string, format: CodeFormat): RenderableCode {
     if (isValidEan13(value)) {
       return { kind: 'linear', symbology: 'EAN-13', modules: encodeEan13(value) };
     }
+    if (value.length > MAX_LINEAR_LENGTH) return { kind: 'invalid' };
     if (isCode128Encodable(value)) {
       return { kind: 'linear', symbology: 'Code 128', modules: encodeCode128(value) };
     }

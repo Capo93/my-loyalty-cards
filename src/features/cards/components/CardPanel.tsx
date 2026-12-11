@@ -34,7 +34,7 @@ export function CardPanel({ card, brand, onClose }: CardPanelProps) {
           icon="close"
           accessibilityLabel="Chiudi"
           onPress={onClose}
-          backgroundColor={mixColors(brand.color, '#FFFFFF', 0.3)}
+          backgroundColor={mixColors(brand.color, COLORS.white, 0.3)}
           iconColor={brand.onColor}
         />
       </View>

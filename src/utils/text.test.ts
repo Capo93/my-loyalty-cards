@@ -6,6 +6,8 @@ describe('text', () => {
     expect(monogram('Caffè Bruno Bar')).toBe('CB');
     expect(monogram('iris')).toBe('IR');
     expect(monogram('  ')).toBe('?');
+    expect(monogram('ßß')).toBe('SS');
+    expect(monogram('ﬁ ﬂ')).toHaveLength(2);
   });
 
   it('normalizza per la ricerca (accenti e maiuscole)', () => {

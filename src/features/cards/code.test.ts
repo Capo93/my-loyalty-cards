@@ -13,6 +13,8 @@ describe('code', () => {
     expect(buildCode('8012345674821', 'qr')).toMatchObject({ kind: 'matrix' });
     expect(buildCode('', 'barcode')).toEqual({ kind: 'invalid' });
     expect(buildCode('caffè', 'barcode')).toEqual({ kind: 'invalid' });
+    expect(buildCode('1'.repeat(41), 'barcode')).toEqual({ kind: 'invalid' });
+    expect(buildCode('1'.repeat(41), 'qr')).toMatchObject({ kind: 'matrix' });
   });
 
   it('formatta il numero', () => {

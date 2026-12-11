@@ -12,9 +12,12 @@ import { COLORS, RADII, SPACING, TYPOGRAPHY } from '@/theme';
 import { CardPreview } from '../components/CardPreview';
 import { CodeView } from '../components/CodeView';
 import { FormatToggle } from '../components/FormatToggle';
+import { MAX_LINEAR_LENGTH } from '../code';
 import { aliasSchema, cardNumberSchema, firstError } from '../schemas';
 import { useCardsStore } from '../store/useCardsStore';
 import type { Brand, LoyaltyCard } from '../types';
+
+const LONG_BARCODE_ERROR = `Un barcode può avere al massimo ${MAX_LINEAR_LENGTH} caratteri: usa il QR code`;
 
 /** Form di modifica: alias, numero e formato. Il brand resta fisso. */
 export function EditCardForm({ card, brand }: { card: LoyaltyCard; brand: Brand }) {
@@ -30,19 +33,22 @@ export function EditCardForm({ card, brand }: { card: LoyaltyCard; brand: Brand 
   const onSave = () => {
     const a = aliasSchema.safeParse(alias);
     const n = cardNumberSchema.safeParse(number);
+    const tooLong = n.success && format === 'barcode' && n.data.length > MAX_LINEAR_LENGTH;
     setAliasError(firstError(a));
-    setNumberError(firstError(n));
-    if (!a.success || !n.success) return;
+    setNumberError(tooLong ? LONG_BARCODE_ERROR : firstError(n));
+    if (!a.success || !n.success || tooLong) return;
     updateCard(card.id, { alias: a.data, number: n.data, format });
     router.back();
   };
 
-  const validNumber = cardNumberSchema.safeParse(number).success;
+  const validNumber =
+    cardNumberSchema.safeParse(number).success &&
+    !(format === 'barcode' && number.trim().length > MAX_LINEAR_LENGTH);
 
   return (
     <Screen
       scroll
-      gap={18}
+      gap={SPACING.xlPlus}
       footer={<Button label="Salva modifiche" icon="check" onPress={onSave} />}
     >
       <TopBar

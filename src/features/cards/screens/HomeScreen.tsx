@@ -7,10 +7,11 @@ import { EmptyState } from '@/components/EmptyState';
 import { IconButton } from '@/components/IconButton';
 import { Screen } from '@/components/Screen';
 import { SearchField } from '@/components/SearchField';
-import { COLORS, SPACING, TYPOGRAPHY } from '@/theme';
+import { COLORS, RADII, SPACING, TYPOGRAPHY } from '@/theme';
 
 import { BrandTile } from '../components/BrandTile';
 import { useBrandSummaries } from '../hooks/useCardsData';
+import { useCardsStore } from '../store/useCardsStore';
 import { countLabel, filterSummaries } from '../selectors';
 import type { BrandSummary } from '../types';
 
@@ -21,6 +22,7 @@ const isPlaceholder = (item: GridItem): item is { placeholder: true } => 'placeh
 export function HomeScreen() {
   const router = useRouter();
   const summaries = useBrandSummaries();
+  const hydrationError = useCardsStore((s) => s.hydrationError);
   const [query, setQuery] = useState('');
 
   const cardCount = useMemo(() => summaries.reduce((n, s) => n + s.cards.length, 0), [summaries]);
@@ -75,6 +77,13 @@ export function HomeScreen() {
         />
       </View>
 
+      {hydrationError ? (
+        <Text style={styles.warning} accessibilityRole="alert">
+          Non è stato possibile leggere tutte le carte salvate. Una copia dei dati è stata
+          conservata.
+        </Text>
+      ) : null}
+
       {hasCards ? (
         <>
           <SearchField
@@ -121,4 +130,11 @@ const styles = StyleSheet.create({
   grid: { gap: SPACING.lg, paddingTop: SPACING.xs, paddingBottom: SPACING.xxxl },
   row: { gap: SPACING.lg },
   cell: { flex: 1 },
+  warning: {
+    ...TYPOGRAPHY.captionSemiBold,
+    color: COLORS.danger,
+    backgroundColor: COLORS.dangerSoft,
+    padding: SPACING.lg,
+    borderRadius: RADII.md,
+  },
 });

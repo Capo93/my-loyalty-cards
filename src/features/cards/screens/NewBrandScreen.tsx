@@ -47,7 +47,7 @@ export function NewBrandScreen() {
   };
 
   return (
-    <Screen scroll gap={18} footer={<Step1Buttons onNext={next} />}>
+    <Screen scroll gap={SPACING.xlPlus} footer={<Step1Buttons onNext={next} />}>
       <TopBar
         left={
           <IconButton icon="back" accessibilityLabel="Indietro" onPress={() => router.back()} />

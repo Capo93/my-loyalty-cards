@@ -44,7 +44,7 @@ export function ManualEntryScreen() {
   return (
     <Screen
       scroll
-      gap={18}
+      gap={SPACING.xlPlus}
       footer={<Button label="Salva carta" icon="check" onPress={onSave} testID="save-card" />}
     >
       <TopBar

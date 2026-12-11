@@ -42,19 +42,17 @@ export const brandNameSchema = z
 export const cardSchema = z.object({
   id: z.string().min(1),
   brandId: z.string().min(1),
-  alias: z.string().max(30),
+  alias: aliasSchema,
   number: cardNumberSchema,
   format: codeFormatSchema,
   createdAt: z.string(),
 });
 
-/** Stato persistito: validato al confine (AsyncStorage). */
-export const persistedCardsSchema = z.object({
-  brands: z.array(brandSchema),
-  cards: z.array(cardSchema),
+/** Involucro dello stato persistito: i singoli record si validano uno per uno (vedi lo store). */
+export const persistedEnvelopeSchema = z.object({
+  brands: z.array(z.unknown()),
+  cards: z.array(z.unknown()),
 });
-
-export type PersistedCards = z.infer<typeof persistedCardsSchema>;
 
 /** Primo messaggio d'errore, da mostrare sotto il campo. */
 export function firstError(result: z.ZodSafeParseResult<unknown>): string | undefined {

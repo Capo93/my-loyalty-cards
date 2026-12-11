@@ -1,3 +1,4 @@
+const WHITE = '#FFFFFF';
 const HEX = /^#([0-9a-f]{6})$/i;
 
 function toRgb(hex: string): [number, number, number] {
@@ -28,5 +29,5 @@ export function mixColors(from: string, to: string, amount: number): string {
  * depth 0 = carta davanti (colore pieno); le carte dietro schiariscono progressivamente.
  */
 export function stackTone(color: string, depth: number): string {
-  return mixColors(color, '#FFFFFF', Math.min(depth * 0.12, 0.36));
+  return mixColors(color, WHITE, Math.min(depth * 0.12, 0.36));
 }

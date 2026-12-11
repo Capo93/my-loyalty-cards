@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { COLORS, RADII, SPACING, TYPOGRAPHY } from '@/theme';
+import { COLORS, RADII, SIZES, SPACING, TYPOGRAPHY } from '@/theme';
 
 import { formatLabel } from '../code';
 import type { CodeFormat } from '../types';
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
   },
   option: {
     flex: 1,
-    minHeight: 40,
+    minHeight: SIZES.touch,
     borderRadius: 11,
     alignItems: 'center',
     justifyContent: 'center',

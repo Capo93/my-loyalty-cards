@@ -27,8 +27,9 @@ export default function RootLayout() {
     PlusJakartaSans_800ExtraBold,
   });
   const hydrated = useStoreHydrated(useCardsStore.persist);
+  const hydrationError = useCardsStore((s) => s.hydrationError);
   // Se il font non si carica si prosegue con quello di sistema.
-  const ready = (fontsLoaded || fontError !== null) && hydrated;
+  const ready = (fontsLoaded || fontError !== null) && (hydrated || hydrationError);
 
   useEffect(() => {
     if (ready) SplashScreen.hideAsync().catch(() => undefined);

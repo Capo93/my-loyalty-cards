@@ -6,6 +6,7 @@ export const SPACING = {
   md: 10,
   lg: 12,
   xl: 16,
+  xlPlus: 18,
   xxl: 20,
   xxxl: 24,
   screenTop: 16,

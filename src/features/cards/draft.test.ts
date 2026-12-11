@@ -18,6 +18,7 @@ describe('draft', () => {
   it('rifiuta parametri incompleti o non validi', () => {
     expect(parseDraftParams({})).toBeNull();
     expect(parseDraftParams({ brandName: 'X', swatch: 'viola' })).toBeNull();
+    expect(parseDraftParams({ brandId: 'cinema-lux', alias: 'x'.repeat(40) })).toBeNull();
   });
 
   it('risolve il brand da mostrare', () => {
