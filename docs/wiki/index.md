@@ -1,0 +1,30 @@
+---
+title: Wiki — my-loyalty-cards
+type: index
+description: Catalogo della wiki del progetto my-loyalty-cards.
+---
+
+# Wiki — my-loyalty-cards
+
+Tutte le pagine sono `status: draft`: generate da un agente e in attesa di revisione umana. Storico: [[log]].
+
+## Architecture
+- [[architettura-app]]: struttura dell'app, rotte, dati e persistenza.
+- [[codici-a-barre-e-qr]]: scelta e disegno della simbologia, scansione.
+
+## Conventions
+- [[convenzioni-codice]]: convenzioni applicate nel codice (struttura, stile, piattaforme, test).
+
+## Decisions
+- [[GH-1-d1-repo-vuoto-solo-branch-feature]]
+- [[GH-1-d2-stack-e-dipendenze]]
+- [[GH-1-d3-scope-punti-aperti]]
+- [[GH-1-d4-kb-locale-non-verificata]]
+- [[GH-1-d5-nessun-feature-flag]]
+- [[GH-1-d6-comandi-di-verifica]]
+
+## Features
+- [[GH-1-init-progetto]]: prima versione dell'app ([[implementation-report]]).
+
+## Knowledge base del team
+La KB locale è in `docs/kb` (formato OKF, contenuti non verificati, [[GH-1-d4-kb-locale-non-verificata]]).

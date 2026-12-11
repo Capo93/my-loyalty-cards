@@ -1,0 +1,70 @@
+---
+title: Architettura dell'app
+type: architecture
+status: draft
+sources: [GH-1]
+created: 2026-12-11
+updated: 2026-12-11
+tags: [architettura, expo, react-native]
+description: Struttura dell'app carte fedeltà (Expo SDK 58, Expo Router, zustand), flussi di navigazione e confini tra rotte, feature e servizi.
+---
+
+# Architettura dell'app
+
+App React Native gestita con Expo, nata con [[GH-1-init-progetto]]. Si sviluppa e si prova sul web; il target finale è iOS (vedi [[convenzioni-codice]]).
+
+## Stack
+
+| Area | Scelta | Dove |
+| --- | --- | --- |
+| Runtime | Expo SDK 58, React Native 0.88, React 19.3, TypeScript 6 strict | `package.json`, `tsconfig.json` |
+| Navigazione | Expo Router (stack, modali full screen) | `app/` |
+| Stato | zustand + `persist` su AsyncStorage, validato con zod | `src/features/cards/store/useCardsStore.ts` |
+| Codici | EAN-13 e Code 128 in TypeScript, QR con `qrcode`, resi con `react-native-svg` | `src/utils/`, `src/features/cards/components/CodeView.tsx` |
+| Fotocamera | `expo-camera` (CameraView con scansione, funziona anche sul web) | `src/features/cards/screens/ScanScreen.tsx` |
+| Luminosità | `expo-brightness` dietro `src/services/brightness.ts`, stub `.web.ts` | `src/hooks/useScreenBrightness.ts` |
+| Font | Plus Jakarta Sans 400–800 da `@expo-google-fonts` | `app/_layout.tsx`, `src/theme/typography.ts` |
+| Test | jest-expo, Testing Library 14, `expo-router/testing-library` | `*.test.ts(x)` accanto al codice |
+
+Le motivazioni sono in [[GH-1-d2-stack-e-dipendenze]]. Non c'è un backend: i dati restano sul dispositivo, quindi TanStack Query non serve.
+
+## Livelli
+
+- `app/`: solo rotte. Ogni file esporta una schermata di `src/features/cards/screens`. `_layout.tsx` carica i font, attende la reidratazione dello store e poi nasconde lo splash.
+- `src/features/cards/`: dominio (tipi, schemi zod, catalogo brand, selettori, scelta della simbologia), store, hook, componenti e schermate.
+- `src/components/`: UI condivisa (Button, IconButton 44×44, TextField, SearchField, Screen con safe area e tastiera, Slider accessibile, EmptyState).
+- `src/services/`: integrazioni di piattaforma con varianti `.web.ts` (luminosità, conferma con `window.confirm`, storage).
+- `src/theme/`: design token della issue. Nessun colore o misura sparso nei componenti.
+- `src/utils/`: funzioni pure (encoder, colori, testo).
+
+## Rotte
+
+| Rotta | Schermata (issue #1) | Presentazione |
+| --- | --- | --- |
+| `/` | Home, lista carte | stack |
+| `/brand/[brandId]` | Dettaglio brand | stack |
+| `/card/[cardId]` | Carta in sovraimpressione | modale full screen, fade |
+| `/add` | Passo 1, oppure 1c con `?brandId=` | modale full screen (stack annidato) |
+| `/add/new-brand` | Passo 1b | stack annidato |
+| `/add/scan` | Passo 2a | stack annidato |
+| `/add/manual` | Passo 2b | stack annidato |
+| `/edit/[cardId]` | Modifica (punto aperto, [[GH-1-d3-scope-punti-aperti]]) | modale |
+
+Regole di navigazione:
+- Dalla Home, un brand con una carta apre direttamente `/card/[cardId]`; con più carte apre il dettaglio.
+- Il brand scelto al passo 1 passa al passo 2 come **parametro di rotta** (`brandId`, oppure `brandName` + `swatch` per un brand nuovo, più `alias`). I parametri sono validati con zod in `draft.ts`, perché possono arrivare anche da un deep link.
+- Il brand nuovo viene creato solo al salvataggio della carta (`addCard`): chi abbandona il flusso non lascia brand orfani.
+- Dopo il salvataggio, `router.dismissTo('/')` chiude la modale e torna alla Home.
+- Nella sovraimpressione la carta corrente si ricava da `onScroll` della FlatList paginata, non da `onMomentumScrollEnd`: react-native-web non emette quell'evento, e iOS non lo emette se si rilascia il dito senza velocità.
+
+## Dati
+
+- `Brand`: `id`, `name`, `monogram` (sigla al posto del logo), `color`, `onColor`.
+- `LoyaltyCard`: `id`, `brandId`, `alias` (facoltativo), `number`, `format` (`barcode` | `qr`), `createdAt`.
+- Chiave di persistenza `my-loyalty-cards/cards`, versione 1. Al primo avvio (nessun dato) non si segnala nulla. In `merge` brand e carte si validano **uno per uno** con zod: si scartano solo i record non validi e le carte di brand inesistenti, e gli 8 brand di esempio vengono sempre reintegrati.
+- Prima di scartare qualcosa, il dato grezzo viene copiato su `my-loyalty-cards/cards/backup`. È una chiave unica e viene scritta solo se non esiste già, quindi la prima copia non viene sovrascritta. Dopo uno scarto parziale lo stato ripulito viene riscritto, così lo scarto non si ripete a ogni avvio.
+- L'esito della lettura (`ok` | `partial` | `failed`, più `backupSaved`) sta in `useStorageStatus`, uno store **non** persistito: aggiornarlo non deve scrivere sullo storage. Con `failed` (JSON corrotto, storage inaccessibile) il layout non resta sulla splash e la Home mostra un avviso; il dato originale non viene toccato finché l'utente non salva.
+- Lo store scrive solo ciò che sa rileggere: `addCard` e `updateCard` validano con gli stessi schemi della lettura.
+- Ordinamento: Home in ordine alfabetico del brand; nella pila del dettaglio la carta più recente sta davanti.
+
+Dettagli sui codici: [[codici-a-barre-e-qr]].
