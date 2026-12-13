@@ -18,7 +18,8 @@ export type IconName =
   | 'trash'
   | 'image'
   | 'qr'
-  | 'barcode';
+  | 'barcode'
+  | 'cloud';
 
 interface IconProps {
   name: IconName;
@@ -77,6 +78,8 @@ function renderGlyph(name: IconName, p: Common) {
       return <Path d="M18 6 6 18M6 6l12 12" {...p} />;
     case 'check':
       return <Path d="M20 6 9 17l-5-5" {...p} />;
+    case 'cloud':
+      return <Path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" {...p} />;
     case 'cards':
       return (
         <>

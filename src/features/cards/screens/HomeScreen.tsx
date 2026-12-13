@@ -33,6 +33,7 @@ export function HomeScreen() {
   }, [summaries, query]);
 
   const openAdd = useCallback(() => router.push('/add'), [router]);
+  const openSettings = useCallback(() => router.push('/settings'), [router]);
 
   const openBrand = useCallback(
     ({ brand, cards }: BrandSummary) => {
@@ -69,12 +70,19 @@ export function HomeScreen() {
           </Text>
           <Text style={styles.count}>{countLabel(cardCount, summaries.length)}</Text>
         </View>
-        <IconButton
-          icon="plus"
-          variant="accent"
-          accessibilityLabel="Aggiungi carta"
-          onPress={openAdd}
-        />
+        <View style={styles.actions}>
+          <IconButton
+            icon="cloud"
+            accessibilityLabel="Impostazioni e sincronizzazione"
+            onPress={openSettings}
+          />
+          <IconButton
+            icon="plus"
+            variant="accent"
+            accessibilityLabel="Aggiungi carta"
+            onPress={openAdd}
+          />
+        </View>
       </View>
 
       {storage.status !== 'ok' ? (
@@ -127,6 +135,7 @@ export function HomeScreen() {
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   titles: { gap: SPACING.xxs, flex: 1 },
+  actions: { flexDirection: 'row', gap: SPACING.md },
   title: { ...TYPOGRAPHY.display, color: COLORS.text },
   count: { ...TYPOGRAPHY.caption, color: COLORS.textSecondary },
   grid: { gap: SPACING.lg, paddingTop: SPACING.xs, paddingBottom: SPACING.xxxl },
