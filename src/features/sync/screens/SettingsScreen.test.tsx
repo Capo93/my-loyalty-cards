@@ -12,6 +12,7 @@ jest.mock('@/services/cloudFile', () => ({ cloudFile: {} }));
 jest.mock('@/services/cloudAccount', () => ({
   CLOUD_PROVIDER_LABEL: 'iCloud',
   NEEDS_ACCOUNT_LINK: false,
+  MissingScopeError: class MissingScopeError extends Error {},
 }));
 jest.mock('../syncController', () => ({
   syncController: {

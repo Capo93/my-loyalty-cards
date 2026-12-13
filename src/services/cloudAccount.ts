@@ -32,8 +32,16 @@ export async function connectAccount(): Promise<boolean> {
   configure();
   await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
   const result = await GoogleSignin.signIn();
-  return result.type === 'success';
+  if (result.type !== 'success') return false;
+  // L'utente può accedere ma negare il permesso su Drive nella schermata di consenso.
+  if (result.data.scopes.includes(DRIVE_APPDATA_SCOPE)) return true;
+  const granted = await GoogleSignin.addScopes({ scopes: [DRIVE_APPDATA_SCOPE] });
+  if (granted?.type === 'success' && granted.data.scopes.includes(DRIVE_APPDATA_SCOPE)) return true;
+  throw new MissingScopeError();
 }
+
+/** Accesso Google riuscito ma senza il permesso drive.appdata. */
+export class MissingScopeError extends Error {}
 
 /** Ripristina la sessione salvata senza interazione. false se non c'è. */
 export async function restoreAccount(): Promise<boolean> {

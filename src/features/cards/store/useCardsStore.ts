@@ -186,7 +186,7 @@ export const useCardsStore = create<CardsState>()(
         }
         const brands = validItems(envelope.data.customBrands, brandSchema);
         // Un brand salvato con lo stesso id di uno del catalogo cede il posto al catalogo.
-        const customBrands = brands.valid.filter((b) => !isCatalogBrandId(b.id));
+        const customBrands: Brand[] = brands.valid.filter((b) => !isCatalogBrandId(b.id));
         const customIds = new Set(customBrands.map((b) => b.id));
         const cards = validItems(envelope.data.cards, cardSchema);
         // Una carta valida non si scarta mai per il brand: se il suo brand non esiste più

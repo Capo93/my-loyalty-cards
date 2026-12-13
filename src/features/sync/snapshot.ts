@@ -1,11 +1,15 @@
 import { z } from 'zod';
 
-import { isCatalogBrandId } from '@/features/cards/catalog';
+import { isCatalogBrandId, placeholderBrand } from '@/features/cards/catalog';
 import { brandSchema, cardSchema, deletedCardsSchema } from '@/features/cards/schemas';
 import type { SyncedCardsData } from '@/features/cards/store/useCardsStore';
 import type { Brand, DeletedCards, LoyaltyCard } from '@/features/cards/types';
 
-/** Versione del formato di cards.json. Si incrementa solo con modifiche non retrocompatibili. */
+/**
+ * Versione del formato di cards.json. Va incrementata a ogni modifica che una versione precedente
+ * dell'app non saprebbe rileggere (campo obbligatorio nuovo, valore nuovo di un enum…).
+ * Le versioni precedenti non riscrivono mai un file che non sanno leggere per intero.
+ */
 export const SNAPSHOT_SCHEMA_VERSION = 1;
 
 /** Dopo questo periodo un tombstone si scarta: un dispositivo offline così a lungo è improbabile. */
@@ -27,11 +31,14 @@ const envelopeSchema = z.object({
 
 export class SnapshotError extends Error {}
 
+/** Snapshot letto dal cloud, con il numero di record che questa versione non sa leggere. */
+export type ParsedSnapshot = SyncSnapshot & { unreadable: number };
+
 /**
  * Legge cards.json scartando i singoli record non validi (come lo storage locale).
  * Un file illeggibile o di una versione futura è un errore: non va sovrascritto.
  */
-export function parseSnapshot(text: string): SyncSnapshot {
+export function parseSnapshot(text: string): ParsedSnapshot {
   let raw: unknown;
   try {
     raw = JSON.parse(text);
@@ -45,26 +52,35 @@ export function parseSnapshot(text: string): SyncSnapshot {
       'I dati nel cloud sono stati salvati da una versione più recente dell’app: aggiornala.',
     );
   }
+  let unreadable = 0;
   const pick = <T>(items: unknown[], schema: z.ZodType<T>): T[] =>
     items.flatMap((item) => {
       const result = schema.safeParse(item);
+      if (!result.success) unreadable += 1;
       return result.success ? [result.data] : [];
     });
   const deleted = deletedCardsSchema.safeParse(envelope.data.deletedCards ?? {});
+  if (!deleted.success) unreadable += 1;
+  const customBrands = pick(envelope.data.customBrands, brandSchema);
+  const cards = pick(envelope.data.cards, cardSchema);
   return {
+    unreadable,
     schemaVersion: envelope.data.schemaVersion,
     updatedAt: envelope.data.updatedAt,
-    customBrands: pick(envelope.data.customBrands, brandSchema),
-    cards: pick(envelope.data.cards, cardSchema),
+    customBrands,
+    cards,
     deletedCards: deleted.success ? deleted.data : {},
   };
 }
 
 export function serializeSnapshot(data: SyncedCardsData, now: Date): string {
+  const { customBrands, cards, deletedCards } = normalize(data);
   const snapshot: SyncSnapshot = {
     schemaVersion: SNAPSHOT_SCHEMA_VERSION,
     updatedAt: now.toISOString(),
-    ...normalize(data),
+    customBrands,
+    cards,
+    deletedCards,
   };
   return JSON.stringify(snapshot);
 }
@@ -79,7 +95,7 @@ function later(a: string, b: string): boolean {
 }
 
 /** Ordine stabile, così due unioni uguali producono lo stesso JSON. */
-function normalize(data: SyncedCardsData): SyncedCardsData {
+export function normalize(data: SyncedCardsData): SyncedCardsData {
   const deletedCards: DeletedCards = {};
   for (const id of Object.keys(data.deletedCards).sort()) {
     deletedCards[id] = data.deletedCards[id] as string;
@@ -102,6 +118,14 @@ function canonical(value: unknown): string {
   );
 }
 
+export function isEmptyData(data: SyncedCardsData): boolean {
+  return (
+    data.cards.length === 0 &&
+    data.customBrands.length === 0 &&
+    Object.keys(data.deletedCards).length === 0
+  );
+}
+
 export function sameData(a: SyncedCardsData, b: SyncedCardsData): boolean {
   return canonical(normalize(a)) === canonical(normalize(b));
 }
@@ -110,7 +134,8 @@ export function sameData(a: SyncedCardsData, b: SyncedCardsData): boolean {
  * Unisce i dati locali e quelli del cloud (issue #3):
  * - carte: per ogni id vince la versione con l'updatedAt più recente (a parità, la locale);
  *   una carta eliminata resta eliminata se il tombstone è più recente della sua ultima modifica;
- * - brand dell'utente: unione per id (a parità, il locale); le carte di brand sconosciuti si scartano;
+ * - brand dell'utente: unione per id (a parità, il locale); una carta di un brand sconosciuto
+ *   (es. aggiunto al catalogo da una versione più recente) resta, con un brand segnaposto;
  * - tombstone: unione con la data più recente, scartati dopo TOMBSTONE_TTL_DAYS.
  */
 export function mergeData(
@@ -144,9 +169,13 @@ export function mergeData(
 
   const kept = [...cards.values()].filter((c) => {
     const deletedAt = deletedCards[c.id];
-    if (deletedAt && !later(cardTime(c), deletedAt)) return false;
-    return isCatalogBrandId(c.brandId) || brands.has(c.brandId);
+    return !(deletedAt && !later(cardTime(c), deletedAt));
   });
+  for (const c of kept) {
+    if (!isCatalogBrandId(c.brandId) && !brands.has(c.brandId)) {
+      brands.set(c.brandId, placeholderBrand(c.brandId));
+    }
+  }
 
   return normalize({ customBrands: [...brands.values()], cards: kept, deletedCards });
 }

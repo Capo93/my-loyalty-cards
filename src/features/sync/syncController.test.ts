@@ -10,7 +10,10 @@ import { createMemoryCloud } from './testUtils';
 
 // I servizi reali caricano moduli nativi: qui si usa un cloud in memoria.
 jest.mock('@/services/cloudFile', () => ({ cloudFile: {} }));
-jest.mock('@/services/cloudAccount', () => ({ NEEDS_ACCOUNT_LINK: false }));
+jest.mock('@/services/cloudAccount', () => ({
+  NEEDS_ACCOUNT_LINK: false,
+  MissingScopeError: class MissingScopeError extends Error {},
+}));
 
 function setup(account: Partial<SyncAccount> = {}) {
   const cloud = createMemoryCloud();
@@ -108,5 +111,76 @@ describe('syncController', () => {
     expect(useSyncStore.getState()).toMatchObject({ status: 'error' });
     expect(useSyncStore.getState().message).toMatch('non è leggibile');
     expect(cloud.content).toBe('{rotto');
+  });
+
+  it('non perde le modifiche fatte mentre la sync è in corso', async () => {
+    const { cloud, controller } = setup();
+    const kept = makeCard({ brandId: 'esselunga' });
+    const removed = makeCard({ brandId: 'esselunga' });
+    resetStore([kept, removed]);
+    await controller.enable();
+
+    // La prossima lettura dal cloud resta in attesa finché non la si sblocca.
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    const read = cloud.file.read;
+    cloud.file.read = async () => {
+      await gate;
+      return read();
+    };
+    const running = controller.sync();
+    useCardsStore.getState().deleteCard(removed.id);
+    useCardsStore.getState().updateCard(kept.id, { alias: 'Nuovo' });
+    release();
+    await running;
+    cloud.file.read = read;
+    // La sync accodata porta nel cloud le modifiche fatte nel frattempo.
+    await controller.sync();
+
+    expect(useCardsStore.getState().cards.map((c) => [c.id, c.alias])).toEqual([
+      [kept.id, 'Nuovo'],
+    ]);
+    const remote = JSON.parse(cloud.content!) as {
+      cards: { alias: string }[];
+      deletedCards: object;
+    };
+    expect(remote.cards.map((c) => c.alias)).toEqual(['Nuovo']);
+    expect(remote.deletedCards).toHaveProperty(removed.id);
+  });
+
+  it('“Elimina dati dal cloud” non viene annullata da una sync accodata', async () => {
+    const { cloud, controller } = setup();
+    resetStore([makeCard({ brandId: 'esselunga' })]);
+    await controller.enable();
+    const first = controller.sync();
+    void controller.sync(); // accodata durante la prima
+    expect(await controller.deleteCloudData()).toBe(true);
+    await first;
+    expect(cloud.content).toBeNull();
+    expect(useSyncStore.getState().enabled).toBe(false);
+  });
+
+  it('se il collegamento dell’account fallisce mostra il motivo', async () => {
+    const { controller } = setup({ connect: () => Promise.reject(new Error('play services')) });
+    expect(await controller.enable()).toBe(false);
+    expect(useSyncStore.getState()).toMatchObject({ enabled: false, status: 'error' });
+    expect(useSyncStore.getState().message).toMatch('collegare l’account');
+  });
+
+  it('non riscrive un cloud con dati di una versione più recente dell’app', async () => {
+    const { cloud, controller } = setup();
+    const future = { ...makeCard({ brandId: 'esselunga' }), format: 'nfc' };
+    const text = JSON.stringify({
+      schemaVersion: 1,
+      updatedAt: '2026-12-13T10:00:00.000Z',
+      customBrands: [],
+      cards: [future],
+      deletedCards: {},
+    });
+    cloud.content = text;
+    resetStore([makeCard({ brandId: 'esselunga' })]);
+    await controller.enable();
+    expect(cloud.content).toBe(text);
+    expect(useSyncStore.getState().message).toMatch('versione più recente');
   });
 });

@@ -49,4 +49,11 @@ describe('CloudSyncService', () => {
     await service.clear();
     expect(cloud.content).toBeNull();
   });
+
+  it('senza file nel cloud e senza dati locali non scrive nulla (reinstallazione)', async () => {
+    const cloud = createMemoryCloud();
+    const result = await new CloudSyncService(cloud.file, clock).sync(empty);
+    expect(result).toMatchObject({ changedRemote: false, changedLocal: false });
+    expect(cloud.writes).toBe(0);
+  });
 });

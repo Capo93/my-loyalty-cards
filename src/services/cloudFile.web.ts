@@ -2,12 +2,9 @@
  * Web: nessun cloud (decisione D1 della issue #3). Le carte restano nello storage del browser.
  * Stessa interfaccia della versione nativa.
  */
-export interface CloudFileStore {
-  isAvailable(): Promise<boolean>;
-  read(): Promise<string | null>;
-  write(content: string): Promise<void>;
-  remove(): Promise<void>;
-}
+import type { CloudFileStore } from './cloudFile.types';
+
+export type { CloudFileStore };
 
 export const CLOUD_FILE_NAME = 'cards.json';
 

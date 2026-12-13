@@ -1,4 +1,4 @@
-import type { CloudFileStore } from '@/services/cloudFile';
+import type { CloudFileStore } from '@/services/cloudFile.types';
 
 interface MemoryCloud {
   available: boolean;

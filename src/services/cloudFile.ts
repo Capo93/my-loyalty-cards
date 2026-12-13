@@ -2,14 +2,9 @@ import { Platform } from 'react-native';
 import { CloudStorage } from 'react-native-cloud-storage';
 
 import { getGoogleAccessToken } from './cloudAccount';
+import type { CloudFileStore } from './cloudFile.types';
 
-/** File nella cartella dati privata dell'app (iCloud o appDataFolder di Google Drive). */
-export interface CloudFileStore {
-  isAvailable(): Promise<boolean>;
-  read(): Promise<string | null>;
-  write(content: string): Promise<void>;
-  remove(): Promise<void>;
-}
+export type { CloudFileStore };
 
 export const CLOUD_FILE_NAME = 'cards.json';
 
@@ -24,7 +19,10 @@ function storage(): CloudStorage {
   return instance;
 }
 
-/** iOS: iCloud (CloudKit, account del dispositivo). Android: Google Drive, scope drive.appdata. */
+/**
+ * iOS: iCloud Drive, contenitore privato dell'app (scope app_data, account del dispositivo).
+ * Android: Google Drive, appDataFolder con scope drive.appdata.
+ */
 export const cloudFile: CloudFileStore = {
   isAvailable: () => storage().isCloudAvailable(),
   read: async () =>

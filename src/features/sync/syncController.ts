@@ -2,13 +2,15 @@ import { useCardsStore, type SyncedCardsData } from '@/features/cards/store/useC
 import {
   connectAccount,
   disconnectAccount,
+  MissingScopeError,
   NEEDS_ACCOUNT_LINK,
   restoreAccount,
 } from '@/services/cloudAccount';
-import { cloudFile, type CloudFileStore } from '@/services/cloudFile';
+import { cloudFile } from '@/services/cloudFile';
+import type { CloudFileStore } from '@/services/cloudFile.types';
 
 import { CloudSyncService } from './CloudSyncService';
-import { SnapshotError } from './snapshot';
+import { mergeData, sameData, SnapshotError } from './snapshot';
 import { useSyncStore } from './store/useSyncStore';
 
 export interface SyncAccount {
@@ -19,6 +21,8 @@ export interface SyncAccount {
 
 const OFFLINE_MESSAGE = 'Cloud non raggiungibile: le carte restano salvate su questo dispositivo.';
 const NO_ACCOUNT_MESSAGE = 'Account non collegato: le carte restano salvate su questo dispositivo.';
+const NEWER_APP_MESSAGE =
+  'Nel cloud ci sono dati salvati da una versione più recente dell’app: aggiornala per sincronizzare.';
 
 function localData(): SyncedCardsData {
   const { customBrands, cards, deletedCards } = useCardsStore.getState();
@@ -48,16 +52,31 @@ export function createSyncController(file: CloudFileStore, account: SyncAccount)
         set({ status: 'offline', message: OFFLINE_MESSAGE });
         return;
       }
-      const result = await service.sync(localData());
+      const before = localData();
+      const result = await service.sync(before);
       // Lo stato può essere stato spento durante la sync: in quel caso non si tocca nulla.
       if (!useSyncStore.getState().enabled) return;
-      if (result.changedLocal) {
+      // L'utente può aver modificato le carte durante la sync: si unisce il risultato con i dati
+      // attuali (vince comunque la modifica più recente) invece di sovrascriverli.
+      const current = localData();
+      const editedMeanwhile =
+        current.cards !== before.cards ||
+        current.customBrands !== before.customBrands ||
+        current.deletedCards !== before.deletedCards;
+      const next = editedMeanwhile ? mergeData(current, result.merged, new Date()) : result.merged;
+      if (!sameData(next, current)) {
         applying = true;
         try {
-          useCardsStore.getState().applySynced(result.merged);
+          useCardsStore.getState().applySynced(next);
         } finally {
           applying = false;
         }
+      }
+      // Le modifiche fatte nel frattempo non sono ancora nel cloud: serve un altro giro.
+      if (editedMeanwhile) again = true;
+      if (result.remoteNeedsNewerApp) {
+        set({ status: 'error', message: NEWER_APP_MESSAGE });
+        return;
       }
       set({ status: 'ok', lastSyncAt: new Date().toISOString() });
     } catch (error) {
@@ -91,13 +110,17 @@ export function createSyncController(file: CloudFileStore, account: SyncAccount)
   async function enable(): Promise<boolean> {
     try {
       if (!(await account.connect())) return false;
-    } catch {
+    } catch (error) {
       useSyncStore.setState({
         status: 'error',
-        message: 'Non è stato possibile collegare l’account. Riprova più tardi.',
+        message:
+          error instanceof MissingScopeError
+            ? 'Per sincronizzare serve il permesso di salvare i dati dell’app su Google Drive.'
+            : 'Non è stato possibile collegare l’account. Riprova più tardi.',
       });
       return false;
     }
+    // L'effetto di useCloudSync vede enabled e non rilancia: la sync è già in corso.
     useSyncStore.setState({ enabled: true });
     await sync();
     return true;
@@ -111,15 +134,20 @@ export function createSyncController(file: CloudFileStore, account: SyncAccount)
 
   /** "Elimina dati dal cloud": rimuove cards.json e spegne la sync, altrimenti lo ricreerebbe. */
   async function deleteCloudData(): Promise<boolean> {
+    // Prima si spegne la sync (nessuna nuova sync parte, quelle accodate non fanno nulla),
+    // poi si aspetta quella in corso: nessuna può ricreare il file dopo l'eliminazione.
+    const wasEnabled = useSyncStore.getState().enabled;
+    useSyncStore.setState({ enabled: false });
     try {
-      await inFlight;
+      while (inFlight) await inFlight;
       if (!(await account.restore())) throw new Error('account');
       await service.clear();
-      useSyncStore.setState({ enabled: false, lastSyncAt: null, status: 'idle', message: null });
+      useSyncStore.setState({ lastSyncAt: null, status: 'idle', message: null });
       await account.disconnect().catch(() => undefined);
       return true;
     } catch {
       useSyncStore.setState({
+        enabled: wasEnabled,
         status: 'error',
         message:
           'Non è stato possibile eliminare i dati dal cloud. Controlla la connessione e riprova.',

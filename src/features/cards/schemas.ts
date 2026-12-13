@@ -6,7 +6,11 @@ const hexColor = z.string().refine(isHexColor, 'Colore esadecimale non valido');
 
 export const codeFormatSchema = z.enum(['barcode', 'qr']);
 
-export const brandSchema = z.object({
+/**
+ * Oggetti "loose": i campi sconosciuti (aggiunti da versioni più recenti dell'app e arrivati
+ * con la sync) si conservano invece di essere tolti, così non si perdono riscrivendo i dati.
+ */
+export const brandSchema = z.looseObject({
   id: z.string().min(1),
   name: z.string().trim().min(1).max(40),
   monogram: z.string().min(1).max(3),
@@ -39,17 +43,18 @@ export const brandNameSchema = z
   .min(1, 'Inserisci il nome del brand')
   .max(40, 'Il nome può avere al massimo 40 caratteri');
 
-export const cardSchema = z.object({
+export const cardSchema = z.looseObject({
   id: z.string().min(1),
   brandId: z.string().min(1),
   alias: aliasSchema,
   number: cardNumberSchema,
   format: codeFormatSchema,
   createdAt: z.string(),
-  updatedAt: z.string().optional(),
+  updatedAt: z.iso.datetime().optional(),
 });
 
-export const deletedCardsSchema = z.record(z.string(), z.string());
+/** Date ISO valide: una data illeggibile renderebbe un'eliminazione permanente nella sync. */
+export const deletedCardsSchema = z.record(z.string(), z.iso.datetime());
 
 /** Involucro dello stato persistito: i singoli record si validano uno per uno (vedi lo store). */
 export const persistedEnvelopeSchema = z.object({

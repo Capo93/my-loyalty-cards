@@ -15,9 +15,10 @@ export function formatSyncStatus(s: {
   lastSyncAt: string | null;
   message: string | null;
 }): string {
+  // Prima gli errori: anche un collegamento non riuscito (sync rimasta spenta) va spiegato.
+  if ((s.status === 'error' || s.status === 'offline') && s.message) return s.message;
   if (!s.enabled) return 'Disattivata: le carte restano solo su questo dispositivo.';
   if (s.status === 'syncing') return 'Sincronizzazione in corso…';
-  if ((s.status === 'error' || s.status === 'offline') && s.message) return s.message;
   if (!s.lastSyncAt) return 'Non ancora sincronizzata.';
   return `Ultima sincronizzazione: ${DATE_FORMAT.format(new Date(s.lastSyncAt))}`;
 }

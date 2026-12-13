@@ -13,7 +13,8 @@ export function useCloudSync(ready: boolean): void {
 
   useEffect(() => {
     if (!ready || !enabled) return;
-    void syncController.sync();
+    // Appena attivata da enable() la sync è già in corso: non se ne accoda un'altra.
+    if (useSyncStore.getState().status !== 'syncing') void syncController.sync();
     const stopWatching = syncController.watchLocalChanges();
     const subscription = AppState.addEventListener('change', (state) => {
       if (state === 'active') void syncController.sync();

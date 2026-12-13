@@ -50,7 +50,7 @@ describe('mergeData', () => {
     ).toEqual([edited]);
   });
 
-  it('scarta i tombstone scaduti e le carte di brand sconosciuti', () => {
+  it('scarta i tombstone scaduti; una carta di un brand sconosciuto resta con un segnaposto', () => {
     const old = new Date(NOW.getTime() - (TOMBSTONE_TTL_DAYS + 1) * 86_400_000).toISOString();
     const orphan = makeCard({ brandId: 'custom-sparito' });
     const merged = mergeData(
@@ -59,7 +59,10 @@ describe('mergeData', () => {
       NOW,
     );
     expect(merged.deletedCards).toEqual({ recente: '2026-12-12T00:00:00.000Z' });
-    expect(merged.cards).toEqual([]);
+    expect(merged.cards).toEqual([orphan]);
+    expect(merged.customBrands).toEqual([
+      expect.objectContaining({ id: 'custom-sparito', name: 'Brand non disponibile' }),
+    ]);
   });
 
   it('senza file nel cloud restituisce i dati locali', () => {
@@ -76,6 +79,7 @@ describe('parseSnapshot', () => {
     raw.cards.push({ id: 'rotta' });
     const parsed = parseSnapshot(JSON.stringify(raw));
     expect(parsed.cards).toEqual([card]);
+    expect(parsed.unreadable).toBe(1);
     expect(parsed).toMatchObject({ schemaVersion: 1, updatedAt: NOW.toISOString() });
   });
 
@@ -86,5 +90,21 @@ describe('parseSnapshot', () => {
         JSON.stringify({ schemaVersion: 99, updatedAt: '', customBrands: [], cards: [] }),
       ),
     ).toThrow('versione più recente');
+  });
+
+  it('conserva i campi sconosciuti e rifiuta date non valide', () => {
+    const card = { ...makeCard({ brandId: 'esselunga' }), futureField: 'x' };
+    const parsed = parseSnapshot(
+      JSON.stringify({
+        schemaVersion: 1,
+        updatedAt: NOW.toISOString(),
+        customBrands: [],
+        cards: [card, { ...makeCard({ brandId: 'esselunga' }), updatedAt: 'ieri' }],
+        deletedCards: { a: 'non-una-data' },
+      }),
+    );
+    expect(parsed.cards).toEqual([card]);
+    expect(parsed.deletedCards).toEqual({});
+    expect(parsed.unreadable).toBe(2);
   });
 });
