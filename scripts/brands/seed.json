@@ -1,0 +1,16 @@
+{
+  "_doc": "Lista seed della issue #4: brand da includere anche se assenti dal name-suggestion-index per l'Italia. 'wikidata' è facoltativo: se manca, lo script cerca il brand per nome (prima nel name-suggestion-index, poi su Wikidata) e lo marca come da verificare.",
+  "categories": {
+    "GDO / supermercati": ["Esselunga", "Coop", "Conad", "Carrefour", "Lidl", "Eurospin", "Pam", "Despar", "Famila", "Iper", "Bennet", "Penny", "Tigros", "Crai", "Sigma", "MD"],
+    "Profumerie e beauty": ["Douglas", "Sephora", "Kiko", "Acqua & Sapone", "Tigotà"],
+    "Elettronica": ["MediaWorld", "Unieuro", "Euronics", "Expert"],
+    "Abbigliamento e calzature": ["Zara", "H&M", "OVS", "Coin", "Decathlon", "Pittarello", "Calzedonia", "Intimissimi"],
+    "Casa e bricolage": ["IKEA", "Leroy Merlin", "Brico", "OBI", "Maisons du Monde", "Tiger"],
+    "Libri e cultura": ["Feltrinelli", "Mondadori", "Giunti"],
+    "Pet": ["Arcaplanet", "Isola dei Tesori", "Zooplus"],
+    "Carburanti": ["Eni", "Q8", "IP", "Tamoil"],
+    "Viaggi e trasporti": ["Trenitalia", "Italo", "ITA Airways"],
+    "Cinema e ristorazione": ["UCI Cinemas", "The Space Cinema"],
+    "Gift card multi-brand": ["Amazon", "Apple", "Google Play", "Zalando", "Spotify", "Netflix"]
+  }
+}

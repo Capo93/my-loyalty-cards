@@ -10,6 +10,7 @@
     "expo-camera": "~58.0.14",
     "expo-constants": "~58.0.16",
     "expo-font": "~58.0.12",
+    "expo-image": "~58.0.19",
     "expo-linking": "~58.0.17",
     "expo-router": "~58.0.35",
     "expo-splash-screen": "~58.0.15",
@@ -36,6 +37,7 @@
     "jest": "^30.5.2",
     "jest-expo": "^58.0.16",
     "prettier": "^3.10.2",
+    "svgo": "^4.1.0",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -46,7 +48,8 @@
     "lint": "expo lint",
     "test": "jest",
     "typecheck": "tsc --noEmit",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "brands:build": "node --env-file-if-exists=.env --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-brands.ts"
   },
   "private": true,
   "jest": {
