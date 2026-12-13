@@ -11,26 +11,34 @@ import {
   brandSchema,
   cardNumberSchema,
   cardSchema,
+  deletedCardsSchema,
   persistedEnvelopeSchema,
 } from '../schemas';
-import type { Brand, CardPatch, LoyaltyCard, NewCardInput } from '../types';
+import type { Brand, CardPatch, DeletedCards, LoyaltyCard, NewCardInput } from '../types';
 import { useStorageStatus } from './useStorageStatus';
 
 interface CardsState {
   /** Brand creati dall'utente (passo 1b). Quelli del catalogo sono statici, vedi catalog/. */
   customBrands: Brand[];
   cards: LoyaltyCard[];
+  /** Tombstone delle carte eliminate, usati dalla sincronizzazione cloud (issue #3). */
+  deletedCards: DeletedCards;
   /** Salva una carta; se il brand è nuovo lo crea. Restituisce la carta creata. */
   addCard: (input: NewCardInput) => LoyaltyCard;
   updateCard: (id: string, patch: CardPatch) => void;
   deleteCard: (id: string) => void;
+  /** Sostituisce i dati con il risultato di una sincronizzazione (già unito e validato). */
+  applySynced: (data: SyncedCardsData) => void;
 }
+
+export type SyncedCardsData = Pick<CardsState, 'customBrands' | 'cards' | 'deletedCards'>;
 
 export const CARDS_STORAGE_KEY = 'my-loyalty-cards/cards';
 
 const initialData = {
   customBrands: [] as Brand[],
   cards: [] as LoyaltyCard[],
+  deletedCards: {} as DeletedCards,
 };
 
 /**
@@ -118,13 +126,15 @@ export const useCardsStore = create<CardsState>()(
           brandId = brand.id;
           set({ customBrands: [...customBrands, brand] });
         }
+        const now = new Date().toISOString();
         const card: LoyaltyCard = {
           id: createId(),
           brandId,
           alias,
           number,
           format,
-          createdAt: new Date().toISOString(),
+          createdAt: now,
+          updatedAt: now,
         };
         set({ cards: [...get().cards, card] });
         return card;
@@ -139,18 +149,30 @@ export const useCardsStore = create<CardsState>()(
                   ...patch,
                   alias: aliasSchema.parse(patch.alias ?? c.alias),
                   number: cardNumberSchema.parse(patch.number ?? c.number),
+                  updatedAt: new Date().toISOString(),
                 })
               : c,
           ),
         }),
 
-      deleteCard: (id) => set({ cards: get().cards.filter((c) => c.id !== id) }),
+      deleteCard: (id) =>
+        set({
+          cards: get().cards.filter((c) => c.id !== id),
+          deletedCards: { ...get().deletedCards, [id]: new Date().toISOString() },
+        }),
+
+      applySynced: ({ customBrands, cards, deletedCards }) =>
+        set({ customBrands, cards, deletedCards }),
     }),
     {
       name: CARDS_STORAGE_KEY,
       version: 2,
       storage: createJSONStorage(() => storage),
-      partialize: ({ customBrands, cards }) => ({ customBrands, cards }),
+      partialize: ({ customBrands, cards, deletedCards }) => ({
+        customBrands,
+        cards,
+        deletedCards,
+      }),
       migrate: migrateCardsState,
       // I dati letti dallo storage sono esterni: si validano prima di usarli.
       merge: (persisted, current) => {
@@ -184,7 +206,13 @@ export const useCardsStore = create<CardsState>()(
             if (saved) useCardsStore.setState({});
           });
         }
-        return { ...current, customBrands, cards: kept };
+        const deleted = deletedCardsSchema.safeParse(envelope.data.deletedCards ?? {});
+        return {
+          ...current,
+          customBrands,
+          cards: kept,
+          deletedCards: deleted.success ? deleted.data : {},
+        };
       },
       // Lettura fallita (JSON corrotto, storage non accessibile): l'app non deve restare sulla splash.
       // Non si chiama useCardsStore.setState qui: scriverebbe subito sullo storage.

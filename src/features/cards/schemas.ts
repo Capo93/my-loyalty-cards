@@ -46,12 +46,16 @@ export const cardSchema = z.object({
   number: cardNumberSchema,
   format: codeFormatSchema,
   createdAt: z.string(),
+  updatedAt: z.string().optional(),
 });
+
+export const deletedCardsSchema = z.record(z.string(), z.string());
 
 /** Involucro dello stato persistito: i singoli record si validano uno per uno (vedi lo store). */
 export const persistedEnvelopeSchema = z.object({
   customBrands: z.array(z.unknown()),
   cards: z.array(z.unknown()),
+  deletedCards: z.unknown().optional(),
 });
 
 /** Primo messaggio d'errore, da mostrare sotto il campo. */

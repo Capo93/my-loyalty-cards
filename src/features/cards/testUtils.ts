@@ -20,5 +20,5 @@ export function makeCard(
 }
 
 export function resetStore(cards: LoyaltyCard[] = []) {
-  useCardsStore.setState({ customBrands: [...TEST_BRANDS], cards });
+  useCardsStore.setState({ customBrands: [...TEST_BRANDS], cards, deletedCards: {} });
 }

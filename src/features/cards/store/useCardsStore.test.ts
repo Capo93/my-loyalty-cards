@@ -183,4 +183,13 @@ describe('useCardsStore', () => {
     expect(useCardsStore.getState().customBrands).toEqual([]);
     expect(useCardsStore.getState().cards.map((c) => c.id)).toEqual([card.id]);
   });
+
+  it('registra updatedAt alle modifiche e un tombstone alle eliminazioni (per la sync)', () => {
+    const card = makeCard({ brandId: 'cinema-lux' });
+    resetStore([card]);
+    useCardsStore.getState().updateCard(card.id, { alias: 'Ufficio' });
+    expect(useCardsStore.getState().cards[0]?.updatedAt).toEqual(expect.any(String));
+    useCardsStore.getState().deleteCard(card.id);
+    expect(useCardsStore.getState().deletedCards[card.id]).toEqual(expect.any(String));
+  });
 });
