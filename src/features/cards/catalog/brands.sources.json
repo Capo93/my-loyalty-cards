@@ -1,0 +1,5521 @@
+[
+  {
+    "brandId": "100-montaditos",
+    "wikidata": "Q8355805",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/restaurant"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "wikimedia-commons",
+      "detail": "File:100 Montaditos.png",
+      "license": "CC BY-SA 4.0",
+      "author": "Grupo Restalia",
+      "verify": true
+    },
+    "website": "https://spain.100montaditos.com/"
+  },
+  {
+    "brandId": "a-e-o",
+    "wikidata": "Q3600279",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.aeo.it/"
+  },
+  {
+    "brandId": "abercrombie-e-fitch",
+    "wikidata": "Q319344",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "wikimedia-commons",
+      "detail": "File:Abercrombie & Fitch logo.svg",
+      "license": "Public domain",
+      "author": "Abercrombie &amp; Fitch"
+    },
+    "website": "https://www.abercrombie.com/"
+  },
+  {
+    "brandId": "abercrombie-kids",
+    "wikidata": "Q429856",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "wikimedia-commons",
+      "detail": "File:Abercrombie kids logo.svg",
+      "license": "Public domain",
+      "author": "abercrombie"
+    },
+    "website": "http://www.abercrombiekids.com"
+  },
+  {
+    "brandId": "accessorize",
+    "wikidata": "Q65007482",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/fashion_accessories"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.accessorize.com/uk"
+  },
+  {
+    "brandId": "acqua-e-sapone",
+    "wikidata": "Q51079044",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/chemist"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.acquaesapone.it"
+  },
+  {
+    "brandId": "action",
+    "wikidata": "Q2634111",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/variety_store"
+    },
+    "color": {
+      "source": "estimated-from-logo",
+      "verify": true
+    },
+    "logo": {
+      "source": "wikimedia-commons",
+      "detail": "File:Action Nederland Logo 2020.svg",
+      "license": "Public domain",
+      "author": "Action Nederland B.V."
+    },
+    "website": "https://www.action.com/"
+  },
+  {
+    "brandId": "alcott",
+    "wikidata": "Q97763617",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "wikimedia-commons",
+      "detail": "File:Alcott Logo.png",
+      "license": "Public domain",
+      "author": "alcott.eu",
+      "verify": true
+    },
+    "website": "https://www.alcott.eu"
+  },
+  {
+    "brandId": "aldi",
+    "wikidata": "Q41171672",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.aldi-sued.de/"
+  },
+  {
+    "brandId": "ale-hop",
+    "wikidata": "Q98456840",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/gift"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.ale-hop.org/"
+  },
+  {
+    "brandId": "alice",
+    "wikidata": "Q113973272",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fast_food"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.alicepizza.it"
+  },
+  {
+    "brandId": "amazon",
+    "wikidata": "Q3884",
+    "origin": {
+      "source": "seed+name-suggestion-index",
+      "detail": "Gift card multi-brand"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.amazon.com/"
+  },
+  {
+    "brandId": "amorino",
+    "wikidata": "Q2843884",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/ice_cream"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.amorino.com/"
+  },
+  {
+    "brandId": "apple",
+    "wikidata": "Q312",
+    "origin": {
+      "source": "seed+wikidata-search",
+      "detail": "Gift card multi-brand",
+      "verify": true
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://apple.com/at/"
+  },
+  {
+    "brandId": "arcaplanet",
+    "wikidata": "Q105530937",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/pet"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.arcaplanet.it"
+  },
+  {
+    "brandId": "ard-discount",
+    "wikidata": "Q105102666",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.ardsicilia.it/"
+  },
+  {
+    "brandId": "as-24",
+    "wikidata": "Q2819394",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.as24.com/"
+  },
+  {
+    "brandId": "autogrill",
+    "wikidata": "Q786790",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/restaurant"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.autogrill.com/"
+  },
+  {
+    "brandId": "avia",
+    "wikidata": "Q300147",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/convenience"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://avia-international.com"
+  },
+  {
+    "brandId": "b-petrol",
+    "wikidata": "Q130756075",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.bpetrol.it"
+  },
+  {
+    "brandId": "barry-s",
+    "wikidata": "Q96373178",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/leisure/fitness_centre"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.barrys.com/"
+  },
+  {
+    "brandId": "bennet",
+    "wikidata": "Q20995766",
+    "origin": {
+      "source": "seed+wikidata-search",
+      "detail": "GDO / supermercati",
+      "verify": true
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "bigmat",
+    "wikidata": "Q101851862",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/trade"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.bigmat.fr"
+  },
+  {
+    "brandId": "billy-tacos",
+    "wikidata": "Q122167398",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fast_food"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.billytacos.it"
+  },
+  {
+    "brandId": "bluespirit",
+    "wikidata": "Q45117441",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/jewelry"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.bluespirit.com"
+  },
+  {
+    "brandId": "bottega-verde",
+    "wikidata": "Q894870",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/cosmetics"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.bottegaverde.it/"
+  },
+  {
+    "brandId": "brico",
+    "wikidata": "Q2510786",
+    "origin": {
+      "source": "seed+name-suggestion-index",
+      "detail": "Casa e bricolage"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.brico.be/"
+  },
+  {
+    "brandId": "brico-io",
+    "wikidata": "Q15965705",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/doityourself"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.bricoio.it/"
+  },
+  {
+    "brandId": "brico-ok",
+    "wikidata": "Q124719999",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/doityourself"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.bricook.it/"
+  },
+  {
+    "brandId": "bricocenter",
+    "wikidata": "Q3644563",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/doityourself"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.bricocenter.it"
+  },
+  {
+    "brandId": "bricofer",
+    "wikidata": "Q126012596",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/doityourself"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.bricofer.it/"
+  },
+  {
+    "brandId": "brillux",
+    "wikidata": "Q917229",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/paint"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.brillux.de"
+  },
+  {
+    "brandId": "brooksfield",
+    "wikidata": "Q3645372",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.brooksfield.com/"
+  },
+  {
+    "brandId": "buchhandlung-walther-konig",
+    "wikidata": "Q998441",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/books"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.buchhandlung-walther-koenig.de"
+  },
+  {
+    "brandId": "buffetti",
+    "wikidata": "Q124810055",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/stationery"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://buffetti.it/"
+  },
+  {
+    "brandId": "bureau-vallee",
+    "wikidata": "Q18385014",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/stationery"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.bureau-vallee.fr/"
+  },
+  {
+    "brandId": "cache-cache",
+    "wikidata": "Q63064086",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.cache-cache.fr/"
+  },
+  {
+    "brandId": "caddy-s",
+    "wikidata": "Q108604630",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/chemist"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.caddys.it/"
+  },
+  {
+    "brandId": "calzedonia",
+    "wikidata": "Q1027874",
+    "origin": {
+      "source": "seed+name-suggestion-index",
+      "detail": "Abbigliamento e calzature"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.calzedonia.it/"
+  },
+  {
+    "brandId": "camaieu",
+    "wikidata": "Q2934647",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "camicissima",
+    "wikidata": null,
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "camomilla",
+    "wikidata": null,
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "capi",
+    "wikidata": "Q123846871",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/electronics"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.capi.com/"
+  },
+  {
+    "brandId": "carpisa",
+    "wikidata": "Q28035409",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/bag"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.carpisa.it"
+  },
+  {
+    "brandId": "carrefour",
+    "wikidata": "Q217599",
+    "origin": {
+      "source": "seed+name-suggestion-index",
+      "detail": "GDO / supermercati"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.carrefour.com"
+  },
+  {
+    "brandId": "carrefour-contact",
+    "wikidata": "Q2940188",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/convenience"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.carrefour.fr/enseignes/contact"
+  },
+  {
+    "brandId": "casa",
+    "wikidata": "Q1991755",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/interior_decoration"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.casashops.com"
+  },
+  {
+    "brandId": "cex",
+    "wikidata": "Q5055676",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/electronics"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://uk.webuy.com/"
+  },
+  {
+    "brandId": "chateau-d-ax",
+    "wikidata": "Q100249791",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/furniture"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.chateau-dax.it"
+  },
+  {
+    "brandId": "cineplexx",
+    "wikidata": "Q873340",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/cinema"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.cineplexx.at/"
+  },
+  {
+    "brandId": "cinestar",
+    "wikidata": "Q321889",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/cinema"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.cinestar.de"
+  },
+  {
+    "brandId": "cisalfa-sport",
+    "wikidata": "Q113535511",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/sports"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.cisalfasport.it"
+  },
+  {
+    "brandId": "citta-del-sole",
+    "wikidata": "Q115215840",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/toys"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.cittadelsole.it/ita"
+  },
+  {
+    "brandId": "coccinelle",
+    "wikidata": "Q944874",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/bag"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.coccinelle.com"
+  },
+  {
+    "brandId": "coin",
+    "wikidata": "Q1107215",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/interior_decoration"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.coin.it/"
+  },
+  {
+    "brandId": "colours-e-beauty",
+    "wikidata": "Q113291420",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/jewelry"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://coloursandbeauty.it"
+  },
+  {
+    "brandId": "comet",
+    "wikidata": "Q3777340",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/electronics"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.gruppocomet.it/"
+  },
+  {
+    "brandId": "compro-oro",
+    "wikidata": null,
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/jewelry"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "conad",
+    "wikidata": "Q639075",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.conad.it/"
+  },
+  {
+    "brandId": "conad-city",
+    "wikidata": "Q57543102",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "conad-superstore",
+    "wikidata": "Q118129616",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "conbipel",
+    "wikidata": "Q3685952",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.conbipel.com"
+  },
+  {
+    "brandId": "conforama",
+    "wikidata": "Q541134",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/furniture"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.conforama.fr/"
+  },
+  {
+    "brandId": "coop",
+    "wikidata": "Q1129774",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.e-coop.it/"
+  },
+  {
+    "brandId": "coop-q52851660",
+    "wikidata": "Q52851660",
+    "origin": {
+      "source": "seed+name-suggestion-index",
+      "detail": "GDO / supermercati"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.skupina.coop/"
+  },
+  {
+    "brandId": "coop-fi",
+    "wikidata": "Q4004707",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.coopfirenze.it/"
+  },
+  {
+    "brandId": "costantin",
+    "wikidata": "Q48800790",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.costantin.com"
+  },
+  {
+    "brandId": "crai",
+    "wikidata": "Q3696429",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.crai-supermercati.it"
+  },
+  {
+    "brandId": "dammann-freres",
+    "wikidata": "Q3012927",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/tea"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.dammann.fr/"
+  },
+  {
+    "brandId": "dan-john",
+    "wikidata": "Q116304215",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.danjohn.com/"
+  },
+  {
+    "brandId": "decathlon",
+    "wikidata": "Q509349",
+    "origin": {
+      "source": "seed+name-suggestion-index",
+      "detail": "Abbigliamento e calzature"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.decathlon.com"
+  },
+  {
+    "brandId": "deco",
+    "wikidata": "Q65127915",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.supermercatideco.it/"
+  },
+  {
+    "brandId": "dm",
+    "wikidata": "Q266572",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/chemist"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.dm.de/"
+  },
+  {
+    "brandId": "doppelganger",
+    "wikidata": "Q117451227",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.doppelganger.it/"
+  },
+  {
+    "brandId": "doppio-malto",
+    "wikidata": "Q125285187",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/restaurant"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.doppiomalto.com/"
+  },
+  {
+    "brandId": "douglas",
+    "wikidata": "Q2052213",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/perfumery"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.douglas.de/"
+  },
+  {
+    "brandId": "dpiu",
+    "wikidata": "Q3709955",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.d-piu.com/"
+  },
+  {
+    "brandId": "dr-max",
+    "wikidata": "Q56317371",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/pharmacy"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.drmax.eu/"
+  },
+  {
+    "brandId": "edwin",
+    "wikidata": "Q5346176",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "ego",
+    "wikidata": null,
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "ekom",
+    "wikidata": "Q62073442",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.ekomdiscount.it"
+  },
+  {
+    "brandId": "enercoop",
+    "wikidata": "Q24936353",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.coopalleanza3-0.it/oltre-la-spesa/carburanti-coop.html"
+  },
+  {
+    "brandId": "energas",
+    "wikidata": "Q124623439",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.energasq8.it/"
+  },
+  {
+    "brandId": "enerpetroli",
+    "wikidata": "Q114647217",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.enerpetroli.it/"
+  },
+  {
+    "brandId": "eni-shop",
+    "wikidata": "Q565594",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/convenience"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.eni.com/"
+  },
+  {
+    "brandId": "enilive",
+    "wikidata": "Q125246327",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.enilive.it/"
+  },
+  {
+    "brandId": "equivalenza",
+    "wikidata": "Q104649798",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/perfumery"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://equivalenza.com"
+  },
+  {
+    "brandId": "esselunga",
+    "wikidata": "Q1059636",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.esselunga.it/"
+  },
+  {
+    "brandId": "euronics",
+    "wikidata": "Q184860",
+    "origin": {
+      "source": "seed+name-suggestion-index",
+      "detail": "Elettronica"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.euronics.com/"
+  },
+  {
+    "brandId": "europam",
+    "wikidata": "Q115268198",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://europam.it/"
+  },
+  {
+    "brandId": "eurospin",
+    "wikidata": "Q1374674",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.eurospin.it/"
+  },
+  {
+    "brandId": "ewa",
+    "wikidata": null,
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "exki",
+    "wikidata": "Q251760",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fast_food"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://exki.com/"
+  },
+  {
+    "brandId": "expert",
+    "wikidata": "Q680990",
+    "origin": {
+      "source": "seed+name-suggestion-index",
+      "detail": "Elettronica"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.expert.org/"
+  },
+  {
+    "brandId": "famila",
+    "wikidata": "Q1395108",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.famila.it"
+  },
+  {
+    "brandId": "felbermayr",
+    "wikidata": "Q19687619",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/trade"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.felbermayr.cc"
+  },
+  {
+    "brandId": "feltrinelli",
+    "wikidata": "Q380568",
+    "origin": {
+      "source": "seed+wikidata-search",
+      "detail": "Libri e cultura",
+      "verify": true
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.feltrinellieditore.it/"
+  },
+  {
+    "brandId": "fielmann",
+    "wikidata": "Q457822",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/optician"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.fielmann.de/"
+  },
+  {
+    "brandId": "fiorella-rubino",
+    "wikidata": "Q122674550",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.fiorellarubino.com/"
+  },
+  {
+    "brandId": "fit-express",
+    "wikidata": "Q129424680",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/leisure/fitness_centre"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.fitexpress.it"
+  },
+  {
+    "brandId": "fitactive",
+    "wikidata": "Q123807531",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/leisure/fitness_centre"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.fitactive.it/"
+  },
+  {
+    "brandId": "five-guys",
+    "wikidata": "Q1131810",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fast_food"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.fiveguys.com"
+  },
+  {
+    "brandId": "flower-burger",
+    "wikidata": "Q67168925",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fast_food"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.flowerburger.it"
+  },
+  {
+    "brandId": "flying-tiger-copenhagen",
+    "wikidata": "Q2786319",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/variety_store"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://flyingtiger.com"
+  },
+  {
+    "brandId": "franco-manca",
+    "wikidata": "Q28404417",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/restaurant"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.francomanca.co.uk"
+  },
+  {
+    "brandId": "freddo",
+    "wikidata": "Q28823999",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/ice_cream"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://freddo.com.ar/"
+  },
+  {
+    "brandId": "funside",
+    "wikidata": "Q131386237",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/books"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://funside.it/"
+  },
+  {
+    "brandId": "gabor",
+    "wikidata": "Q1488760",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/shoes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.gabor.com"
+  },
+  {
+    "brandId": "giap",
+    "wikidata": "Q107609037",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.giap.net/"
+  },
+  {
+    "brandId": "gifi",
+    "wikidata": "Q3105439",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/variety_store"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.gifi.fr/"
+  },
+  {
+    "brandId": "giocheria",
+    "wikidata": "Q126032681",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/toys"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://giocheria.it/"
+  },
+  {
+    "brandId": "giunti",
+    "wikidata": "Q3107961",
+    "origin": {
+      "source": "seed+wikidata-search",
+      "detail": "Libri e cultura",
+      "verify": true
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "giunti-al-punto",
+    "wikidata": "Q76505309",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/books"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.giuntialpunto.it"
+  },
+  {
+    "brandId": "globo",
+    "wikidata": "Q115774790",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.globomoda.com/"
+  },
+  {
+    "brandId": "gnp",
+    "wikidata": "Q113950825",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.nordpetroli.it/"
+  },
+  {
+    "brandId": "goldenpoint",
+    "wikidata": "Q115401664",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.goldenpoint.com"
+  },
+  {
+    "brandId": "google-play",
+    "wikidata": "Q79576",
+    "origin": {
+      "source": "seed+wikidata-search",
+      "detail": "Gift card multi-brand",
+      "verify": true
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://play.google.com/"
+  },
+  {
+    "brandId": "grandvision",
+    "wikidata": "Q105644278",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/optician"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.grandvision.it"
+  },
+  {
+    "brandId": "grom",
+    "wikidata": "Q3776892",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/ice_cream"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.gromgelato.com/it/it/home.html"
+  },
+  {
+    "brandId": "gulliver",
+    "wikidata": "Q110454395",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.supergulliver.it"
+  },
+  {
+    "brandId": "gutteridge",
+    "wikidata": "Q114399516",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.gutteridge.com/"
+  },
+  {
+    "brandId": "h-e-m",
+    "wikidata": "Q188326",
+    "origin": {
+      "source": "seed+name-suggestion-index",
+      "detail": "Abbigliamento e calzature"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www2.hm.com"
+  },
+  {
+    "brandId": "hamleys",
+    "wikidata": "Q60299",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/toys"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.hamleys.com/"
+  },
+  {
+    "brandId": "happy-casa",
+    "wikidata": "Q126901260",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/houseware"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://shop.happycasastore.it/"
+  },
+  {
+    "brandId": "harmont-e-blaine",
+    "wikidata": "Q3783405",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.harmontblaine.com"
+  },
+  {
+    "brandId": "histoire-d-or",
+    "wikidata": "Q62529245",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/jewelry"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.histoiredor.com"
+  },
+  {
+    "brandId": "hoka",
+    "wikidata": "Q16908664",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/sports"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.hoka.com/"
+  },
+  {
+    "brandId": "idexe",
+    "wikidata": "Q129995614",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://idexe.com/"
+  },
+  {
+    "brandId": "ies",
+    "wikidata": "Q62287387",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://molgroupitaly.it/it/mol-group-italy/mol-group-italy-chi-siamo/ies-italiana-energia-e-servizi"
+  },
+  {
+    "brandId": "ikea",
+    "wikidata": "Q54078",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/furniture"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.ikea.com"
+  },
+  {
+    "brandId": "il-fornaio",
+    "wikidata": null,
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/bakery"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "il-forno",
+    "wikidata": null,
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/bakery"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "il-pane-quotidiano",
+    "wikidata": null,
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/bakery"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "iliad",
+    "wikidata": "Q55433734",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/mobile_phone"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.iliad.it/"
+  },
+  {
+    "brandId": "in-s-mercato",
+    "wikidata": "Q105615834",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://insmercato.it"
+  },
+  {
+    "brandId": "incoop",
+    "wikidata": "Q131934414",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/convenience"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "inmotion",
+    "wikidata": "Q109648041",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/electronics"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.inmotionstores.com/"
+  },
+  {
+    "brandId": "inter-cars",
+    "wikidata": "Q115922509",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/car_parts"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://intercars.eu/en"
+  },
+  {
+    "brandId": "intimissimi",
+    "wikidata": "Q305404",
+    "origin": {
+      "source": "seed+name-suggestion-index",
+      "detail": "Abbigliamento e calzature"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.intimissimi.com"
+  },
+  {
+    "brandId": "ip",
+    "wikidata": "Q3788748",
+    "origin": {
+      "source": "seed+name-suggestion-index",
+      "detail": "Carburanti"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://ip.gruppoapi.com/"
+  },
+  {
+    "brandId": "iper",
+    "wikidata": "Q3801479",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.iper.it"
+  },
+  {
+    "brandId": "iperal",
+    "wikidata": "Q3801481",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.iperal.it"
+  },
+  {
+    "brandId": "ipercoop",
+    "wikidata": "Q6064990",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "isola-dei-tesori",
+    "wikidata": "Q52798218",
+    "origin": {
+      "source": "seed+wikidata-search",
+      "detail": "Pet",
+      "verify": true
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "ita-airways",
+    "wikidata": "Q108251249",
+    "origin": {
+      "source": "seed+wikidata-search",
+      "detail": "Viaggi e trasporti",
+      "verify": true
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.ita-airways.com/"
+  },
+  {
+    "brandId": "italmark",
+    "wikidata": "Q126392586",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.italmark.it"
+  },
+  {
+    "brandId": "italo",
+    "wikidata": "Q16566771",
+    "origin": {
+      "source": "seed+wikidata-search",
+      "detail": "Viaggi e trasporti",
+      "verify": true
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "jack-wolfskin",
+    "wikidata": "Q536133",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/outdoor"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.jack-wolfskin.com/"
+  },
+  {
+    "brandId": "jean-louis-david",
+    "wikidata": "Q64445174",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/hairdresser"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.jeanlouisdavid.com"
+  },
+  {
+    "brandId": "jeff-de-bruges",
+    "wikidata": "Q3176626",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/chocolate"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.jeff-de-bruges.com/"
+  },
+  {
+    "brandId": "jennyfer",
+    "wikidata": "Q3177174",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.jennyfer.com"
+  },
+  {
+    "brandId": "johnson-fitness-e-wellness",
+    "wikidata": "Q120785852",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/sports"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.johnsonfitness.com/"
+  },
+  {
+    "brandId": "joueclub",
+    "wikidata": "Q3187152",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/toys"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.joueclub.fr/"
+  },
+  {
+    "brandId": "jules",
+    "wikidata": "Q3188386",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.jules.fr/"
+  },
+  {
+    "brandId": "julius-meinl",
+    "wikidata": "Q670154",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/cafe"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://juliusmeinl.com/"
+  },
+  {
+    "brandId": "kasanova",
+    "wikidata": "Q116214505",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/houseware"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.kasanova.com"
+  },
+  {
+    "brandId": "kate-spade-new-york",
+    "wikidata": "Q6375797",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.katespade.com/"
+  },
+  {
+    "brandId": "kebhouze",
+    "wikidata": "Q130465663",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fast_food"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://kebhouze.com/"
+  },
+  {
+    "brandId": "keropetrol",
+    "wikidata": "Q124336939",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://keropetrol.com"
+  },
+  {
+    "brandId": "kik",
+    "wikidata": "Q883965",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.kik.de/"
+  },
+  {
+    "brandId": "kiko",
+    "wikidata": "Q263391",
+    "origin": {
+      "source": "seed+wikidata-search",
+      "detail": "Profumerie e beauty",
+      "verify": true
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "kocca",
+    "wikidata": "Q122167421",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://kocca.it/"
+  },
+  {
+    "brandId": "korperformen",
+    "wikidata": "Q117455940",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/leisure/fitness_centre"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.körperformen.com/"
+  },
+  {
+    "brandId": "l-agence-automobiliere",
+    "wikidata": "Q120734335",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/car"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://agenceauto.com"
+  },
+  {
+    "brandId": "l-erbolario",
+    "wikidata": "Q116304294",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/herbalist"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.erbolario.com/"
+  },
+  {
+    "brandId": "l-isola-dei-tesori",
+    "wikidata": "Q108578003",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/pet"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.isoladeitesori.it"
+  },
+  {
+    "brandId": "la-casa-de-las-carcasas",
+    "wikidata": "Q127275290",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/mobile_phone_accessories"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "la-feltrinelli",
+    "wikidata": "Q96311190",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/books"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://laFeltrinelli.it"
+  },
+  {
+    "brandId": "la-piadineria",
+    "wikidata": "Q108195414",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fast_food"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.lapiadineria.com"
+  },
+  {
+    "brandId": "la-rinascente",
+    "wikidata": "Q1050061",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/department_store"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.rinascente.it"
+  },
+  {
+    "brandId": "last-minute-tour",
+    "wikidata": "Q110960763",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/travel_agency"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.lastminutetour.com/"
+  },
+  {
+    "brandId": "leroy-merlin",
+    "wikidata": "Q889624",
+    "origin": {
+      "source": "seed+name-suggestion-index",
+      "detail": "Casa e bricolage"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://lemanapro.ru"
+  },
+  {
+    "brandId": "lidl",
+    "wikidata": "Q151954",
+    "origin": {
+      "source": "seed+name-suggestion-index",
+      "detail": "GDO / supermercati"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.lidl.de"
+  },
+  {
+    "brandId": "loro",
+    "wikidata": "Q131832194",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.loro.it/"
+  },
+  {
+    "brandId": "lovable",
+    "wikidata": "Q122223926",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.lovable.it/"
+  },
+  {
+    "brandId": "maisons-du-monde",
+    "wikidata": "Q3280364",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/furniture"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.maisonsdumonde.com"
+  },
+  {
+    "brandId": "malvon",
+    "wikidata": "Q109877196",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fast_food"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.malvon.es/"
+  },
+  {
+    "brandId": "margherita-conad",
+    "wikidata": "Q126035555",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/convenience"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "marionnaud",
+    "wikidata": "Q1129073",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/perfumery"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.marionnaud.fr/"
+  },
+  {
+    "brandId": "maxi-zoo",
+    "wikidata": "Q108403242",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/pet"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.maxizoo.fr"
+  },
+  {
+    "brandId": "mcfit",
+    "wikidata": "Q871302",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/leisure/fitness_centre"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.mcfit.com"
+  },
+  {
+    "brandId": "md",
+    "wikidata": "Q3841263",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.mdspa.it/"
+  },
+  {
+    "brandId": "mediaworld",
+    "wikidata": "Q2381223",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/electronics"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.mediamarkt.com/"
+  },
+  {
+    "brandId": "mega",
+    "wikidata": null,
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "mes-demoiselles-paris",
+    "wikidata": "Q101427858",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.mesdemoisellesparis.com"
+  },
+  {
+    "brandId": "metano",
+    "wikidata": "Q62294765",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "metro",
+    "wikidata": "Q13610282",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/wholesale"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.metro.de/"
+  },
+  {
+    "brandId": "migros",
+    "wikidata": "Q680727",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.migros.ch/en"
+  },
+  {
+    "brandId": "mim",
+    "wikidata": null,
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "mix-markt",
+    "wikidata": "Q327854",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.mixmarkt.eu/"
+  },
+  {
+    "brandId": "mondadori",
+    "wikidata": "Q85355",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/books"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.mondadorigroup.com"
+  },
+  {
+    "brandId": "mondo-convenienza",
+    "wikidata": "Q55830962",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/furniture"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.mondoconv.it"
+  },
+  {
+    "brandId": "mpreis",
+    "wikidata": "Q873491",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.mpreis.at/"
+  },
+  {
+    "brandId": "mrs-sporty",
+    "wikidata": "Q100718953",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/leisure/fitness_centre"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.mrssporty.de"
+  },
+  {
+    "brandId": "muji",
+    "wikidata": "Q708789",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/department_store"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://ryohin-keikaku.jp"
+  },
+  {
+    "brandId": "naheva",
+    "wikidata": "Q113291289",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.naheva.it/"
+  },
+  {
+    "brandId": "naima",
+    "wikidata": "Q128205270",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/perfumery"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.naima.it/"
+  },
+  {
+    "brandId": "natura",
+    "wikidata": "Q123564924",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/gift"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.naturaselection.com/"
+  },
+  {
+    "brandId": "naturasi",
+    "wikidata": "Q60840755",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.naturasi.it"
+  },
+  {
+    "brandId": "nau",
+    "wikidata": "Q122148631",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/optician"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.nau.it/"
+  },
+  {
+    "brandId": "netflix",
+    "wikidata": "Q907311",
+    "origin": {
+      "source": "seed+wikidata-search",
+      "detail": "Gift card multi-brand",
+      "verify": true
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.netflix.com/"
+  },
+  {
+    "brandId": "nkd",
+    "wikidata": "Q927272",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.nkd.com/"
+  },
+  {
+    "brandId": "nonsolosport",
+    "wikidata": "Q124213642",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.nonsolosport.it/"
+  },
+  {
+    "brandId": "nuna-lie",
+    "wikidata": "Q113291269",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://nunalie.eu"
+  },
+  {
+    "brandId": "nuvolari",
+    "wikidata": "Q130702590",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.nuvolari.biz/"
+  },
+  {
+    "brandId": "o-tacos",
+    "wikidata": "Q28494040",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fast_food"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://o-tacos.com"
+  },
+  {
+    "brandId": "oakberry-acai-bowls",
+    "wikidata": "Q104870840",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fast_food"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://oakberry.com/"
+  },
+  {
+    "brandId": "obi",
+    "wikidata": "Q300518",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/doityourself"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.obi.com/"
+  },
+  {
+    "brandId": "odeon",
+    "wikidata": "Q6127470",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/cinema"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.odeon.co.uk/"
+  },
+  {
+    "brandId": "odstore",
+    "wikidata": "Q130492509",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/confectionery"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://odstore.it/"
+  },
+  {
+    "brandId": "okaidi",
+    "wikidata": "Q3350027",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.okaidi.com"
+  },
+  {
+    "brandId": "old-wild-west",
+    "wikidata": "Q25402475",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/restaurant"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.oldwildwest.it/"
+  },
+  {
+    "brandId": "oltre",
+    "wikidata": "Q117351787",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.oltre.com/"
+  },
+  {
+    "brandId": "original-marines",
+    "wikidata": "Q114399255",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.originalmarines.com/"
+  },
+  {
+    "brandId": "orocash",
+    "wikidata": "Q127363029",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/gold_buyer"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.orocash.it/"
+  },
+  {
+    "brandId": "ovs",
+    "wikidata": "Q2042514",
+    "origin": {
+      "source": "seed+name-suggestion-index",
+      "detail": "Abbigliamento e calzature"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.ovs.it/it/it/"
+  },
+  {
+    "brandId": "pam",
+    "wikidata": "Q105615038",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.pampanorama.it/marchi/pam-panorama.html"
+  },
+  {
+    "brandId": "pam-local",
+    "wikidata": "Q105614389",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/convenience"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.gruppopam.it/pam-local/"
+  },
+  {
+    "brandId": "pans-e-company",
+    "wikidata": "Q11697586",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fast_food"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.pansandcompany.com/"
+  },
+  {
+    "brandId": "parafarmacia-conad",
+    "wikidata": null,
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/pharmacy"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "patagonia",
+    "wikidata": "Q1660552",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.patagonia.com"
+  },
+  {
+    "brandId": "patrizia-pepe",
+    "wikidata": "Q3897831",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.patriziapepe.com"
+  },
+  {
+    "brandId": "penny",
+    "wikidata": "Q284688",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.penny.de"
+  },
+  {
+    "brandId": "pepco",
+    "wikidata": "Q11815580",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://pepco.pl/"
+  },
+  {
+    "brandId": "petit-bateau",
+    "wikidata": "Q3377090",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.petit-bateau.com"
+  },
+  {
+    "brandId": "petmark",
+    "wikidata": "Q133849688",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/pet"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.petmark.it/"
+  },
+  {
+    "brandId": "piazza-italia",
+    "wikidata": "Q3902241",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.piazzaitalia.it"
+  },
+  {
+    "brandId": "pimkie",
+    "wikidata": "Q1758066",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.pimkie.com"
+  },
+  {
+    "brandId": "pinalli",
+    "wikidata": "Q113291240",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/perfumery"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.pinalli.it"
+  },
+  {
+    "brandId": "pitaya",
+    "wikidata": "Q114970230",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fast_food"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.pitaya-thaistreetfood.com/"
+  },
+  {
+    "brandId": "pittarello",
+    "wikidata": "Q105393574",
+    "origin": {
+      "source": "seed+wikidata-search",
+      "detail": "Abbigliamento e calzature",
+      "verify": true
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "pittarosso",
+    "wikidata": "Q105643314",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/shoes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.pittarosso.com"
+  },
+  {
+    "brandId": "poke-house",
+    "wikidata": "Q123399421",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fast_food"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://poke-house.com/"
+  },
+  {
+    "brandId": "poltronesofa",
+    "wikidata": "Q80833069",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/furniture"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.poltronesofa.com/"
+  },
+  {
+    "brandId": "pompe-bianche",
+    "wikidata": null,
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "pompea",
+    "wikidata": "Q130729934",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.pompea.com/"
+  },
+  {
+    "brandId": "prenatal",
+    "wikidata": "Q105961413",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/baby_goods"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.prenatal.com"
+  },
+  {
+    "brandId": "primadonna",
+    "wikidata": "Q116774671",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/shoes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.primadonnacollection.com/"
+  },
+  {
+    "brandId": "primigi",
+    "wikidata": "Q122205702",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.primigi.it"
+  },
+  {
+    "brandId": "prix",
+    "wikidata": "Q61994819",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.prixquality.com/"
+  },
+  {
+    "brandId": "q8",
+    "wikidata": "Q4119207",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.q8.com/"
+  },
+  {
+    "brandId": "q8-easy",
+    "wikidata": "Q1806948",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.q8.it/"
+  },
+  {
+    "brandId": "ray-ban",
+    "wikidata": "Q653941",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/optician"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.ray-ban.com/"
+  },
+  {
+    "brandId": "retitalia",
+    "wikidata": "Q119135752",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.retitalia.eu/"
+  },
+  {
+    "brandId": "rexel",
+    "wikidata": "Q962489",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/electrical"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.rexel.com/"
+  },
+  {
+    "brandId": "rinascimento",
+    "wikidata": "Q114723272",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.rinascimento.com/"
+  },
+  {
+    "brandId": "risparmio-casa",
+    "wikidata": "Q125936928",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/houseware"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.risparmiocasa.com"
+  },
+  {
+    "brandId": "roadhouse",
+    "wikidata": "Q7339591",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/restaurant"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.roadhouse.it/"
+  },
+  {
+    "brandId": "rossopomodoro",
+    "wikidata": "Q16598843",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/restaurant"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.rossopomodoro.it"
+  },
+  {
+    "brandId": "salmoiraghi-e-vigano",
+    "wikidata": "Q21272314",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/optician"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.salmoiraghievigano.it"
+  },
+  {
+    "brandId": "san-marco-petroli",
+    "wikidata": "Q124623464",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.smpetroli.it/"
+  },
+  {
+    "brandId": "satur",
+    "wikidata": "Q133240376",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/houseware"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.satur.it"
+  },
+  {
+    "brandId": "scarpe-e-scarpe",
+    "wikidata": "Q114723045",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/shoes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.scarpescarpestore.com/"
+  },
+  {
+    "brandId": "seidensticker",
+    "wikidata": "Q1797834",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.seidensticker.com"
+  },
+  {
+    "brandId": "sephora",
+    "wikidata": "Q2408041",
+    "origin": {
+      "source": "seed+name-suggestion-index",
+      "detail": "Profumerie e beauty"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.sephora.com"
+  },
+  {
+    "brandId": "sergent-major",
+    "wikidata": "Q62521738",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.sergent-major.com"
+  },
+  {
+    "brandId": "si-con-te",
+    "wikidata": "Q118442109",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.siconte.it/"
+  },
+  {
+    "brandId": "sigma",
+    "wikidata": "Q3977979",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.supersigma.com/"
+  },
+  {
+    "brandId": "sisa",
+    "wikidata": "Q3943661",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.supersisa.com/"
+  },
+  {
+    "brandId": "sisley",
+    "wikidata": "Q12054325",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://sisley.com"
+  },
+  {
+    "brandId": "smooy",
+    "wikidata": "Q21573945",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/ice_cream"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://smooy.com"
+  },
+  {
+    "brandId": "snipes",
+    "wikidata": "Q42306166",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/shoes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.snipes.com"
+  },
+  {
+    "brandId": "sonepar",
+    "wikidata": "Q2301315",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/electrical"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.sonepar.com/"
+  },
+  {
+    "brandId": "sottotono",
+    "wikidata": "Q131107075",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://sottotono.it/"
+  },
+  {
+    "brandId": "spar",
+    "wikidata": "Q610492",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.spar-international.com/"
+  },
+  {
+    "brandId": "spazio-conad",
+    "wikidata": "Q118130063",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.conad.it/"
+  },
+  {
+    "brandId": "spizzico",
+    "wikidata": "Q1419041",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fast_food"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.spizzico.it/"
+  },
+  {
+    "brandId": "splendidi-e-splendenti",
+    "wikidata": "Q121745022",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/chemist"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.splendidisplendenti.it"
+  },
+  {
+    "brandId": "sportler",
+    "wikidata": "Q109336458",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/sports"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.sportler.com/"
+  },
+  {
+    "brandId": "spotify",
+    "wikidata": "Q689141",
+    "origin": {
+      "source": "seed+wikidata-search",
+      "detail": "Gift card multi-brand",
+      "verify": true
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.spotify.com"
+  },
+  {
+    "brandId": "starbucks-reserve",
+    "wikidata": "Q71150001",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/cafe"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.starbucksreserve.com/"
+  },
+  {
+    "brandId": "stefanel",
+    "wikidata": "Q2338087",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.stefanel.com"
+  },
+  {
+    "brandId": "stroili-oro",
+    "wikidata": "Q106611306",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/jewelry"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.stroilioro.com"
+  },
+  {
+    "brandId": "suavinex",
+    "wikidata": "Q122258837",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/baby_goods"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.suavinex.com/"
+  },
+  {
+    "brandId": "superconti",
+    "wikidata": "Q69381940",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.superconti.eu/"
+  },
+  {
+    "brandId": "supermercati-zazzeron",
+    "wikidata": "Q108805425",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.supermercatizazzeron.com/"
+  },
+  {
+    "brandId": "sushi-shop",
+    "wikidata": "Q3505657",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fast_food"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.sushishop.eu/"
+  },
+  {
+    "brandId": "sushiko",
+    "wikidata": "Q135399093",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/restaurant"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://sushiko.it"
+  },
+  {
+    "brandId": "taco-bell",
+    "wikidata": "Q752941",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fast_food"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.tacobell.com/"
+  },
+  {
+    "brandId": "takko-fashion",
+    "wikidata": "Q1371302",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.takko.com/"
+  },
+  {
+    "brandId": "tamoil",
+    "wikidata": "Q706793",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.tamoil.com"
+  },
+  {
+    "brandId": "tea-shop",
+    "wikidata": "Q111730818",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/tea"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.teashop.com"
+  },
+  {
+    "brandId": "tecnomat",
+    "wikidata": "Q111716870",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/doityourself"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.bricoman.it"
+  },
+  {
+    "brandId": "tedi",
+    "wikidata": "Q1364603",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/variety_store"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.tedi.com/"
+  },
+  {
+    "brandId": "the-coffee",
+    "wikidata": "Q112042753",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/cafe"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.thecoffee.jp"
+  },
+  {
+    "brandId": "the-space-cinema",
+    "wikidata": "Q3989406",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/cinema"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.thespacecinema.it/"
+  },
+  {
+    "brandId": "thun",
+    "wikidata": "Q3990930",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/gift"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.thun.com"
+  },
+  {
+    "brandId": "ticketmaster",
+    "wikidata": "Q2609162",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/ticket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.ticketmaster.com"
+  },
+  {
+    "brandId": "tiger",
+    "wikidata": "Q19939",
+    "origin": {
+      "source": "seed+wikidata-search",
+      "detail": "Casa e bricolage",
+      "verify": true
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "tigota",
+    "wikidata": "Q107464330",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/chemist"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.tigota.it"
+  },
+  {
+    "brandId": "tigre",
+    "wikidata": "Q114567803",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.oasitigre.it/"
+  },
+  {
+    "brandId": "tigre-amico",
+    "wikidata": "Q114567814",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  },
+  {
+    "brandId": "tigros",
+    "wikidata": "Q24935610",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.tigros.it"
+  },
+  {
+    "brandId": "tim",
+    "wikidata": "Q1120617",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/mobile_phone"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.tim.it/"
+  },
+  {
+    "brandId": "todis",
+    "wikidata": "Q3992174",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.todis.it/"
+  },
+  {
+    "brandId": "toys-center",
+    "wikidata": "Q105340071",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/toys"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.toyscenter.it/"
+  },
+  {
+    "brandId": "trenitalia",
+    "wikidata": "Q286650",
+    "origin": {
+      "source": "seed+wikidata-search",
+      "detail": "Viaggi e trasporti",
+      "verify": true
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.trenitalia.com"
+  },
+  {
+    "brandId": "trony",
+    "wikidata": "Q3999692",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/electronics"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.trony.it"
+  },
+  {
+    "brandId": "tuodi",
+    "wikidata": "Q3706995",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.tuodi.it/"
+  },
+  {
+    "brandId": "ubik",
+    "wikidata": "Q103169450",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/books"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.ubiklibri.it"
+  },
+  {
+    "brandId": "uci",
+    "wikidata": "Q521922",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/cinema"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.uci-kinowelt.de/"
+  },
+  {
+    "brandId": "udon",
+    "wikidata": "Q115679798",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/restaurant"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.udon.com/"
+  },
+  {
+    "brandId": "unes",
+    "wikidata": "Q131740233",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/supermarket"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.unes.it/"
+  },
+  {
+    "brandId": "unieuro",
+    "wikidata": "Q4004687",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/electronics"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.unieuro.it/"
+  },
+  {
+    "brandId": "upim",
+    "wikidata": "Q1414836",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/department_store"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.upim.com"
+  },
+  {
+    "brandId": "valmano",
+    "wikidata": "Q116151710",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/jewelry"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.valmano.de/"
+  },
+  {
+    "brandId": "vega-carburanti",
+    "wikidata": "Q66087902",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fuel"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.vegacarburanti.it/"
+  },
+  {
+    "brandId": "viajes-el-corte-ingles",
+    "wikidata": "Q115268048",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/travel_agency"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.viajeselcorteingles.es/"
+  },
+  {
+    "brandId": "virgin-active",
+    "wikidata": "Q4013942",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/leisure/fitness_centre"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.virginactive.co.uk/"
+  },
+  {
+    "brandId": "vodafone",
+    "wikidata": "Q122141",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/mobile_phone"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.vodafone.com/"
+  },
+  {
+    "brandId": "vomfass",
+    "wikidata": "Q2533008",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/deli"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://de.benetton.com/"
+  },
+  {
+    "brandId": "warhammer",
+    "wikidata": "Q587270",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/games"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.warhammer.com/"
+  },
+  {
+    "brandId": "wheelup",
+    "wikidata": "Q96141546",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.wheelup.it/"
+  },
+  {
+    "brandId": "wind-tre",
+    "wikidata": "Q28119223",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/mobile_phone"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.windtre.it/"
+  },
+  {
+    "brandId": "wok-to-walk",
+    "wikidata": "Q4020634",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/amenity/fast_food"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.woktowalk.com/"
+  },
+  {
+    "brandId": "wolford",
+    "wikidata": "Q431607",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.wolford.com/"
+  },
+  {
+    "brandId": "wycon-cosmetics",
+    "wikidata": "Q55831243",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/cosmetics"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.wyconcosmetics.com"
+  },
+  {
+    "brandId": "yamamay",
+    "wikidata": "Q2599214",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "http://www.yamamay.com/"
+  },
+  {
+    "brandId": "yesss-electrical",
+    "wikidata": "Q91307483",
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/electrical"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.yesss-fr.com/"
+  },
+  {
+    "brandId": "zalando",
+    "wikidata": "Q136570",
+    "origin": {
+      "source": "seed+wikidata-search",
+      "detail": "Gift card multi-brand",
+      "verify": true
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.zalando.de/"
+  },
+  {
+    "brandId": "zara",
+    "wikidata": "Q147662",
+    "origin": {
+      "source": "seed+name-suggestion-index",
+      "detail": "Abbigliamento e calzature"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.zara.com/"
+  },
+  {
+    "brandId": "zooplus",
+    "wikidata": "Q220327",
+    "origin": {
+      "source": "seed+wikidata-search",
+      "detail": "Pet",
+      "verify": true
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": "https://www.zooplus.de/"
+  },
+  {
+    "brandId": "zuiki",
+    "wikidata": null,
+    "origin": {
+      "source": "name-suggestion-index",
+      "detail": "brands/shop/clothes"
+    },
+    "color": {
+      "source": "fallback-palette",
+      "verify": true
+    },
+    "logo": {
+      "source": "missing",
+      "verify": true
+    },
+    "website": null
+  }
+]

@@ -1,4 +1,4 @@
-import { SAMPLE_BRANDS } from './catalog';
+import { TEST_BRANDS } from './testFixtures';
 import { draftToParams, parseDraftParams, resolveDraftBrand } from './draft';
 
 describe('draft', () => {
@@ -22,11 +22,11 @@ describe('draft', () => {
   });
 
   it('risolve il brand da mostrare', () => {
+    expect(resolveDraftBrand({ kind: 'existing', brandId: 'cinema-lux' }, TEST_BRANDS)?.name).toBe(
+      'Cinema Lux',
+    );
     expect(
-      resolveDraftBrand({ kind: 'existing', brandId: 'cinema-lux' }, SAMPLE_BRANDS)?.name,
-    ).toBe('Cinema Lux');
-    expect(
-      resolveDraftBrand({ kind: 'new', name: 'Bottega Rosa', swatchKey: 'rosa' }, SAMPLE_BRANDS),
+      resolveDraftBrand({ kind: 'new', name: 'Bottega Rosa', swatchKey: 'rosa' }, TEST_BRANDS),
     ).toMatchObject({
       monogram: 'BR',
       color: '#EE8778',

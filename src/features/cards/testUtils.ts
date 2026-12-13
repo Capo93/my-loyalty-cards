@@ -1,4 +1,4 @@
-import { SAMPLE_BRANDS } from './catalog';
+import { TEST_BRANDS } from './testFixtures';
 import { useCardsStore } from './store/useCardsStore';
 import type { LoyaltyCard } from './types';
 
@@ -20,5 +20,5 @@ export function makeCard(
 }
 
 export function resetStore(cards: LoyaltyCard[] = []) {
-  useCardsStore.setState({ brands: [...SAMPLE_BRANDS], cards });
+  useCardsStore.setState({ customBrands: [...TEST_BRANDS], cards });
 }

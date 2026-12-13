@@ -1,9 +1,14 @@
 import { waitFor } from '@testing-library/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { SAMPLE_BRANDS } from '../catalog';
+import { TEST_BRANDS } from '../testFixtures';
 import { makeCard, resetStore } from '../testUtils';
-import { CARDS_BACKUP_KEY, CARDS_STORAGE_KEY, useCardsStore } from './useCardsStore';
+import {
+  CARDS_BACKUP_KEY,
+  CARDS_STORAGE_KEY,
+  migrateCardsState,
+  useCardsStore,
+} from './useCardsStore';
 import { useStorageStatus } from './useStorageStatus';
 
 describe('useCardsStore', () => {
@@ -35,7 +40,7 @@ describe('useCardsStore', () => {
       number: '123456',
       format: 'qr',
     });
-    const brand = useCardsStore.getState().brands.find((b) => b.id === card.brandId);
+    const brand = useCardsStore.getState().customBrands.find((b) => b.id === card.brandId);
     expect(brand).toMatchObject({
       name: 'Bottega Rosa',
       monogram: 'BR',
@@ -82,14 +87,14 @@ describe('useCardsStore', () => {
     await AsyncStorage.setItem(
       CARDS_STORAGE_KEY,
       JSON.stringify({
-        state: { brands: [SAMPLE_BRANDS[6], badBrand], cards: [valid, orphan, badAlias] },
+        state: { brands: [TEST_BRANDS[6], badBrand], cards: [valid, orphan, badAlias] },
         version: 1,
       }),
     );
     await useCardsStore.persist.rehydrate();
     const state = useCardsStore.getState();
     expect(state.cards.map((c) => c.id)).toEqual([valid.id]);
-    expect(state.brands).toHaveLength(SAMPLE_BRANDS.length);
+    expect(state.customBrands.map((b) => b.id)).toEqual(['cinema-lux']);
     expect(useStorageStatus.getState().status).toBe('partial');
     await waitFor(() => expect(useStorageStatus.getState().backupSaved).toBe(true));
     const backup = await AsyncStorage.getItem(CARDS_BACKUP_KEY);
@@ -128,7 +133,9 @@ describe('useCardsStore', () => {
       number: '1234',
       format: 'barcode',
     });
-    expect(useCardsStore.getState().brands.find((b) => b.id === card.brandId)?.monogram).toBe('SS');
+    expect(useCardsStore.getState().customBrands.find((b) => b.id === card.brandId)?.monogram).toBe(
+      'SS',
+    );
     expect(() =>
       useCardsStore.getState().addCard({
         brand: { kind: 'existing', brandId: 'cinema-lux' },
@@ -137,5 +144,29 @@ describe('useCardsStore', () => {
         format: 'barcode',
       }),
     ).toThrow();
+  });
+
+  it('migra la versione 1: tiene i brand dell\u2019utente e quelli usati da una carta', () => {
+    const custom = { ...TEST_BRANDS[0]!, id: 'custom-abc' };
+    const card = makeCard({ brandId: 'cinema-lux' });
+    const migrated = migrateCardsState({ brands: [...TEST_BRANDS, custom], cards: [card] }, 1) as {
+      customBrands: { id: string }[];
+    };
+    expect(migrated.customBrands.map((b) => b.id)).toEqual(['cinema-lux', 'custom-abc']);
+    expect(migrateCardsState({ customBrands: [], cards: [] }, 2)).toEqual({
+      customBrands: [],
+      cards: [],
+    });
+  });
+
+  it('accetta carte dei brand del catalogo', () => {
+    const card = useCardsStore.getState().addCard({
+      brand: { kind: 'existing', brandId: 'esselunga' },
+      alias: '',
+      number: '1234',
+      format: 'barcode',
+    });
+    expect(card.brandId).toBe('esselunga');
+    expect(useCardsStore.getState().customBrands).toHaveLength(TEST_BRANDS.length);
   });
 });

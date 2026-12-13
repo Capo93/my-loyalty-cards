@@ -31,3 +31,28 @@ export function mixColors(from: string, to: string, amount: number): string {
 export function stackTone(color: string, depth: number): string {
   return mixColors(color, WHITE, Math.min(depth * 0.12, 0.36));
 }
+
+function relativeLuminance(hex: string): number {
+  const [r, g, b] = toRgb(hex).map((c) => {
+    const v = c / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  }) as [number, number, number];
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** Rapporto di contrasto WCAG tra due colori (1–21). */
+export function contrastRatio(a: string, b: string): number {
+  const la = relativeLuminance(a);
+  const lb = relativeLuminance(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+export const LIGHT_TEXT = WHITE;
+export const DARK_TEXT = '#111827';
+
+/** Testo bianco o quasi nero, quello con il contrasto maggiore sullo sfondo (WCAG AA ≥ 4.5 quando possibile). */
+export function readableTextColor(background: string): string {
+  return contrastRatio(background, LIGHT_TEXT) >= contrastRatio(background, DARK_TEXT)
+    ? LIGHT_TEXT
+    : DARK_TEXT;
+}

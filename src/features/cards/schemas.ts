@@ -50,7 +50,7 @@ export const cardSchema = z.object({
 
 /** Involucro dello stato persistito: i singoli record si validano uno per uno (vedi lo store). */
 export const persistedEnvelopeSchema = z.object({
-  brands: z.array(z.unknown()),
+  customBrands: z.array(z.unknown()),
   cards: z.array(z.unknown()),
 });
 

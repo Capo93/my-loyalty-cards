@@ -12,16 +12,16 @@ import { COLORS, RADII, SPACING, TYPOGRAPHY } from '@/theme';
 import { CodeView } from '../components/CodeView';
 import { FormatToggle } from '../components/FormatToggle';
 import { parseDraftParams, resolveDraftBrand } from '../draft';
+import { useAllBrands } from '../hooks/useCardsData';
 import { useSaveCard } from '../hooks/useSaveCard';
 import { firstError, manualNumberSchema } from '../schemas';
-import { useCardsStore } from '../store/useCardsStore';
 import type { CodeFormat } from '../types';
 
 /** Passo 2b: inserimento manuale con anteprima del codice generato. */
 export function ManualEntryScreen() {
   const params = useLocalSearchParams();
   const router = useRouter();
-  const brands = useCardsStore((s) => s.brands);
+  const brands = useAllBrands();
   const draft = parseDraftParams(params);
   const { save, error: saveError } = useSaveCard(draft);
   const [format, setFormat] = useState<CodeFormat>('barcode');

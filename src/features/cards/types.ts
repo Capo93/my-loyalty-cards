@@ -9,6 +9,8 @@ export interface Brand {
   color: string;
   /** Colore di testo e sigla sulla carta. */
   onColor: string;
+  /** Asset del logo (solo brand del catalogo; mai persistito). */
+  logo?: number;
 }
 
 export interface LoyaltyCard {
