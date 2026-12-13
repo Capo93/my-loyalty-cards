@@ -50,14 +50,14 @@
   {
     "brandId": "aldi",
     "brandName": "Aldi",
-    "color": "#334155",
-    "logo": ""
+    "color": "#1482AF",
+    "logo": "brands/aldi.svg"
   },
   {
     "brandId": "ale-hop",
     "brandName": "ALE-HOP",
     "color": "#1F5BE6",
-    "logo": ""
+    "logo": "brands/ale-hop.svg"
   },
   {
     "brandId": "alice",
@@ -68,8 +68,8 @@
   {
     "brandId": "amazon",
     "brandName": "Amazon",
-    "color": "#1F5BE6",
-    "logo": ""
+    "color": "#FF6201",
+    "logo": "brands/amazon.svg"
   },
   {
     "brandId": "amorino",
@@ -81,7 +81,7 @@
     "brandId": "apple",
     "brandName": "Apple",
     "color": "#C2410C",
-    "logo": ""
+    "logo": "brands/apple.svg"
   },
   {
     "brandId": "arcaplanet",
@@ -99,19 +99,19 @@
     "brandId": "as-24",
     "brandName": "AS 24",
     "color": "#B42318",
-    "logo": ""
+    "logo": "brands/as-24.png"
   },
   {
     "brandId": "autogrill",
     "brandName": "Autogrill",
-    "color": "#BE185D",
-    "logo": ""
+    "color": "#ED1C2E",
+    "logo": "brands/autogrill.svg"
   },
   {
     "brandId": "avia",
     "brandName": "Avia",
-    "color": "#047857",
-    "logo": ""
+    "color": "#ED1C24",
+    "logo": "brands/avia.svg"
   },
   {
     "brandId": "b-petrol",
@@ -158,8 +158,8 @@
   {
     "brandId": "brico",
     "brandName": "Brico",
-    "color": "#334155",
-    "logo": ""
+    "color": "#FFDE17",
+    "logo": "brands/brico.svg"
   },
   {
     "brandId": "brico-io",
@@ -381,12 +381,6 @@
     "brandId": "coop",
     "brandName": "Coop",
     "color": "#047857",
-    "logo": ""
-  },
-  {
-    "brandId": "coop-q52851660",
-    "brandName": "Coop",
-    "color": "#B42318",
     "logo": ""
   },
   {

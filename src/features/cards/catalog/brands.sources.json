@@ -155,12 +155,14 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Aldi Süd 2017 logo.svg",
+      "license": "Public domain",
+      "author": "Unknown authorUnknown author"
     },
     "website": "https://www.aldi-sued.de/"
   },
@@ -176,8 +178,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Alehop logo.svg",
+      "license": "Public domain",
+      "author": "ALE-HOP"
     },
     "website": "https://www.ale-hop.org/"
   },
@@ -206,12 +210,14 @@
       "detail": "Gift card multi-brand"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Amazon 2024.svg",
+      "license": "Public domain",
+      "author": "Amazon.com, Inc., Koto, and NaN (typeface creator)"
     },
     "website": "https://www.amazon.com/"
   },
@@ -245,8 +251,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Apple logo black.svg",
+      "license": "Public domain",
+      "author": "Original:  Rob Janoff"
     },
     "website": "https://apple.com/at/"
   },
@@ -296,7 +304,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:LOGO AS 24.png",
+      "license": "Public domain",
+      "author": "Automatic Station",
       "verify": true
     },
     "website": "https://www.as24.com/"
@@ -309,12 +320,14 @@
       "detail": "brands/amenity/restaurant"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Autogrill-Logo.svg",
+      "license": "Public domain",
+      "author": "Autogrill S.p.A."
     },
     "website": "https://www.autogrill.com/"
   },
@@ -326,12 +339,14 @@
       "detail": "brands/shop/convenience"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:AVIA International logo.svg",
+      "license": "Public domain",
+      "author": "Unknown authorUnknown author"
     },
     "website": "https://avia-international.com"
   },
@@ -463,12 +478,14 @@
       "detail": "Casa e bricolage"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Brico logo.svg",
+      "license": "Public domain",
+      "author": "Brico"
     },
     "website": "https://www.brico.be/"
   },
@@ -1100,23 +1117,6 @@
       "verify": true
     },
     "website": "https://www.e-coop.it/"
-  },
-  {
-    "brandId": "coop-q52851660",
-    "wikidata": "Q52851660",
-    "origin": {
-      "source": "seed+name-suggestion-index",
-      "detail": "GDO / supermercati"
-    },
-    "color": {
-      "source": "fallback-palette",
-      "verify": true
-    },
-    "logo": {
-      "source": "missing",
-      "verify": true
-    },
-    "website": "https://www.skupina.coop/"
   },
   {
     "brandId": "coop-fi",

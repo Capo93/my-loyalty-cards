@@ -4,33 +4,27 @@ Generato da `scripts/build-brands.ts`. Non modificarlo a mano.
 
 | Metrica | Valore |
 | --- | --- |
-| Brand | 323 |
-| Con logo | 5 (1.5%) |
-| Logo vettoriale (SVG) | 3 (0.9%) |
-| Logo raster (PNG/JPG, non ridimensionato) | 2 |
-| Senza logo | 318 |
+| Brand | 322 |
+| Con logo | 13 (4.0%) |
+| Logo vettoriale (SVG) | 10 (3.1%) |
+| Logo raster (PNG/JPG, non ridimensionato) | 3 |
+| Senza logo | 309 |
 | Colore da Wikidata | 0 |
-| Colore stimato (da verificare) | 323 |
-| Contrasto < 4.5:1 sia con bianco sia con #111827 | 0 |
+| Colore stimato (da verificare) | 322 |
+| Contrasto < 4.5:1 sia con bianco sia con #111827 | 3 |
 | Brand del seed trovati con ricerca per nome (da verificare) | 16 |
+| Brand mantenuti perché già pubblicati (non più nelle fonti) | 0 |
 
-> Esecuzione incompleta: Wikimedia ha limitato i download (HTTP 429). Rilanciare lo script con `BRANDS_UA_CONTACT` impostato: la cache riprende da dove si è fermato.
+> Esecuzione incompleta: alcuni loghi non sono stati scaricati (limiti o errori di rete; per Wikimedia impostare `BRANDS_UA_CONTACT`). Sono stati mantenuti quelli già pubblicati; rilanciare lo script: la cache riprende da dove si è fermato.
 
 ## Brand senza logo
 - A&O (`a-e-o`)
 - Accessorize (`accessorize`)
 - Acqua & Sapone (`acqua-e-sapone`)
-- Aldi (`aldi`)
-- ALE-HOP (`ale-hop`)
 - Alice (`alice`)
-- Amazon (`amazon`)
 - Amorino (`amorino`)
-- Apple (`apple`)
 - Arcaplanet (`arcaplanet`)
 - Ard Discount (`ard-discount`)
-- AS 24 (`as-24`)
-- Autogrill (`autogrill`)
-- Avia (`avia`)
 - B-Petrol (`b-petrol`)
 - Barry's (`barry-s`)
 - Bennet (`bennet`)
@@ -38,7 +32,6 @@ Generato da `scripts/build-brands.ts`. Non modificarlo a mano.
 - Billy Tacos (`billy-tacos`)
 - Bluespirit (`bluespirit`)
 - Bottega Verde (`bottega-verde`)
-- Brico (`brico`)
 - Brico io (`brico-io`)
 - Brico OK (`brico-ok`)
 - BricoCenter (`bricocenter`)
@@ -76,7 +69,6 @@ Generato da `scripts/build-brands.ts`. Non modificarlo a mano.
 - Conbipel (`conbipel`)
 - Conforama (`conforama`)
 - Coop (`coop`)
-- Coop (`coop-q52851660`)
 - Coop.fi (`coop-fi`)
 - Costantin (`costantin`)
 - Crai (`crai`)
@@ -339,6 +331,7 @@ Generato da `scripts/build-brands.ts`. Non modificarlo a mano.
 ## Loghi raster da sostituire con SVG o PNG 512×512
 - 100 Montaditos (`brands/100-montaditos.png`)
 - Alcott (`brands/alcott.png`)
+- AS 24 (`brands/as-24.png`)
 
 ## Colori stimati
 - 100 Montaditos: #0F766E (fallback-palette)
@@ -349,17 +342,17 @@ Generato da `scripts/build-brands.ts`. Non modificarlo a mano.
 - Acqua & Sapone: #B42318 (fallback-palette)
 - Action: #001489 (estimated-from-logo)
 - Alcott: #0F766E (fallback-palette)
-- Aldi: #334155 (fallback-palette)
+- Aldi: #1482AF (estimated-from-logo)
 - ALE-HOP: #1F5BE6 (fallback-palette)
 - Alice: #B42318 (fallback-palette)
-- Amazon: #1F5BE6 (fallback-palette)
+- Amazon: #FF6201 (estimated-from-logo)
 - Amorino: #1F5BE6 (fallback-palette)
 - Apple: #C2410C (fallback-palette)
 - Arcaplanet: #334155 (fallback-palette)
 - Ard Discount: #B42318 (fallback-palette)
 - AS 24: #B42318 (fallback-palette)
-- Autogrill: #BE185D (fallback-palette)
-- Avia: #047857 (fallback-palette)
+- Autogrill: #ED1C2E (estimated-from-logo)
+- Avia: #ED1C24 (estimated-from-logo)
 - B-Petrol: #7C3AED (fallback-palette)
 - Barry's: #047857 (fallback-palette)
 - Bennet: #C2410C (fallback-palette)
@@ -367,7 +360,7 @@ Generato da `scripts/build-brands.ts`. Non modificarlo a mano.
 - Billy Tacos: #7C3AED (fallback-palette)
 - Bluespirit: #047857 (fallback-palette)
 - Bottega Verde: #BE185D (fallback-palette)
-- Brico: #334155 (fallback-palette)
+- Brico: #FFDE17 (estimated-from-logo)
 - Brico io: #047857 (fallback-palette)
 - Brico OK: #047857 (fallback-palette)
 - BricoCenter: #B42318 (fallback-palette)
@@ -405,7 +398,6 @@ Generato da `scripts/build-brands.ts`. Non modificarlo a mano.
 - Conbipel: #1F5BE6 (fallback-palette)
 - Conforama: #C2410C (fallback-palette)
 - Coop: #047857 (fallback-palette)
-- Coop: #B42318 (fallback-palette)
 - Coop.fi: #1F5BE6 (fallback-palette)
 - Costantin: #C2410C (fallback-palette)
 - Crai: #7C3AED (fallback-palette)

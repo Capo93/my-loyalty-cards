@@ -4,7 +4,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { storage } from '@/services/storage';
 import { createId, monogram } from '@/utils/text';
 
-import { findSwatch, isCatalogBrandId } from '../catalog';
+import { findSwatch, isCatalogBrandId, placeholderBrand } from '../catalog';
 import {
   aliasSchema,
   brandNameSchema,
@@ -167,10 +167,16 @@ export const useCardsStore = create<CardsState>()(
         const customBrands = brands.valid.filter((b) => !isCatalogBrandId(b.id));
         const customIds = new Set(customBrands.map((b) => b.id));
         const cards = validItems(envelope.data.cards, cardSchema);
-        const kept = cards.valid.filter(
-          (c) => isCatalogBrandId(c.brandId) || customIds.has(c.brandId),
-        );
-        if (brands.dropped > 0 || kept.length < envelope.data.cards.length) {
+        // Una carta valida non si scarta mai per il brand: se il suo brand non esiste più
+        // (es. un id uscito dal catalogo) riceve un brand segnaposto e resta all'utente.
+        for (const c of cards.valid) {
+          if (!isCatalogBrandId(c.brandId) && !customIds.has(c.brandId)) {
+            customIds.add(c.brandId);
+            customBrands.push(placeholderBrand(c.brandId));
+          }
+        }
+        const kept = cards.valid;
+        if (brands.dropped > 0 || cards.dropped > 0) {
           useStorageStatus.setState({ status: 'partial' });
           // Dopo il backup si riscrive lo stato ripulito, così lo scarto non si ripete a ogni avvio.
           backupRawData().then((saved) => {

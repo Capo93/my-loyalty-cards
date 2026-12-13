@@ -50,3 +50,11 @@ export function findCatalogBrand(id: string): Brand | undefined {
 export function isCatalogBrandId(id: string): boolean {
   return CATALOG_BY_ID.has(id);
 }
+
+/**
+ * Brand segnaposto per una carta il cui brand non esiste più (es. id uscito dal catalogo):
+ * la carta resta visibile e utilizzabile invece di essere scartata. Contrasto 6:1.
+ */
+export function placeholderBrand(id: string): Brand {
+  return { id, name: 'Brand non disponibile', monogram: '?', color: '#5B6472', onColor: '#FFFFFF' };
+}

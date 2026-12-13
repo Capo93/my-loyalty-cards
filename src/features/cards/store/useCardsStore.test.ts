@@ -93,8 +93,10 @@ describe('useCardsStore', () => {
     );
     await useCardsStore.persist.rehydrate();
     const state = useCardsStore.getState();
-    expect(state.cards.map((c) => c.id)).toEqual([valid.id]);
-    expect(state.customBrands.map((b) => b.id)).toEqual(['cinema-lux']);
+    // La carta del brand sconosciuto resta, con un brand segnaposto.
+    expect(state.cards.map((c) => c.id)).toEqual([valid.id, orphan.id]);
+    expect(state.customBrands.map((b) => b.id)).toEqual(['cinema-lux', 'sconosciuto']);
+    expect(state.customBrands[1]?.name).toBe('Brand non disponibile');
     expect(useStorageStatus.getState().status).toBe('partial');
     await waitFor(() => expect(useStorageStatus.getState().backupSaved).toBe(true));
     const backup = await AsyncStorage.getItem(CARDS_BACKUP_KEY);
@@ -106,7 +108,7 @@ describe('useCardsStore', () => {
     useStorageStatus.setState({ status: 'ok' });
     await useCardsStore.persist.rehydrate();
     expect(useStorageStatus.getState().status).toBe('ok');
-    expect(useCardsStore.getState().cards.map((c) => c.id)).toEqual([valid.id]);
+    expect(useCardsStore.getState().cards.map((c) => c.id)).toEqual([valid.id, orphan.id]);
   });
 
   it('con un blob illeggibile parte vuota, segnala l\u2019errore e conserva una copia', async () => {
@@ -168,5 +170,17 @@ describe('useCardsStore', () => {
     });
     expect(card.brandId).toBe('esselunga');
     expect(useCardsStore.getState().customBrands).toHaveLength(TEST_BRANDS.length);
+  });
+
+  it('un brand salvato con l\u2019id di un brand del catalogo cede il posto al catalogo', async () => {
+    const card = makeCard({ brandId: 'esselunga' });
+    const shadow = { ...TEST_BRANDS[0]!, id: 'esselunga', name: 'Finto' };
+    await AsyncStorage.setItem(
+      CARDS_STORAGE_KEY,
+      JSON.stringify({ state: { customBrands: [shadow], cards: [card] }, version: 2 }),
+    );
+    await useCardsStore.persist.rehydrate();
+    expect(useCardsStore.getState().customBrands).toEqual([]);
+    expect(useCardsStore.getState().cards.map((c) => c.id)).toEqual([card.id]);
   });
 });

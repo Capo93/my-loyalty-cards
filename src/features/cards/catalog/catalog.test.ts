@@ -13,6 +13,8 @@ describe('catalogo brand', () => {
       expect(b.brandId).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
     }
     const names = brandsJson.map((b) => b.brandName);
+    // Due voci con lo stesso nome sarebbero indistinguibili nella scelta (anche a screen reader).
+    expect(new Set(names.map((n) => n.toLowerCase())).size).toBe(names.length);
     expect([...names].sort((a, b) => a.localeCompare(b, 'it'))).toEqual(names);
   });
 
