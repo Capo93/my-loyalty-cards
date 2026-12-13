@@ -3,6 +3,11 @@
  *
  *   npm run brands:build             # usa la cache se presente
  *   npm run brands:build -- --refresh  # riscarica tutte le fonti
+ *   npm run brands:build -- --reset-ids  # SOLO prima della prima pubblicazione: riassegna gli id
+ *
+ * Gli id pubblicati sono chiavi delle carte salvate dagli utenti: lo script li riprende sempre
+ * (per ID Wikidata o per nome) e non li rimuove mai. Un brand uscito dalle fonti resta nel
+ * catalogo, marcato "retained" in brands.sources.json.
  *
  * Fonti, in ordine: name-suggestion-index (brand presenti in Italia + lista seed),
  * Wikidata (P154 logo, P465 colore, P856 sito), Wikimedia Commons (file del logo e licenza).
@@ -23,6 +28,16 @@ import path from 'node:path';
 
 import { optimize } from 'svgo';
 
+import {
+  assignBrandIds,
+  dominantSvgColor,
+  hexToRgb,
+  isSafeSvg,
+  normalizeHex,
+  normalizeName,
+  type PublishedIds,
+} from './brands/lib.ts';
+
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CACHE_DIR = path.join(ROOT, 'scripts', '.cache');
 const CATALOG_DIR = path.join(ROOT, 'src', 'features', 'cards', 'catalog');
@@ -41,9 +56,13 @@ const UA_CONTACT = process.env.BRANDS_UA_CONTACT?.trim();
 const USER_AGENT = `brand-catalog-build-script/1.0${UA_CONTACT ? ` (${UA_CONTACT})` : ''}`;
 /** Oltre questa attesa (Retry-After) si smette di scaricare loghi per questa esecuzione. */
 const MAX_RETRY_WAIT_MS = 60_000;
-let logoDownloadsBlocked = false;
+/** Host che hanno imposto attese lunghe: per questa esecuzione non si interrogano più. */
+const blockedHosts = new Set<string>();
+/** Vero se almeno un logo non è stato scaricato per un errore temporaneo: non si cancella nulla. */
+let incompleteRun = false;
 
 const REFRESH = process.argv.includes('--refresh');
+const RESET_IDS = process.argv.includes('--reset-ids');
 const MAX_SVG_BYTES = 300_000;
 const MAX_RASTER_BYTES = 1_000_000;
 
@@ -85,20 +104,6 @@ function log(message: string): void {
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-function slugify(value: string): string {
-  return value
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .replace(/&/g, ' e ')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
-
-function normalizeName(value: string): string {
-  return slugify(value).replace(/-/g, '');
 }
 
 async function cached(key: string, load: () => Promise<string>): Promise<string> {
@@ -144,13 +149,13 @@ async function fetchBinary(
   url: string,
   attempt = 1,
 ): Promise<{ bytes: Buffer; mime: string } | null> {
+  const host = new URL(url).host;
+  if (blockedHosts.has(host)) return null;
   const response = await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
   if (response.status === 429 && retryDelay(response, attempt) > MAX_RETRY_WAIT_MS) {
-    // Bloccati per minuti: si chiude il catalogo senza i loghi mancanti; la cache riprende da qui.
-    logoDownloadsBlocked = true;
-    log(
-      `! ${new URL(url).host} chiede di attendere ${response.headers.get('retry-after')} s: loghi rimanenti saltati`,
-    );
+    // Bloccati per minuti: si chiude il catalogo senza i loghi di questo host; la cache riprende.
+    blockedHosts.add(host);
+    log(`! ${host} chiede di attendere ${response.headers.get('retry-after')} s: loghi saltati`);
     return null;
   }
   if ((response.status === 429 || response.status === 503) && attempt < MAX_ATTEMPTS) {
@@ -178,11 +183,6 @@ function chunk<T>(items: readonly T[], size: number): T[][] {
 
 // ---------------------------------------------------------------- colori
 
-function hexToRgb(hex: string): [number, number, number] {
-  const n = parseInt(hex.slice(1), 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-
 function relativeLuminance(hex: string): number {
   const [r, g, b] = hexToRgb(hex).map((c) => {
     const s = c / 255;
@@ -197,46 +197,6 @@ function contrastRatio(a: string, b: string): number {
     number,
   ];
   return (l1 + 0.05) / (l2 + 0.05);
-}
-
-function normalizeHex(value: string): string | null {
-  const v = value.trim().replace(/^#/, '');
-  if (/^[0-9a-f]{6}$/i.test(v)) return `#${v.toUpperCase()}`;
-  if (/^[0-9a-f]{3}$/i.test(v))
-    return `#${v
-      .split('')
-      .map((c) => c + c)
-      .join('')
-      .toUpperCase()}`;
-  return null;
-}
-
-/** Colore dominante "di marca" in un SVG: il più frequente escludendo bianchi, neri e grigi. */
-function dominantSvgColor(svg: string): string | null {
-  const counts = new Map<string, number>();
-  const add = (hex: string | null) => {
-    if (!hex) return;
-    const [r, g, b] = hexToRgb(hex);
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    if (max - min < 30) return; // grigi, bianco e nero
-    counts.set(hex, (counts.get(hex) ?? 0) + 1);
-  };
-  for (const m of svg.matchAll(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g))
-    add(normalizeHex(m[1] ?? ''));
-  for (const m of svg.matchAll(/rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)/g)) {
-    const hex = [m[1], m[2], m[3]].map((c) => Number(c).toString(16).padStart(2, '0')).join('');
-    add(normalizeHex(hex));
-  }
-  let best: string | null = null;
-  let bestCount = 0;
-  for (const [hex, count] of [...counts.entries()].sort(([a], [b]) => a.localeCompare(b))) {
-    if (count > bestCount) {
-      best = hex;
-      bestCount = count;
-    }
-  }
-  return best;
 }
 
 /** Ultimo ripiego: colore stabile derivato dal nome, sempre da verificare. */
@@ -294,22 +254,29 @@ async function searchWikidata(name: string): Promise<string | null> {
   return data.search?.[0]?.id ?? null;
 }
 
-async function seedCandidates(nsi: NsiFile): Promise<Candidate[]> {
+async function seedCandidates(nsi: NsiFile, italian: Candidate[]): Promise<Candidate[]> {
   const seed = JSON.parse(await readFile(SEED_FILE, 'utf8')) as {
     categories: Record<string, string[]>;
   };
-  // Indice per nome su tutto l'NSI (anche brand internazionali senza 'it').
+  // Indice per nome su tutto l'NSI (anche brand internazionali senza 'it'), preferendo
+  // le voci presenti in Italia: lo stesso nome può indicare brand diversi in paesi diversi.
   const byName = new Map<string, NsiItem>();
+  const isItalian = (item: NsiItem) => item.locationSet?.include?.includes('it') ?? false;
   for (const [category, { items }] of Object.entries(nsi.nsi)) {
     if (!category.startsWith('brands/')) continue;
     for (const item of items) {
+      if (!item.tags['brand:wikidata']) continue;
       const key = normalizeName(item.tags.brand ?? item.displayName);
-      if (item.tags['brand:wikidata'] && !byName.has(key)) byName.set(key, item);
+      const current = byName.get(key);
+      if (!current || (!isItalian(current) && isItalian(item))) byName.set(key, item);
     }
   }
+  const italianNames = new Set(italian.map((c) => normalizeName(c.name)));
   const out: Candidate[] = [];
   for (const [category, names] of Object.entries(seed.categories)) {
     for (const name of names) {
+      // Già presente tra i brand italiani dell'NSI: non si aggiunge un omonimo.
+      if (italianNames.has(normalizeName(name))) continue;
       const hit = byName.get(normalizeName(name));
       if (hit) {
         out.push({
@@ -419,80 +386,94 @@ type LogoResult = {
   source: FieldSource & { license?: string; author?: string };
 };
 
+/** SVG sicuro e ottimizzato entro MAX_SVG_BYTES, oppure null. Controllo prima e dopo svgo. */
 function optimizeSvg(svg: string): string | null {
-  if (/<script\b/i.test(svg) || /\son\w+\s*=/i.test(svg)) return null; // niente SVG con script
+  if (!isSafeSvg(svg)) return null;
   const result = optimize(svg, {
     multipass: true,
     plugins: ['preset-default', 'removeDimensions', 'removeScripts'],
   });
-  return result.data;
+  return isSafeSvg(result.data) && Buffer.byteLength(result.data) <= MAX_SVG_BYTES
+    ? result.data
+    : null;
 }
+
+/** Logo da una risposta binaria: SVG ripulito o PNG/JPEG entro MAX_RASTER_BYTES. */
+function toLogo(
+  brandId: string,
+  bytes: Buffer,
+  mime: string,
+  source: LogoResult['source'],
+): LogoResult | null {
+  if (mime === 'image/svg+xml') {
+    const svg = optimizeSvg(bytes.toString('utf8'));
+    return svg ? { file: `${brandId}.svg`, ext: 'svg', bytes: Buffer.from(svg), source } : null;
+  }
+  if ((mime === 'image/png' || mime === 'image/jpeg') && bytes.length <= MAX_RASTER_BYTES) {
+    const ext = mime === 'image/png' ? 'png' : 'jpg';
+    return { file: `${brandId}.${ext}`, ext, bytes, source };
+  }
+  return null;
+}
+
+/** Scarica (con cache per chiave, mai per URL con token) un'immagine: mime e byte, o null. */
+async function cachedImage(
+  key: string,
+  url: string,
+): Promise<{ bytes: Buffer; mime: string } | null> {
+  const raw = await cachedUnlessEmpty(key, async () => {
+    await sleep(1000);
+    const res = await fetchBinary(url);
+    return res ? JSON.stringify({ mime: res.mime, data: res.bytes.toString('base64') }) : '';
+  });
+  if (!raw) return null;
+  const parsed = JSON.parse(raw) as { mime: string; data: string };
+  return { mime: parsed.mime, bytes: Buffer.from(parsed.data, 'base64') };
+}
+
+/** Esito: logo trovato, nessun logo nelle fonti, o download fallito (riprovare più tardi). */
+type LogoOutcome = { logo: LogoResult } | { logo: null; failed: boolean };
 
 async function downloadLogo(
   brandId: string,
   commons: CommonsInfo | undefined,
   fileName: string | null,
   website: string | null,
-): Promise<LogoResult | null> {
+): Promise<LogoOutcome> {
   if (commons && fileName) {
-    const raw = logoDownloadsBlocked
-      ? ''
-      : await cachedUnlessEmpty(`logo:${commons.url}`, async () => {
-          await sleep(1000);
-          const res = await fetchBinary(commons.url);
-          return res ? res.bytes.toString('base64') : '';
-        });
-    if (raw) {
-      const bytes = Buffer.from(raw, 'base64');
-      const source = {
-        source: 'wikimedia-commons',
-        detail: `File:${fileName}`,
-        license: commons.license ?? undefined,
-        author: commons.author ?? undefined,
-      };
-      if (commons.mime === 'image/svg+xml') {
-        const svg = optimizeSvg(bytes.toString('utf8'));
-        if (svg && Buffer.byteLength(svg) <= MAX_SVG_BYTES) {
-          return { file: `${brandId}.svg`, ext: 'svg', bytes: Buffer.from(svg), source };
-        }
-      } else if (
-        (commons.mime === 'image/png' || commons.mime === 'image/jpeg') &&
-        bytes.length <= MAX_RASTER_BYTES
-      ) {
-        const ext = commons.mime === 'image/png' ? 'png' : 'jpg';
-        return { file: `${brandId}.${ext}`, ext, bytes, source: { ...source, verify: true } };
-      }
-    }
+    const res = await cachedImage(`img:${commons.url}`, commons.url);
+    // Download fallito (rete o limite): niente fallback, si riusa il logo già pubblicato.
+    if (!res) return { logo: null, failed: true };
+    const logo = toLogo(brandId, res.bytes, commons.mime, {
+      source: 'wikimedia-commons',
+      detail: `File:${fileName}`,
+      license: commons.license ?? undefined,
+      author: commons.author ?? undefined,
+      verify: commons.mime !== 'image/svg+xml' ? true : undefined,
+    });
+    if (logo) return { logo };
+    // File Commons non utilizzabile (non sicuro o troppo grande): si provano i fallback.
   }
   const domain = website ? new URL(website).hostname.replace(/^www\./, '') : null;
   if (domain && process.env.LOGO_DEV_TOKEN) {
-    const res = await fetchBinary(
+    const res = await cachedImage(
+      `logo.dev:${domain}`,
       `https://img.logo.dev/${domain}?token=${process.env.LOGO_DEV_TOKEN}&size=512&format=png`,
     );
-    if (res && res.mime === 'image/png') {
-      return {
-        file: `${brandId}.png`,
-        ext: 'png',
-        bytes: res.bytes,
-        source: { source: 'logo.dev', detail: domain },
-      };
-    }
+    const logo =
+      res && toLogo(brandId, res.bytes, res.mime, { source: 'logo.dev', detail: domain });
+    if (logo) return { logo };
   }
   if (domain && process.env.BRANDFETCH_CLIENT_ID) {
-    const res = await fetchBinary(
+    const res = await cachedImage(
+      `brandfetch:${domain}`,
       `https://cdn.brandfetch.io/${domain}/w/512/h/512/logo?c=${process.env.BRANDFETCH_CLIENT_ID}`,
     );
-    if (res && (res.mime === 'image/png' || res.mime === 'image/svg+xml')) {
-      const ext = res.mime === 'image/png' ? 'png' : 'svg';
-      return {
-        file: `${brandId}.${ext}`,
-        ext,
-        bytes: res.bytes,
-        source: { source: 'brandfetch', detail: domain },
-      };
-    }
+    const logo =
+      res && toLogo(brandId, res.bytes, res.mime, { source: 'brandfetch', detail: domain });
+    if (logo) return { logo };
   }
-  return null;
+  return { logo: null, failed: false };
 }
 
 // ---------------------------------------------------------------- output
@@ -521,11 +502,58 @@ function generatedLogosModule(brands: Brand[]): string {
   ].join('\n');
 }
 
+// ---------------------------------------------------------------- catalogo pubblicato
+
+type Published = {
+  brands: Brand[];
+  sources: Map<string, BrandSources>;
+  ids: PublishedIds;
+};
+
+function emptyPublished(): PublishedIds {
+  return { byWikidata: new Map(), byName: new Map() };
+}
+
+/** Catalogo già committato: fonte degli id da non cambiare e dei loghi da riusare. */
+async function loadPublished(): Promise<Published | null> {
+  const brandsFile = path.join(CATALOG_DIR, 'brands.json');
+  const sourcesFile = path.join(CATALOG_DIR, 'brands.sources.json');
+  if (!existsSync(brandsFile) || !existsSync(sourcesFile)) return null;
+  const brands = JSON.parse(await readFile(brandsFile, 'utf8')) as Brand[];
+  const sourceList = JSON.parse(await readFile(sourcesFile, 'utf8')) as BrandSources[];
+  const sources = new Map(sourceList.map((s) => [s.brandId, s]));
+  const ids = emptyPublished();
+  for (const b of brands) {
+    const qid = sources.get(b.brandId)?.wikidata;
+    if (qid) ids.byWikidata.set(qid, b.brandId);
+    else ids.byName.set(normalizeName(b.brandName), b.brandId);
+  }
+  return { brands, sources, ids };
+}
+
+/** Logo già pubblicato per un brand il cui download è fallito in questa esecuzione. */
+async function previousLogo(
+  brandId: string,
+  previous: Published | null,
+): Promise<LogoResult | null> {
+  const old = previous?.brands.find((b) => b.brandId === brandId);
+  const source = previous?.sources.get(brandId)?.logo;
+  if (!old?.logo || !source || source.source === 'missing') return null;
+  const file = old.logo.replace(/^brands\//, '');
+  const full = path.join(ASSETS_DIR, file);
+  if (!existsSync(full)) return null;
+  return { file, ext: path.extname(file).slice(1), bytes: await readFile(full), source };
+}
+
 // ---------------------------------------------------------------- main
 
 async function main(): Promise<void> {
   const nsi = await loadNsi();
-  const candidates = [...nsiCandidates(nsi), ...(await seedCandidates(nsi))];
+  const italian = nsiCandidates(nsi);
+  const candidates = [...italian, ...(await seedCandidates(nsi, italian))];
+  const previous = RESET_IDS ? null : await loadPublished();
+  if (RESET_IDS)
+    log('! --reset-ids: id riassegnati da zero (solo prima della prima pubblicazione)');
 
   // Deduplica: per ID Wikidata, altrimenti per nome normalizzato. La prima occorrenza vince
   // (prima l'NSI italiano, poi il seed).
@@ -546,7 +574,6 @@ async function main(): Promise<void> {
 
   const brands: Brand[] = [];
   const sources: BrandSources[] = [];
-  const usedIds = new Set<string>();
 
   const ordered = [...unique.values()].sort(
     (a, b) =>
@@ -556,19 +583,22 @@ async function main(): Promise<void> {
   await mkdir(ASSETS_DIR, { recursive: true });
   const writtenAssets = new Set<string>();
 
-  for (const c of ordered) {
-    let brandId = slugify(c.name) || 'brand';
-    if (usedIds.has(brandId))
-      brandId = `${brandId}-${(c.wikidata ?? createHash('sha1').update(c.name).digest('hex').slice(0, 6)).toLowerCase()}`;
-    usedIds.add(brandId);
+  const ids = assignBrandIds(ordered, previous?.ids ?? emptyPublished());
 
+  for (const [index, c] of ordered.entries()) {
+    const brandId = ids[index] as string;
     const info = c.wikidata ? wikidata.get(c.wikidata) : undefined;
-    const logo = await downloadLogo(
+    const outcome = await downloadLogo(
       brandId,
       info?.logoFile ? commons.get(info.logoFile) : undefined,
       info?.logoFile ?? null,
       info?.website ?? null,
     );
+    let logo = outcome.logo;
+    if (!logo && 'failed' in outcome && outcome.failed) {
+      incompleteRun = true;
+      logo = await previousLogo(brandId, previous);
+    }
 
     let color: string;
     let colorSource: FieldSource;
@@ -599,9 +629,28 @@ async function main(): Promise<void> {
     });
   }
 
+  // Id già pubblicati e usciti dalle fonti: restano nel catalogo, perché le carte li usano.
+  const produced = new Set(brands.map((b) => b.brandId));
+  for (const old of previous?.brands ?? []) {
+    if (produced.has(old.brandId)) continue;
+    const oldSource = previous?.sources.get(old.brandId);
+    const file = old.logo.replace(/^brands\//, '');
+    const hasAsset = file !== '' && existsSync(path.join(ASSETS_DIR, file));
+    if (hasAsset) writtenAssets.add(file);
+    brands.push({ ...old, logo: hasAsset ? old.logo : '' });
+    sources.push({
+      brandId: old.brandId,
+      wikidata: oldSource?.wikidata ?? null,
+      origin: { source: 'retained', detail: 'non più presente nelle fonti', verify: true },
+      color: oldSource?.color ?? { source: 'retained', verify: true },
+      logo: hasAsset && oldSource ? oldSource.logo : { source: 'missing', verify: true },
+      website: oldSource?.website ?? null,
+    });
+  }
+
   // Rimuove i loghi di brand non più presenti (solo file gestiti da questo script).
   // Non a esecuzione incompleta: un logo solo non riscaricato non va cancellato.
-  for (const file of logoDownloadsBlocked ? [] : await readdir(ASSETS_DIR)) {
+  for (const file of incompleteRun ? [] : await readdir(ASSETS_DIR)) {
     if (/\.(svg|png|jpg)$/.test(file) && !writtenAssets.has(file))
       await rm(path.join(ASSETS_DIR, file));
   }
@@ -656,7 +705,8 @@ Generato da \`scripts/build-brands.ts\`. Non modificarlo a mano.
 | Colore stimato (da verificare) | ${estimated.length} |
 | Contrasto < 4.5:1 sia con bianco sia con #111827 | ${lowContrast.length} |
 | Brand del seed trovati con ricerca per nome (da verificare) | ${toVerifyOrigin.length} |
-${logoDownloadsBlocked ? '\n> Esecuzione incompleta: Wikimedia ha limitato i download (HTTP 429). Rilanciare lo script con `BRANDS_UA_CONTACT` impostato: la cache riprende da dove si è fermato.\n' : ''}
+| Brand mantenuti perché già pubblicati (non più nelle fonti) | ${sources.filter((s) => s.origin.source === 'retained').length} |
+${incompleteRun ? '\n> Esecuzione incompleta: alcuni loghi non sono stati scaricati (limiti o errori di rete; per Wikimedia impostare `BRANDS_UA_CONTACT`). Sono stati mantenuti quelli già pubblicati; rilanciare lo script: la cache riprende da dove si è fermato.\n' : ''}
 ## Brand senza logo
 ${list(missingLogo.map((b) => `${b.brandName} (\`${b.brandId}\`)`))}
 
