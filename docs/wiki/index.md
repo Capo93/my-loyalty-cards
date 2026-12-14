@@ -22,9 +22,17 @@ Tutte le pagine sono `status: draft`: generate da un agente e in attesa di revis
 - [[GH-1-d4-kb-locale-non-verificata]]
 - [[GH-1-d5-nessun-feature-flag]]
 - [[GH-1-d6-comandi-di-verifica]]
+- [[GH-4-d1-fonti-senza-chiavi]]
+- [[GH-4-d2-catalogo-e-uso-nell-app]]
+- [[GH-4-d3-ordine-e-branch-in-pila]]
+- [[GH-4-d4-nessun-feature-flag]]
+- [[GH-4-d5-expo-image-e-svgo]]
+- [[GH-4-d6-user-agent-wikimedia]]
+- [[GH-4-d7-contatto-in-env]]
 
 ## Features
 - [[GH-1-init-progetto]]: prima versione dell'app ([[implementation-report]]).
+- [[GH-4-catalogo-brand]]: catalogo dei brand con logo e colore; il report è nella cartella della feature.
 
 ## Knowledge base del team
 La KB locale è in `docs/kb` (formato OKF, contenuti non verificati, [[GH-1-d4-kb-locale-non-verificata]]).

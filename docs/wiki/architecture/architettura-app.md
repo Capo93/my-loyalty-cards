@@ -2,9 +2,9 @@
 title: Architettura dell'app
 type: architecture
 status: draft
-sources: [GH-1]
+sources: [GH-1, GH-4]
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-14
 tags: [architettura, expo, react-native]
 description: Struttura dell'app carte fedeltà (Expo SDK 58, Expo Router, zustand), flussi di navigazione e confini tra rotte, feature e servizi.
 ---
@@ -23,6 +23,7 @@ App React Native gestita con Expo, nata con [[GH-1-init-progetto]]. Si sviluppa 
 | Codici | EAN-13 e Code 128 in TypeScript, QR con `qrcode`, resi con `react-native-svg` | `src/utils/`, `src/features/cards/components/CodeView.tsx` |
 | Fotocamera | `expo-camera` (CameraView con scansione, funziona anche sul web) | `src/features/cards/screens/ScanScreen.tsx` |
 | Luminosità | `expo-brightness` dietro `src/services/brightness.ts`, stub `.web.ts` | `src/hooks/useScreenBrightness.ts` |
+| Catalogo brand | dati generati da `scripts/build-brands.ts`, loghi con `expo-image` ([[GH-4-catalogo-brand]]) | `src/features/cards/catalog/`, `assets/brands/` |
 | Font | Plus Jakarta Sans 400–800 da `@expo-google-fonts` | `app/_layout.tsx`, `src/theme/typography.ts` |
 | Test | jest-expo, Testing Library 14, `expo-router/testing-library` | `*.test.ts(x)` accanto al codice |
 
@@ -59,9 +60,10 @@ Regole di navigazione:
 
 ## Dati
 
-- `Brand`: `id`, `name`, `monogram` (sigla al posto del logo), `color`, `onColor`.
+- `Brand`: `id`, `name`, `monogram` (sigla, usata quando manca il logo), `color`, `onColor` (scelto per contrasto WCAG), `logo` facoltativo (asset di `expo-image`).
+- I brand sono di due tipi. Quelli del **catalogo** (`CATALOG_BRANDS`) sono statici e generati da [[GH-4-catalogo-brand]]: non si persistono. Quelli **dell'utente** stanno in `customBrands`. `useAllBrands()` li unisce; `useBrand` cerca prima nel catalogo.
 - `LoyaltyCard`: `id`, `brandId`, `alias` (facoltativo), `number`, `format` (`barcode` | `qr`), `createdAt`.
-- Chiave di persistenza `my-loyalty-cards/cards`, versione 1. Al primo avvio (nessun dato) non si segnala nulla. In `merge` brand e carte si validano **uno per uno** con zod: si scartano solo i record non validi e le carte di brand inesistenti, e gli 8 brand di esempio vengono sempre reintegrati.
+- Chiave di persistenza `my-loyalty-cards/cards`, versione 2. La migrazione dalla v1 conserva i brand `custom-*` e quelli usati da una carta. Al primo avvio (nessun dato) non si segnala nulla. In `merge` brand e carte si validano **uno per uno** con zod: si scartano solo i record non validi. Un brand dell'utente con lo stesso id di un brand del catalogo viene scartato. Una carta valida con un brand sconosciuto resta, con un brand segnaposto "Brand non disponibile" (`placeholderBrand`).
 - Prima di scartare qualcosa, il dato grezzo viene copiato su `my-loyalty-cards/cards/backup`. È una chiave unica e viene scritta solo se non esiste già, quindi la prima copia non viene sovrascritta. Dopo uno scarto parziale lo stato ripulito viene riscritto, così lo scarto non si ripete a ogni avvio.
 - L'esito della lettura (`ok` | `partial` | `failed`, più `backupSaved`) sta in `useStorageStatus`, uno store **non** persistito: aggiornarlo non deve scrivere sullo storage. Con `failed` (JSON corrotto, storage inaccessibile) il layout non resta sulla splash e la Home mostra un avviso; il dato originale non viene toccato finché l'utente non salva.
 - Lo store scrive solo ciò che sa rileggere: `addCard` e `updateCard` validano con gli stessi schemi della lettura.
