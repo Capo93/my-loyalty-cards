@@ -14,6 +14,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useCardsStore } from '@/features/cards/store/useCardsStore';
 import { useStorageStatus } from '@/features/cards/store/useStorageStatus';
+import { useCloudSync } from '@/features/sync/hooks/useCloudSync';
 import { useStoreHydrated } from '@/hooks/useStoreHydrated';
 import { COLORS } from '@/theme';
 
@@ -36,6 +37,9 @@ export default function RootLayout() {
     if (ready) SplashScreen.hideAsync().catch(() => undefined);
   }, [ready]);
 
+  // Sync cloud solo dopo aver letto i dati locali: un'unione non svuota mai il cloud.
+  useCloudSync(hydrated);
+
   if (!ready) return null;
 
   return (
@@ -56,6 +60,7 @@ export default function RootLayout() {
         />
         <Stack.Screen name="add" options={{ presentation: 'fullScreenModal' }} />
         <Stack.Screen name="edit/[cardId]" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="settings" />
       </Stack>
     </SafeAreaProvider>
   );

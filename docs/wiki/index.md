@@ -22,6 +22,11 @@ Tutte le pagine sono `status: draft`: generate da un agente e in attesa di revis
 - [[GH-1-d4-kb-locale-non-verificata]]
 - [[GH-1-d5-nessun-feature-flag]]
 - [[GH-1-d6-comandi-di-verifica]]
+- [[GH-3-d1-librerie-e-web-solo-locale]]
+- [[GH-3-d2-branch-in-pila-su-gh-4]]
+- [[GH-3-d3-ripristino-con-consenso]]
+- [[GH-3-d4-solo-plugin-cloud-storage]]
+- [[GH-3-d5-tombstone-180-giorni]]
 - [[GH-4-d1-fonti-senza-chiavi]]
 - [[GH-4-d2-catalogo-e-uso-nell-app]]
 - [[GH-4-d3-ordine-e-branch-in-pila]]
@@ -32,6 +37,7 @@ Tutte le pagine sono `status: draft`: generate da un agente e in attesa di revis
 
 ## Features
 - [[GH-1-init-progetto]]: prima versione dell'app ([[implementation-report]]).
+- [[GH-3-sync-cloud]]: sincronizzazione con iCloud e Google Drive; il report è nella cartella della feature.
 - [[GH-4-catalogo-brand]]: catalogo dei brand con logo e colore; il report è nella cartella della feature.
 
 ## Knowledge base del team

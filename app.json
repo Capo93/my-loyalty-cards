@@ -36,7 +36,8 @@
           "recordAudioAndroid": false
         }
       ],
-      "expo-image"
+      "expo-image",
+      "react-native-cloud-storage"
     ]
   }
 }

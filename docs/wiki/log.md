@@ -16,3 +16,5 @@ Torna all'[[index]].
 ## 2026-12-14
 - **Creazione** (delivery GH-4, `deliver-4-catalogo-brand`): [[GH-4-catalogo-brand]], report di implementazione nella stessa cartella, decisioni da [[GH-4-d1-fonti-senza-chiavi]] a [[GH-4-d7-contatto-in-env]]. Tutte in `status: draft`.
 - **Aggiornamento**: [[architettura-app]] (catalogo statico, `customBrands`, persistenza v2, brand segnaposto). Era `draft` e non è mai stata verificata da una persona: va rivista.
+- **Creazione** (delivery GH-3, `deliver-3-sync-cloud`): [[GH-3-sync-cloud]], report di implementazione nella stessa cartella, decisioni da [[GH-3-d1-librerie-e-web-solo-locale]] a [[GH-3-d5-tombstone-180-giorni]]. Tutte in `status: draft`.
+- **Aggiornamento**: [[architettura-app]] (`updatedAt`, tombstone, rotta `/settings`, sezione Sincronizzazione). Va rivista da una persona.
