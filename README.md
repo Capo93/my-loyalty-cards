@@ -2,6 +2,17 @@
 
 App React Native (Expo) che raccoglie carte fedeltà, gift card e raccolte punti e ne mostra il codice (barcode o QR) alla cassa.
 
+## Dev container
+
+Il devcontainer serve per il target web. `node_modules` sta in un volume del container, separato da quello del Mac: i due `npm install` non si sovrascrivono i binari nativi. Il volume si attiva con **Dev Containers: Rebuild Container**. Per controllarlo: `grep node_modules /proc/mounts` deve restituire una riga.
+
+Dopo il primo avvio:
+
+```bash
+gh auth login     # autenticazione GitHub
+devkit-install    # installa il wavelop-devkit
+```
+
 ## Requisiti
 
 | Strumento             | Versione                                            |
@@ -27,7 +38,7 @@ Opzionale: `cp .env.example .env`. Per ora non serve nessuna variabile.
 | --------------------- | ---------------------------------- | ------------------------------------------------ |
 | Web, in locale        | `npx expo start --web`             | apri http://localhost:8081                       |
 | Web, nel devcontainer | `npx expo start --web --port 3000` | apri http://localhost:3000 (porta già inoltrata) |
-| iOS, su un Mac        | `npx expo run:ios`                 | vedi [Avvio su iOS](#avvio-su-ios-solo-macos)    |
+| iOS, su un Mac        | `npm run ios` (`npx expo run:ios`) | vedi [Avvio su iOS](#avvio-su-ios-solo-macos)    |
 
 Sul web la fotocamera chiede il permesso del browser. Lo slider della luminosità invece è disattivato, perché il browser non permette di cambiarla.
 
@@ -50,7 +61,7 @@ Primo avvio, dalla cartella del progetto sul Mac:
 nvm use
 rm -rf node_modules && npm install         # dipendenze con binari macOS, non quelle del container
 npx expo prebuild --platform ios --clean   # genera ios/ (è in .gitignore)
-npx expo run:ios                           # build, installa sul simulatore e avvia Metro
+npx expo run:ios                           # build, installa sul simulatore e avvia Metro (= npm run ios)
 ```
 
 Per scegliere un dispositivo: `npx expo run:ios --device` (simulatore o iPhone collegato via USB).
