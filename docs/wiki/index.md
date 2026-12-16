@@ -14,6 +14,7 @@ Tutte le pagine sono `status: draft`: generate da un agente e in attesa di revis
 
 ## Conventions
 - [[convenzioni-codice]]: convenzioni applicate nel codice (struttura, stile, piattaforme, test).
+- [[avvio-locale-ios]]: avvio su simulatore o iPhone con `expo run:ios`, node_modules separati dal devcontainer, Metro a mano.
 
 ## Decisions
 - [[GH-1-d1-repo-vuoto-solo-branch-feature]]

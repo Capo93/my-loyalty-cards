@@ -18,3 +18,8 @@ Torna all'[[index]].
 - **Aggiornamento**: [[architettura-app]] (catalogo statico, `customBrands`, persistenza v2, brand segnaposto). Era `draft` e non è mai stata verificata da una persona: va rivista.
 - **Creazione** (delivery GH-3, `deliver-3-sync-cloud`): [[GH-3-sync-cloud]], report di implementazione nella stessa cartella, decisioni da [[GH-3-d1-librerie-e-web-solo-locale]] a [[GH-3-d5-tombstone-180-giorni]]. Tutte in `status: draft`.
 - **Aggiornamento**: [[architettura-app]] (`updatedAt`, tombstone, rotta `/settings`, sezione Sincronizzazione). Va rivista da una persona.
+
+## 2026-12-16
+- **Creazione** (branch `feat/ios-bundle-id`, senza ticket): [[avvio-locale-ios]] in `status: draft`. L'avvio su iOS con `expo run:ios` è stato provato dall'utente sul Mac. Il volume `node_modules` del devcontainer non era ancora attivo: va verificato dopo il rebuild del container.
+- **Aggiornamento**: [[avvio-locale-ios]]: avvio iOS confermato dall'utente, modifica al devcontainer (volume `node_modules`) committata, script `ios`/`android` di `package.json` ora usano `expo run:*`. Il volume non era ancora montato nel container in uso. Resta `status: draft`.
+- **Handoff**: [[avvio-locale-ios]] proposta alla KB locale come `docs/kb/runbooks/expo-ios-build-locale-con-devcontainer.md` (non verificata, decisione GH-1-d4), nel draft PR #7.
