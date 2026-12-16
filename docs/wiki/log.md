@@ -21,3 +21,5 @@ Torna all'[[index]].
 
 ## 2026-12-16
 - **Creazione** (branch `feat/ios-bundle-id`, senza ticket): [[avvio-locale-ios]] in `status: draft`. L'avvio su iOS con `expo run:ios` è stato provato dall'utente sul Mac. Il volume `node_modules` del devcontainer non era ancora attivo: va verificato dopo il rebuild del container.
+- **Aggiornamento**: [[avvio-locale-ios]]: avvio iOS confermato dall'utente, modifica al devcontainer (volume `node_modules`) committata, script `ios`/`android` di `package.json` ora usano `expo run:*`. Il volume non era ancora montato nel container in uso. Resta `status: draft`.
+- **Handoff**: [[avvio-locale-ios]] proposta alla KB locale come `docs/kb/runbooks/expo-ios-build-locale-con-devcontainer.md` (non verificata, decisione GH-1-d4), nel draft PR #7.
