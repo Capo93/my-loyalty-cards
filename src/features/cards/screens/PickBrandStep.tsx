@@ -12,10 +12,10 @@ import { COLORS, SPACING, TYPOGRAPHY } from '@/theme';
 import { BrandOption } from '../components/BrandOption';
 import { NewBrandOption } from '../components/NewBrandOption';
 import { Step1Buttons } from '../components/Step1Buttons';
+import { useAllBrands } from '../hooks/useCardsData';
 import { useGoToStep2, type Step2Mode } from '../hooks/useGoToStep2';
 import { aliasSchema, firstError } from '../schemas';
 import { filterBrands } from '../selectors';
-import { useCardsStore } from '../store/useCardsStore';
 import type { Brand } from '../types';
 
 type GridItem = Brand | 'new' | 'spacer';
@@ -24,7 +24,7 @@ const COLUMNS = 3;
 /** Passo 1 (dal + della Home): scelta del brand e alias facoltativo. */
 export function PickBrandStep() {
   const router = useRouter();
-  const brands = useCardsStore((s) => s.brands);
+  const brands = useAllBrands();
   const goToStep2 = useGoToStep2();
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string>();

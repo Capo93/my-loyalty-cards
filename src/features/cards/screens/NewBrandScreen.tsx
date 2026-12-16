@@ -10,19 +10,19 @@ import { TopBar } from '@/components/TopBar';
 import { COLORS, RADII, SIZES, SPACING, TYPOGRAPHY } from '@/theme';
 import { monogram, normalizeForSearch } from '@/utils/text';
 
+import { useAllBrands } from '../hooks/useCardsData';
 import { CardPreview } from '../components/CardPreview';
 import { Step1Buttons } from '../components/Step1Buttons';
 import { SwatchPicker } from '../components/SwatchPicker';
 import { DEFAULT_SWATCH_KEY, findSwatch } from '../catalog';
 import { useGoToStep2, type Step2Mode } from '../hooks/useGoToStep2';
 import { aliasSchema, brandNameSchema, firstError } from '../schemas';
-import { useCardsStore } from '../store/useCardsStore';
 
 /** Passo 1b: brand non presente, con anteprima live. */
 export function NewBrandScreen() {
   const params = useLocalSearchParams<{ alias?: string }>();
   const router = useRouter();
-  const brands = useCardsStore((s) => s.brands);
+  const brands = useAllBrands();
   const goToStep2 = useGoToStep2();
   const [name, setName] = useState('');
   const [swatchKey, setSwatchKey] = useState(DEFAULT_SWATCH_KEY);

@@ -45,3 +45,6 @@ yarn-error.*
 
 # journal locale degli agenti
 tmp/
+
+# cache dello script del catalogo brand
+scripts/.cache/

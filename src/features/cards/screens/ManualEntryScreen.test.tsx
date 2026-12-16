@@ -14,6 +14,8 @@ describe('Flusso di aggiunta a mano', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'A mano' }));
     expect(screen.getByText('Scegli un brand oppure creane uno nuovo.')).toBeOnTheScreen();
 
+    // Il catalogo ha centinaia di brand: come l'utente, si cerca prima di scegliere.
+    await fireEvent.changeText(screen.getByLabelText('Cerca brand'), 'sole');
     await fireEvent.press(screen.getByRole('radio', { name: 'Farmacia Sole' }));
     await fireEvent.changeText(screen.getByLabelText('Alias (facoltativo)'), 'Mamma');
     await fireEvent.press(screen.getByRole('button', { name: 'A mano' }));
@@ -42,6 +44,7 @@ describe('Flusso di aggiunta a mano', () => {
   it('passo 1b: crea un brand nuovo al salvataggio', async () => {
     resetStore();
     await renderRouter(TEST_ROUTES, { initialUrl: '/add' });
+    await fireEvent.changeText(screen.getByLabelText('Cerca brand'), 'Bottega');
     await fireEvent.press(screen.getByRole('button', { name: 'Brand non presente' }));
     expect(await screen.findByText('Nuovo brand')).toBeOnTheScreen();
 
@@ -59,7 +62,9 @@ describe('Flusso di aggiunta a mano', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Salva carta' }));
 
     expect(await screen.findByRole('button', { name: 'Bottega Rosa' })).toBeOnTheScreen();
-    expect(useCardsStore.getState().brands.find((b) => b.name === 'Bottega Rosa')).toMatchObject({
+    expect(
+      useCardsStore.getState().customBrands.find((b) => b.name === 'Bottega Rosa'),
+    ).toMatchObject({
       color: '#7FB7C9',
     });
   });

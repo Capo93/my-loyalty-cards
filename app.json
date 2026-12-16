@@ -35,7 +35,9 @@
           "microphonePermission": false,
           "recordAudioAndroid": false
         }
-      ]
+      ],
+      "expo-image",
+      "react-native-cloud-storage"
     ]
   }
 }

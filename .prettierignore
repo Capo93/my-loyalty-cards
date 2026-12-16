@@ -11,3 +11,9 @@ package-lock.json
 AGENTS.md
 CLAUDE.md
 skills-lock.json
+# generati da scripts/build-brands.ts (formato deterministico dello script)
+src/features/cards/catalog/brands.json
+src/features/cards/catalog/brands.sources.json
+src/features/cards/catalog/brandLogos.generated.ts
+src/features/cards/catalog/REPORT.md
+scripts/.cache

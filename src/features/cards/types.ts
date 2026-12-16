@@ -9,6 +9,8 @@ export interface Brand {
   color: string;
   /** Colore di testo e sigla sulla carta. */
   onColor: string;
+  /** Asset del logo (solo brand del catalogo; mai persistito). */
+  logo?: number;
 }
 
 export interface LoyaltyCard {
@@ -19,7 +21,12 @@ export interface LoyaltyCard {
   number: string;
   format: CodeFormat;
   createdAt: string;
+  /** Ultima modifica (ISO): decide i conflitti della sincronizzazione. Assente nei dati della v1. */
+  updatedAt?: string;
 }
+
+/** Carte eliminate: id → data di eliminazione (ISO), perché la sync non le faccia ricomparire. */
+export type DeletedCards = Record<string, string>;
 
 export interface BrandSummary {
   brand: Brand;
