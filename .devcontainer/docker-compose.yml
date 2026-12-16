@@ -3,5 +3,11 @@ services:
     image: mcr.microsoft.com/devcontainers/javascript-node:24-bookworm
     volumes:
       - ..:/workspace:cached
+      # node_modules del container in un volume separato: binari Linux qui,
+      # binari macOS nella cartella del Mac (npm install sul Mac per le build iOS).
+      - node_modules:/workspace/node_modules
     working_dir: /workspace
     command: sleep infinity
+
+volumes:
+  node_modules:

@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -e
 
+echo "→ Dipendenze npm nel volume node_modules del container..."
+sudo chown node:node /workspace/node_modules
+npm ci
+
 echo "→ Setup claude per utente node..."
 sudo bash /workspace/.devcontainer/setup-claude-node.sh
 
@@ -16,10 +20,7 @@ grep -qF "$GHUB_ALIAS" ~/.bashrc 2>/dev/null || echo "$GHUB_ALIAS" >> ~/.bashrc
 
 echo ""
 echo "✓ Setup completato!"
-echo ""
-echo "  Avvia l'applicazione:     pnpm install && pnpm dev"
-echo "  UI  → http://localhost:3000"
-echo ""
-echo "  Configura GitHub CLI:     ghub            (alias per gh auth login, poi: gh auth status)"
-echo "  Avvia Claude Code:        claude"
-echo "  Se 'claude' non c'è:      sudo bash .devcontainer/setup-claude-node.sh"
+
+echo "  Configura GitHub CLI:     gh auth login"
+echo "  Configura devkit:         devkit-install"
+echo "  Run claude:               claude"
