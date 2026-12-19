@@ -141,15 +141,26 @@ export function CardOverlayScreen() {
       </View>
       <PageDots count={cards.length} index={index} />
 
-      <View style={styles.actions}>
-        <Button
-          label="Modifica"
-          icon="edit"
-          onPress={() =>
-            router.push({ pathname: '/edit/[cardId]', params: { cardId: current.id } })
-          }
-        />
-        <Button label="Elimina" icon="trash" variant="dangerOnDark" onPress={onDelete} />
+      <View style={styles.footer}>
+        {cards.length === 1 ? (
+          <Button
+            label="Aggiungi un'altra carta"
+            accessibilityHint={`Nuova carta ${brand.name}`}
+            icon="plus"
+            variant="secondary"
+            onPress={() => router.push({ pathname: '/add', params: { brandId: brand.id } })}
+          />
+        ) : null}
+        <View style={styles.actions}>
+          <Button
+            label="Modifica"
+            icon="edit"
+            onPress={() =>
+              router.push({ pathname: '/edit/[cardId]', params: { cardId: current.id } })
+            }
+          />
+          <Button label="Elimina" icon="trash" variant="dangerOnDark" onPress={onDelete} />
+        </View>
       </View>
     </Screen>
   );
@@ -174,5 +185,6 @@ const styles = StyleSheet.create({
   },
   pager: { marginHorizontal: -SPACING.screenHorizontal },
   list: { flexGrow: 0 },
-  actions: { flexDirection: 'row', gap: SPACING.lg, marginTop: 'auto' },
+  footer: { gap: SPACING.lg, marginTop: 'auto' },
+  actions: { flexDirection: 'row', gap: SPACING.lg },
 });

@@ -47,6 +47,22 @@ describe('Carta in sovraimpressione', () => {
     );
   });
 
+  it('con una sola carta offre la scorciatoia per un’altra carta dello stesso brand', async () => {
+    const card = makeCard({ brandId: 'cinema-lux' });
+    resetStore([card]);
+    await renderRouter(TEST_ROUTES, { initialUrl: `/card/${card.id}` });
+    await fireEvent.press(screen.getByRole('button', { name: /Aggiungi un'altra carta/ }));
+    expect(await screen.findByText('2ª carta di questo brand')).toBeOnTheScreen();
+    expect(screen.queryByLabelText('Cerca brand')).toBeNull();
+  });
+
+  it('con più carte la scorciatoia non compare', async () => {
+    const first = makeCard({ brandId: 'mercato-verde' });
+    resetStore([first, makeCard({ brandId: 'mercato-verde' })]);
+    await renderRouter(TEST_ROUTES, { initialUrl: `/card/${first.id}` });
+    expect(screen.queryByRole('button', { name: /Aggiungi un'altra carta/ })).toBeNull();
+  });
+
   it('mostra i puntini quando il brand ha più carte', async () => {
     const first = makeCard({ brandId: 'mercato-verde' });
     resetStore([first, makeCard({ brandId: 'mercato-verde' })]);
