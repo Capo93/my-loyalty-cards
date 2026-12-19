@@ -23,3 +23,6 @@ Torna all'[[index]].
 - **Creazione** (branch `feat/ios-bundle-id`, senza ticket): [[avvio-locale-ios]] in `status: draft`. L'avvio su iOS con `expo run:ios` è stato provato dall'utente sul Mac. Il volume `node_modules` del devcontainer non era ancora attivo: va verificato dopo il rebuild del container.
 - **Aggiornamento**: [[avvio-locale-ios]]: avvio iOS confermato dall'utente, modifica al devcontainer (volume `node_modules`) committata, script `ios`/`android` di `package.json` ora usano `expo run:*`. Il volume non era ancora montato nel container in uso. Resta `status: draft`.
 - **Handoff**: [[avvio-locale-ios]] proposta alla KB locale come `docs/kb/runbooks/expo-ios-build-locale-con-devcontainer.md` (non verificata, decisione GH-1-d4), nel draft PR #7.
+
+## 2026-12-19
+- **Delivery GH-8** (branch `feat/8-testflight-logo-brand`, draft PR #9): create [[GH-8-testflight-logo-brand]], il suo `implementation-report.md` e le decisioni GH-8-d1…d5, tutte in `status: draft`. Aggiornate [[architettura-app]] (scorciatoia e generazione delle icone) e [[GH-4-catalogo-brand]] (142 loghi). Nessuna delle due pagine era verificata da una persona.

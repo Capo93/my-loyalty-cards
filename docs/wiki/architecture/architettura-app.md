@@ -2,9 +2,9 @@
 title: Architettura dell'app
 type: architecture
 status: draft
-sources: [GH-1, GH-4, GH-3]
+sources: [GH-1, GH-4, GH-3, GH-8]
 created: 2026-12-11
-updated: 2026-12-14
+updated: 2026-12-19
 tags: [architettura, expo, react-native]
 description: Struttura dell'app carte fedeltà (Expo SDK 58, Expo Router, zustand), flussi di navigazione e confini tra rotte, feature e servizi.
 ---
@@ -32,7 +32,7 @@ Le motivazioni sono in [[GH-1-d2-stack-e-dipendenze]]. Non c'è un backend: i da
 
 ## Livelli
 
-- `app/`: solo rotte. Ogni file esporta una schermata di `src/features/cards/screens`. `_layout.tsx` carica i font, attende la reidratazione dello store e poi nasconde lo splash.
+- `app/`: solo rotte. Ogni file esporta una schermata di `src/features/cards/screens`. `_layout.tsx` carica i font, attende la reidratazione dello store e poi nasconde lo splash. Icone e splash nativi si generano da `assets/app-icon/` con `scripts/build-app-icons.sh` ([[GH-8-testflight-logo-brand]]).
 - `src/features/cards/`: dominio (tipi, schemi zod, catalogo brand, selettori, scelta della simbologia), store, hook, componenti e schermate.
 - `src/components/`: UI condivisa (Button, IconButton 44×44, TextField, SearchField, Screen con safe area e tastiera, Slider accessibile, EmptyState).
 - `src/services/`: integrazioni di piattaforma con varianti `.web.ts` (luminosità, conferma con `window.confirm`, storage).
@@ -55,6 +55,7 @@ Le motivazioni sono in [[GH-1-d2-stack-e-dipendenze]]. Non c'è un backend: i da
 
 Regole di navigazione:
 - Dalla Home, un brand con una carta apre direttamente `/card/[cardId]`; con più carte apre il dettaglio.
+- Nella sovraimpressione di un brand con una sola carta, "Aggiungi un'altra carta" apre `/add?brandId=` ([[GH-8-testflight-logo-brand]]).
 - Il brand scelto al passo 1 passa al passo 2 come **parametro di rotta** (`brandId`, oppure `brandName` + `swatch` per un brand nuovo, più `alias`). I parametri sono validati con zod in `draft.ts`, perché possono arrivare anche da un deep link.
 - Il brand nuovo viene creato solo al salvataggio della carta (`addCard`): chi abbandona il flusso non lascia brand orfani.
 - Dopo il salvataggio, `router.dismissTo('/')` chiude la modale e torna alla Home.

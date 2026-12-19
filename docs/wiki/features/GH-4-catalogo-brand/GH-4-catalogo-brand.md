@@ -4,7 +4,7 @@ type: feature
 status: draft
 sources: [GH-4]
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-19
 tags: [feature, GH-4, brand, catalogo, loghi]
 description: Catalogo dei brand italiani con colore e logo, generato da uno script ripetibile e usato nell'app al passo 1 e nelle carte.
 ---
@@ -23,6 +23,8 @@ Con i soli 8 brand di esempio della v1 ([[GH-1-init-progetto]]) l'utente doveva 
 - **Tessera del brand:** se il brand ha un logo, viene mostrato su un riquadro bianco al posto della sigla. Altrimenti resta la sigla sul colore del brand.
 - **Testo sopra il colore:** bianco o `#111827`, scelto per contrasto WCAG (`readableTextColor`).
 - **Brand sparito:** se un brand non esiste più, né nel catalogo né tra quelli dell'utente, la carta resta visibile con il brand "Brand non disponibile".
+
+> Aggiornamento GH-8 (2026-12-19): il catalogo è stato rigenerato con 142 loghi su 322 brand ([[GH-8-testflight-logo-brand]]).
 
 ## Script del catalogo
 
