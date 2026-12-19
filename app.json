@@ -8,9 +8,11 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.wavelop.myloyaltycards"
+      "bundleIdentifier": "com.wavelop.myloyaltycards",
+      "buildNumber": "2"
     },
     "android": {
+      "versionCode": 2,
       "adaptiveIcon": {
         "backgroundColor": "#1F5BE6",
         "foregroundImage": "./assets/android-icon-foreground.png",
