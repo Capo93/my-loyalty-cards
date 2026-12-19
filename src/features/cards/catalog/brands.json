@@ -164,26 +164,26 @@
   {
     "brandId": "brico-io",
     "brandName": "Brico io",
-    "color": "#047857",
-    "logo": ""
+    "color": "#F52837",
+    "logo": "brands/brico-io.svg"
   },
   {
     "brandId": "brico-ok",
     "brandName": "Brico OK",
-    "color": "#047857",
-    "logo": ""
+    "color": "#D20A10",
+    "logo": "brands/brico-ok.svg"
   },
   {
     "brandId": "bricocenter",
     "brandName": "BricoCenter",
-    "color": "#B42318",
-    "logo": ""
+    "color": "#E20613",
+    "logo": "brands/bricocenter.svg"
   },
   {
     "brandId": "bricofer",
     "brandName": "Bricofer",
-    "color": "#047857",
-    "logo": ""
+    "color": "#003772",
+    "logo": "brands/bricofer.svg"
   },
   {
     "brandId": "brillux",
@@ -231,13 +231,13 @@
     "brandId": "calzedonia",
     "brandName": "Calzedonia",
     "color": "#7C3AED",
-    "logo": ""
+    "logo": "brands/calzedonia.svg"
   },
   {
     "brandId": "camaieu",
     "brandName": "Camaïeu",
     "color": "#047857",
-    "logo": ""
+    "logo": "brands/camaieu.png"
   },
   {
     "brandId": "camicissima",
@@ -278,14 +278,14 @@
   {
     "brandId": "casa",
     "brandName": "CASA",
-    "color": "#7C3AED",
-    "logo": ""
+    "color": "#8DC63F",
+    "logo": "brands/casa.svg"
   },
   {
     "brandId": "cex",
     "brandName": "CeX",
     "color": "#BE185D",
-    "logo": ""
+    "logo": "brands/cex.svg"
   },
   {
     "brandId": "chateau-d-ax",
@@ -297,13 +297,13 @@
     "brandId": "cineplexx",
     "brandName": "Cineplexx",
     "color": "#334155",
-    "logo": ""
+    "logo": "brands/cineplexx.png"
   },
   {
     "brandId": "cinestar",
     "brandName": "CineStar",
-    "color": "#1F5BE6",
-    "logo": ""
+    "color": "#FED54D",
+    "logo": "brands/cinestar.svg"
   },
   {
     "brandId": "cisalfa-sport",
@@ -321,13 +321,13 @@
     "brandId": "coccinelle",
     "brandName": "Coccinelle",
     "color": "#047857",
-    "logo": ""
+    "logo": "brands/coccinelle.svg"
   },
   {
     "brandId": "coin",
     "brandName": "Coin",
     "color": "#0F766E",
-    "logo": ""
+    "logo": "brands/coin.png"
   },
   {
     "brandId": "colours-e-beauty",
@@ -369,37 +369,37 @@
     "brandId": "conbipel",
     "brandName": "Conbipel",
     "color": "#1F5BE6",
-    "logo": ""
+    "logo": "brands/conbipel.svg"
   },
   {
     "brandId": "conforama",
     "brandName": "Conforama",
-    "color": "#C2410C",
-    "logo": ""
+    "color": "#E30613",
+    "logo": "brands/conforama.svg"
   },
   {
     "brandId": "coop",
     "brandName": "Coop",
-    "color": "#047857",
-    "logo": ""
+    "color": "#E4002B",
+    "logo": "brands/coop.svg"
   },
   {
     "brandId": "coop-fi",
     "brandName": "Coop.fi",
-    "color": "#1F5BE6",
-    "logo": ""
+    "color": "#870337",
+    "logo": "brands/coop-fi.svg"
   },
   {
     "brandId": "costantin",
     "brandName": "Costantin",
-    "color": "#C2410C",
-    "logo": ""
+    "color": "#FFED00",
+    "logo": "brands/costantin.svg"
   },
   {
     "brandId": "crai",
     "brandName": "Crai",
-    "color": "#7C3AED",
-    "logo": ""
+    "color": "#006F44",
+    "logo": "brands/crai.svg"
   },
   {
     "brandId": "dammann-freres",
@@ -416,8 +416,8 @@
   {
     "brandId": "decathlon",
     "brandName": "Decathlon",
-    "color": "#C2410C",
-    "logo": ""
+    "color": "#3642B8",
+    "logo": "brands/decathlon.svg"
   },
   {
     "brandId": "deco",
@@ -428,8 +428,8 @@
   {
     "brandId": "dm",
     "brandName": "dm",
-    "color": "#BE185D",
-    "logo": ""
+    "color": "#143F90",
+    "logo": "brands/dm.svg"
   },
   {
     "brandId": "doppelganger",
@@ -447,7 +447,7 @@
     "brandId": "douglas",
     "brandName": "Douglas",
     "color": "#334155",
-    "logo": ""
+    "logo": "brands/douglas.svg"
   },
   {
     "brandId": "dpiu",
@@ -458,8 +458,8 @@
   {
     "brandId": "dr-max",
     "brandName": "Dr. Max",
-    "color": "#334155",
-    "logo": ""
+    "color": "#E4002B",
+    "logo": "brands/dr-max.svg"
   },
   {
     "brandId": "edwin",
@@ -483,25 +483,25 @@
     "brandId": "enercoop",
     "brandName": "Enercoop",
     "color": "#0F766E",
-    "logo": ""
+    "logo": "brands/enercoop.png"
   },
   {
     "brandId": "energas",
     "brandName": "Energas",
     "color": "#B42318",
-    "logo": ""
+    "logo": "brands/energas.jpg"
   },
   {
     "brandId": "enerpetroli",
     "brandName": "Enerpetroli",
     "color": "#B42318",
-    "logo": ""
+    "logo": "brands/enerpetroli.png"
   },
   {
     "brandId": "eni-shop",
     "brandName": "Eni Shop",
-    "color": "#B42318",
-    "logo": ""
+    "color": "#FAB600",
+    "logo": "brands/eni-shop.svg"
   },
   {
     "brandId": "enilive",
@@ -524,8 +524,8 @@
   {
     "brandId": "euronics",
     "brandName": "Euronics",
-    "color": "#C2410C",
-    "logo": ""
+    "color": "#17408B",
+    "logo": "brands/euronics.svg"
   },
   {
     "brandId": "europam",
@@ -536,8 +536,8 @@
   {
     "brandId": "eurospin",
     "brandName": "EuroSpin",
-    "color": "#047857",
-    "logo": ""
+    "color": "#0069B1",
+    "logo": "brands/eurospin.svg"
   },
   {
     "brandId": "ewa",
@@ -555,7 +555,7 @@
     "brandId": "expert",
     "brandName": "Expert",
     "color": "#B42318",
-    "logo": ""
+    "logo": "brands/expert.jpg"
   },
   {
     "brandId": "famila",
@@ -579,7 +579,7 @@
     "brandId": "fielmann",
     "brandName": "Fielmann",
     "color": "#B42318",
-    "logo": ""
+    "logo": "brands/fielmann.svg"
   },
   {
     "brandId": "fiorella-rubino",
@@ -602,8 +602,8 @@
   {
     "brandId": "five-guys",
     "brandName": "Five Guys",
-    "color": "#0F766E",
-    "logo": ""
+    "color": "#C92027",
+    "logo": "brands/five-guys.svg"
   },
   {
     "brandId": "flower-burger",
@@ -615,7 +615,7 @@
     "brandId": "flying-tiger-copenhagen",
     "brandName": "Flying Tiger Copenhagen",
     "color": "#C2410C",
-    "logo": ""
+    "logo": "brands/flying-tiger-copenhagen.svg"
   },
   {
     "brandId": "franco-manca",
@@ -627,7 +627,7 @@
     "brandId": "freddo",
     "brandName": "Freddo",
     "color": "#C2410C",
-    "logo": ""
+    "logo": "brands/freddo.jpg"
   },
   {
     "brandId": "funside",
@@ -639,19 +639,19 @@
     "brandId": "gabor",
     "brandName": "Gabor",
     "color": "#1F5BE6",
-    "logo": ""
+    "logo": "brands/gabor.svg"
   },
   {
     "brandId": "giap",
     "brandName": "Giap",
     "color": "#C2410C",
-    "logo": ""
+    "logo": "brands/giap.png"
   },
   {
     "brandId": "gifi",
     "brandName": "GiFi",
     "color": "#0F766E",
-    "logo": ""
+    "logo": "brands/gifi.png"
   },
   {
     "brandId": "giocheria",
@@ -687,13 +687,13 @@
     "brandId": "goldenpoint",
     "brandName": "Goldenpoint",
     "color": "#BE185D",
-    "logo": ""
+    "logo": "brands/goldenpoint.svg"
   },
   {
     "brandId": "google-play",
     "brandName": "Google Play",
-    "color": "#1F5BE6",
-    "logo": ""
+    "color": "#34A853",
+    "logo": "brands/google-play.svg"
   },
   {
     "brandId": "grandvision",
@@ -705,7 +705,7 @@
     "brandId": "grom",
     "brandName": "Grom",
     "color": "#0F766E",
-    "logo": ""
+    "logo": "brands/grom.svg"
   },
   {
     "brandId": "gulliver",
@@ -717,19 +717,19 @@
     "brandId": "gutteridge",
     "brandName": "Gutteridge",
     "color": "#B42318",
-    "logo": ""
+    "logo": "brands/gutteridge.png"
   },
   {
     "brandId": "h-e-m",
     "brandName": "H&M",
-    "color": "#047857",
-    "logo": ""
+    "color": "#CC071E",
+    "logo": "brands/h-e-m.svg"
   },
   {
     "brandId": "hamleys",
     "brandName": "Hamleys",
     "color": "#B42318",
-    "logo": ""
+    "logo": "brands/hamleys.png"
   },
   {
     "brandId": "happy-casa",
@@ -770,8 +770,8 @@
   {
     "brandId": "ikea",
     "brandName": "IKEA",
-    "color": "#7C3AED",
-    "logo": ""
+    "color": "#0058A3",
+    "logo": "brands/ikea.svg"
   },
   {
     "brandId": "il-fornaio",
@@ -794,8 +794,8 @@
   {
     "brandId": "iliad",
     "brandName": "Iliad",
-    "color": "#047857",
-    "logo": ""
+    "color": "#C11923",
+    "logo": "brands/iliad.svg"
   },
   {
     "brandId": "in-s-mercato",
@@ -806,8 +806,8 @@
   {
     "brandId": "incoop",
     "brandName": "InCoop",
-    "color": "#BE185D",
-    "logo": ""
+    "color": "#00894D",
+    "logo": "brands/incoop.svg"
   },
   {
     "brandId": "inmotion",
@@ -825,31 +825,31 @@
     "brandId": "intimissimi",
     "brandName": "Intimissimi",
     "color": "#C2410C",
-    "logo": ""
+    "logo": "brands/intimissimi.svg"
   },
   {
     "brandId": "ip",
     "brandName": "IP",
     "color": "#0F766E",
-    "logo": ""
+    "logo": "brands/ip.svg"
   },
   {
     "brandId": "iper",
     "brandName": "Iper",
-    "color": "#BE185D",
-    "logo": ""
+    "color": "#00A455",
+    "logo": "brands/iper.svg"
   },
   {
     "brandId": "iperal",
     "brandName": "Iperal",
     "color": "#BE185D",
-    "logo": ""
+    "logo": "brands/iperal.png"
   },
   {
     "brandId": "ipercoop",
     "brandName": "Ipercoop",
-    "color": "#C2410C",
-    "logo": ""
+    "color": "#F6842A",
+    "logo": "brands/ipercoop.svg"
   },
   {
     "brandId": "isola-dei-tesori",
@@ -860,8 +860,8 @@
   {
     "brandId": "ita-airways",
     "brandName": "ITA Airways",
-    "color": "#B42318",
-    "logo": ""
+    "color": "#006E44",
+    "logo": "brands/ita-airways.svg"
   },
   {
     "brandId": "italmark",
@@ -879,13 +879,13 @@
     "brandId": "jack-wolfskin",
     "brandName": "Jack Wolfskin",
     "color": "#047857",
-    "logo": ""
+    "logo": "brands/jack-wolfskin.png"
   },
   {
     "brandId": "jean-louis-david",
     "brandName": "Jean Louis David",
     "color": "#B42318",
-    "logo": ""
+    "logo": "brands/jean-louis-david.jpg"
   },
   {
     "brandId": "jeff-de-bruges",
@@ -897,7 +897,7 @@
     "brandId": "jennyfer",
     "brandName": "Jennyfer",
     "color": "#7C3AED",
-    "logo": ""
+    "logo": "brands/jennyfer.png"
   },
   {
     "brandId": "johnson-fitness-e-wellness",
@@ -915,13 +915,13 @@
     "brandId": "jules",
     "brandName": "Jules",
     "color": "#BE185D",
-    "logo": ""
+    "logo": "brands/jules.jpg"
   },
   {
     "brandId": "julius-meinl",
     "brandName": "Julius Meinl",
-    "color": "#1F5BE6",
-    "logo": ""
+    "color": "#CE022B",
+    "logo": "brands/julius-meinl.svg"
   },
   {
     "brandId": "kasanova",
@@ -933,7 +933,7 @@
     "brandId": "kate-spade-new-york",
     "brandName": "Kate Spade New York",
     "color": "#7C3AED",
-    "logo": ""
+    "logo": "brands/kate-spade-new-york.svg"
   },
   {
     "brandId": "kebhouze",
@@ -950,8 +950,8 @@
   {
     "brandId": "kik",
     "brandName": "KiK",
-    "color": "#BE185D",
-    "logo": ""
+    "color": "#E30613",
+    "logo": "brands/kik.svg"
   },
   {
     "brandId": "kiko",
@@ -998,8 +998,8 @@
   {
     "brandId": "la-feltrinelli",
     "brandName": "La Feltrinelli",
-    "color": "#7C3AED",
-    "logo": ""
+    "color": "#E30613",
+    "logo": "brands/la-feltrinelli.svg"
   },
   {
     "brandId": "la-piadineria",
@@ -1011,7 +1011,7 @@
     "brandId": "la-rinascente",
     "brandName": "La Rinascente",
     "color": "#BE185D",
-    "logo": ""
+    "logo": "brands/la-rinascente.jpg"
   },
   {
     "brandId": "last-minute-tour",
@@ -1022,14 +1022,14 @@
   {
     "brandId": "leroy-merlin",
     "brandName": "Leroy Merlin",
-    "color": "#C2410C",
-    "logo": ""
+    "color": "#7BB51C",
+    "logo": "brands/leroy-merlin.svg"
   },
   {
     "brandId": "lidl",
     "brandName": "Lidl",
-    "color": "#B42318",
-    "logo": ""
+    "color": "#0050AA",
+    "logo": "brands/lidl.svg"
   },
   {
     "brandId": "loro",
@@ -1047,7 +1047,7 @@
     "brandId": "maisons-du-monde",
     "brandName": "Maisons du Monde",
     "color": "#B42318",
-    "logo": ""
+    "logo": "brands/maisons-du-monde.svg"
   },
   {
     "brandId": "malvon",
@@ -1064,8 +1064,8 @@
   {
     "brandId": "marionnaud",
     "brandName": "Marionnaud",
-    "color": "#047857",
-    "logo": ""
+    "color": "#631B4B",
+    "logo": "brands/marionnaud.svg"
   },
   {
     "brandId": "maxi-zoo",
@@ -1076,8 +1076,8 @@
   {
     "brandId": "mcfit",
     "brandName": "McFit",
-    "color": "#7C3AED",
-    "logo": ""
+    "color": "#F5E51E",
+    "logo": "brands/mcfit.svg"
   },
   {
     "brandId": "md",
@@ -1088,8 +1088,8 @@
   {
     "brandId": "mediaworld",
     "brandName": "MediaWorld",
-    "color": "#B42318",
-    "logo": ""
+    "color": "#D9222A",
+    "logo": "brands/mediaworld.svg"
   },
   {
     "brandId": "mega",
@@ -1112,14 +1112,14 @@
   {
     "brandId": "metro",
     "brandName": "METRO",
-    "color": "#1F5BE6",
-    "logo": ""
+    "color": "#163D7D",
+    "logo": "brands/metro.svg"
   },
   {
     "brandId": "migros",
     "brandName": "Migros",
-    "color": "#334155",
-    "logo": ""
+    "color": "#FF6600",
+    "logo": "brands/migros.svg"
   },
   {
     "brandId": "mim",
@@ -1130,14 +1130,14 @@
   {
     "brandId": "mix-markt",
     "brandName": "Mix Markt",
-    "color": "#1F5BE6",
-    "logo": ""
+    "color": "#FEDC00",
+    "logo": "brands/mix-markt.svg"
   },
   {
     "brandId": "mondadori",
     "brandName": "Mondadori",
-    "color": "#B42318",
-    "logo": ""
+    "color": "#B41223",
+    "logo": "brands/mondadori.svg"
   },
   {
     "brandId": "mondo-convenienza",
@@ -1160,8 +1160,8 @@
   {
     "brandId": "muji",
     "brandName": "Muji",
-    "color": "#0F766E",
-    "logo": ""
+    "color": "#7F0019",
+    "logo": "brands/muji.svg"
   },
   {
     "brandId": "naheva",
@@ -1179,13 +1179,13 @@
     "brandId": "natura",
     "brandName": "Natura",
     "color": "#047857",
-    "logo": ""
+    "logo": "brands/natura.png"
   },
   {
     "brandId": "naturasi",
     "brandName": "NaturaSì",
     "color": "#1F5BE6",
-    "logo": ""
+    "logo": "brands/naturasi.jpg"
   },
   {
     "brandId": "nau",
@@ -1196,8 +1196,8 @@
   {
     "brandId": "netflix",
     "brandName": "Netflix",
-    "color": "#B42318",
-    "logo": ""
+    "color": "#D81F26",
+    "logo": "brands/netflix.svg"
   },
   {
     "brandId": "nkd",
@@ -1238,14 +1238,14 @@
   {
     "brandId": "obi",
     "brandName": "OBI",
-    "color": "#B42318",
-    "logo": ""
+    "color": "#F56600",
+    "logo": "brands/obi.svg"
   },
   {
     "brandId": "odeon",
     "brandName": "Odeon",
-    "color": "#C2410C",
-    "logo": ""
+    "color": "#00235B",
+    "logo": "brands/odeon.svg"
   },
   {
     "brandId": "odstore",
@@ -1286,8 +1286,8 @@
   {
     "brandId": "ovs",
     "brandName": "OVS",
-    "color": "#1F5BE6",
-    "logo": ""
+    "color": "#FBBA07",
+    "logo": "brands/ovs.svg"
   },
   {
     "brandId": "pam",
@@ -1299,13 +1299,13 @@
     "brandId": "pam-local",
     "brandName": "Pam Local",
     "color": "#BE185D",
-    "logo": ""
+    "logo": "brands/pam-local.jpg"
   },
   {
     "brandId": "pans-e-company",
     "brandName": "Pans & Company",
-    "color": "#334155",
-    "logo": ""
+    "color": "#003429",
+    "logo": "brands/pans-e-company.svg"
   },
   {
     "brandId": "parafarmacia-conad",
@@ -1317,7 +1317,7 @@
     "brandId": "patagonia",
     "brandName": "Patagonia",
     "color": "#1F5BE6",
-    "logo": ""
+    "logo": "brands/patagonia.svg"
   },
   {
     "brandId": "patrizia-pepe",
@@ -1328,14 +1328,14 @@
   {
     "brandId": "penny",
     "brandName": "Penny",
-    "color": "#BE185D",
-    "logo": ""
+    "color": "#CD1414",
+    "logo": "brands/penny.svg"
   },
   {
     "brandId": "pepco",
     "brandName": "Pepco",
-    "color": "#047857",
-    "logo": ""
+    "color": "#0078E3",
+    "logo": "brands/pepco.svg"
   },
   {
     "brandId": "petit-bateau",
@@ -1353,13 +1353,13 @@
     "brandId": "piazza-italia",
     "brandName": "Piazza Italia",
     "color": "#7C3AED",
-    "logo": ""
+    "logo": "brands/piazza-italia.svg"
   },
   {
     "brandId": "pimkie",
     "brandName": "Pimkie",
     "color": "#C2410C",
-    "logo": ""
+    "logo": "brands/pimkie.svg"
   },
   {
     "brandId": "pinalli",
@@ -1412,8 +1412,8 @@
   {
     "brandId": "prenatal",
     "brandName": "Prénatal",
-    "color": "#B42318",
-    "logo": ""
+    "color": "#E72B6F",
+    "logo": "brands/prenatal.svg"
   },
   {
     "brandId": "primadonna",
@@ -1436,32 +1436,32 @@
   {
     "brandId": "q8",
     "brandName": "Q8",
-    "color": "#B42318",
-    "logo": ""
+    "color": "#FCB72D",
+    "logo": "brands/q8.svg"
   },
   {
     "brandId": "q8-easy",
     "brandName": "Q8 Easy",
-    "color": "#B42318",
-    "logo": ""
+    "color": "#FCB72D",
+    "logo": "brands/q8-easy.svg"
   },
   {
     "brandId": "ray-ban",
     "brandName": "Ray-Ban",
-    "color": "#C2410C",
-    "logo": ""
+    "color": "#C20016",
+    "logo": "brands/ray-ban.svg"
   },
   {
     "brandId": "retitalia",
     "brandName": "Retitalia",
     "color": "#BE185D",
-    "logo": ""
+    "logo": "brands/retitalia.png"
   },
   {
     "brandId": "rexel",
     "brandName": "Rexel",
-    "color": "#047857",
-    "logo": ""
+    "color": "#154F93",
+    "logo": "brands/rexel.svg"
   },
   {
     "brandId": "rinascimento",
@@ -1485,13 +1485,13 @@
     "brandId": "rossopomodoro",
     "brandName": "Rossopomodoro",
     "color": "#1F5BE6",
-    "logo": ""
+    "logo": "brands/rossopomodoro.jpg"
   },
   {
     "brandId": "salmoiraghi-e-vigano",
     "brandName": "Salmoiraghi & Viganò",
     "color": "#B42318",
-    "logo": ""
+    "logo": "brands/salmoiraghi-e-vigano.svg"
   },
   {
     "brandId": "san-marco-petroli",
@@ -1515,13 +1515,13 @@
     "brandId": "seidensticker",
     "brandName": "Seidensticker",
     "color": "#047857",
-    "logo": ""
+    "logo": "brands/seidensticker.svg"
   },
   {
     "brandId": "sephora",
     "brandName": "Sephora",
     "color": "#BE185D",
-    "logo": ""
+    "logo": "brands/sephora.svg"
   },
   {
     "brandId": "sergent-major",
@@ -1551,25 +1551,25 @@
     "brandId": "sisley",
     "brandName": "Sisley",
     "color": "#BE185D",
-    "logo": ""
+    "logo": "brands/sisley.svg"
   },
   {
     "brandId": "smooy",
     "brandName": "smöoy",
     "color": "#047857",
-    "logo": ""
+    "logo": "brands/smooy.png"
   },
   {
     "brandId": "snipes",
     "brandName": "Snipes",
-    "color": "#1F5BE6",
-    "logo": ""
+    "color": "#EC6408",
+    "logo": "brands/snipes.svg"
   },
   {
     "brandId": "sonepar",
     "brandName": "Sonepar",
     "color": "#047857",
-    "logo": ""
+    "logo": "brands/sonepar.png"
   },
   {
     "brandId": "sottotono",
@@ -1580,8 +1580,8 @@
   {
     "brandId": "spar",
     "brandName": "Spar",
-    "color": "#0F766E",
-    "logo": ""
+    "color": "#157946",
+    "logo": "brands/spar.svg"
   },
   {
     "brandId": "spazio-conad",
@@ -1592,8 +1592,8 @@
   {
     "brandId": "spizzico",
     "brandName": "Spizzico",
-    "color": "#B42318",
-    "logo": ""
+    "color": "#03933B",
+    "logo": "brands/spizzico.svg"
   },
   {
     "brandId": "splendidi-e-splendenti",
@@ -1605,25 +1605,25 @@
     "brandId": "sportler",
     "brandName": "Sportler",
     "color": "#B42318",
-    "logo": ""
+    "logo": "brands/sportler.jpg"
   },
   {
     "brandId": "spotify",
     "brandName": "Spotify",
-    "color": "#7C3AED",
-    "logo": ""
+    "color": "#1ED760",
+    "logo": "brands/spotify.svg"
   },
   {
     "brandId": "starbucks-reserve",
     "brandName": "Starbucks Reserve",
     "color": "#047857",
-    "logo": ""
+    "logo": "brands/starbucks-reserve.svg"
   },
   {
     "brandId": "stefanel",
     "brandName": "Stefanel",
     "color": "#0F766E",
-    "logo": ""
+    "logo": "brands/stefanel.png"
   },
   {
     "brandId": "stroili-oro",
@@ -1653,7 +1653,7 @@
     "brandId": "sushi-shop",
     "brandName": "Sushi Shop",
     "color": "#0F766E",
-    "logo": ""
+    "logo": "brands/sushi-shop.jpg"
   },
   {
     "brandId": "sushiko",
@@ -1664,20 +1664,20 @@
   {
     "brandId": "taco-bell",
     "brandName": "Taco Bell",
-    "color": "#334155",
-    "logo": ""
+    "color": "#2E6A1B",
+    "logo": "brands/taco-bell.svg"
   },
   {
     "brandId": "takko-fashion",
     "brandName": "Takko Fashion",
-    "color": "#7C3AED",
-    "logo": ""
+    "color": "#A8052C",
+    "logo": "brands/takko-fashion.svg"
   },
   {
     "brandId": "tamoil",
     "brandName": "Tamoil",
-    "color": "#B42318",
-    "logo": ""
+    "color": "#106AA9",
+    "logo": "brands/tamoil.svg"
   },
   {
     "brandId": "tea-shop",
@@ -1688,20 +1688,20 @@
   {
     "brandId": "tecnomat",
     "brandName": "Tecnomat",
-    "color": "#1F5BE6",
-    "logo": ""
+    "color": "#120949",
+    "logo": "brands/tecnomat.svg"
   },
   {
     "brandId": "tedi",
     "brandName": "TEDi",
-    "color": "#1F5BE6",
-    "logo": ""
+    "color": "#FFED00",
+    "logo": "brands/tedi.svg"
   },
   {
     "brandId": "the-coffee",
     "brandName": "The Coffee",
     "color": "#B42318",
-    "logo": ""
+    "logo": "brands/the-coffee.svg"
   },
   {
     "brandId": "the-space-cinema",
@@ -1712,14 +1712,14 @@
   {
     "brandId": "thun",
     "brandName": "Thun",
-    "color": "#0F766E",
-    "logo": ""
+    "color": "#007D7B",
+    "logo": "brands/thun.svg"
   },
   {
     "brandId": "ticketmaster",
     "brandName": "Ticketmaster",
     "color": "#B42318",
-    "logo": ""
+    "logo": "brands/ticketmaster.svg"
   },
   {
     "brandId": "tiger",
@@ -1754,14 +1754,14 @@
   {
     "brandId": "tim",
     "brandName": "TIM",
-    "color": "#0F766E",
-    "logo": ""
+    "color": "#004691",
+    "logo": "brands/tim.svg"
   },
   {
     "brandId": "todis",
     "brandName": "Todis",
     "color": "#0F766E",
-    "logo": ""
+    "logo": "brands/todis.jpg"
   },
   {
     "brandId": "toys-center",
@@ -1772,8 +1772,8 @@
   {
     "brandId": "trenitalia",
     "brandName": "Trenitalia",
-    "color": "#BE185D",
-    "logo": ""
+    "color": "#006A6A",
+    "logo": "brands/trenitalia.svg"
   },
   {
     "brandId": "trony",
@@ -1796,8 +1796,8 @@
   {
     "brandId": "uci",
     "brandName": "UCI",
-    "color": "#0F766E",
-    "logo": ""
+    "color": "#FFED00",
+    "logo": "brands/uci.svg"
   },
   {
     "brandId": "udon",
@@ -1815,7 +1815,7 @@
     "brandId": "unieuro",
     "brandName": "Unieuro",
     "color": "#B42318",
-    "logo": ""
+    "logo": "brands/unieuro.png"
   },
   {
     "brandId": "upim",
@@ -1827,13 +1827,13 @@
     "brandId": "valmano",
     "brandName": "Valmano",
     "color": "#0F766E",
-    "logo": ""
+    "logo": "brands/valmano.svg"
   },
   {
     "brandId": "vega-carburanti",
     "brandName": "Vega Carburanti",
     "color": "#C2410C",
-    "logo": ""
+    "logo": "brands/vega-carburanti.png"
   },
   {
     "brandId": "viajes-el-corte-ingles",
@@ -1844,14 +1844,14 @@
   {
     "brandId": "virgin-active",
     "brandName": "Virgin Active",
-    "color": "#BE185D",
-    "logo": ""
+    "color": "#E31731",
+    "logo": "brands/virgin-active.svg"
   },
   {
     "brandId": "vodafone",
     "brandName": "Vodafone",
-    "color": "#C2410C",
-    "logo": ""
+    "color": "#E60000",
+    "logo": "brands/vodafone.svg"
   },
   {
     "brandId": "vomfass",
@@ -1874,20 +1874,20 @@
   {
     "brandId": "wind-tre",
     "brandName": "Wind Tre",
-    "color": "#1F5BE6",
-    "logo": ""
+    "color": "#FF6B00",
+    "logo": "brands/wind-tre.svg"
   },
   {
     "brandId": "wok-to-walk",
     "brandName": "Wok to Walk",
-    "color": "#BE185D",
-    "logo": ""
+    "color": "#FA401D",
+    "logo": "brands/wok-to-walk.svg"
   },
   {
     "brandId": "wolford",
     "brandName": "Wolford",
     "color": "#334155",
-    "logo": ""
+    "logo": "brands/wolford.svg"
   },
   {
     "brandId": "wycon-cosmetics",
@@ -1898,26 +1898,26 @@
   {
     "brandId": "yamamay",
     "brandName": "Yamamay",
-    "color": "#334155",
-    "logo": ""
+    "color": "#B51032",
+    "logo": "brands/yamamay.svg"
   },
   {
     "brandId": "yesss-electrical",
     "brandName": "Yesss Electrical",
     "color": "#1F5BE6",
-    "logo": ""
+    "logo": "brands/yesss-electrical.png"
   },
   {
     "brandId": "zalando",
     "brandName": "Zalando",
-    "color": "#0F766E",
-    "logo": ""
+    "color": "#FF4C00",
+    "logo": "brands/zalando.svg"
   },
   {
     "brandId": "zara",
     "brandName": "Zara",
     "color": "#C2410C",
-    "logo": ""
+    "logo": "brands/zara.svg"
   },
   {
     "brandId": "zooplus",

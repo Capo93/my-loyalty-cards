@@ -497,12 +497,14 @@
       "detail": "brands/shop/doityourself"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Brico Io - logo (Italy, 2014-).svg",
+      "license": "Public domain",
+      "author": "Brico io S.p.A."
     },
     "website": "https://www.bricoio.it/"
   },
@@ -514,12 +516,14 @@
       "detail": "brands/shop/doityourself"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Brico OK logo.svg",
+      "license": "Public domain",
+      "author": "Brico OK"
     },
     "website": "https://www.bricook.it/"
   },
@@ -531,12 +535,14 @@
       "detail": "brands/shop/doityourself"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Bricocenter - logo (Italy, 2016-).svg",
+      "license": "Public domain",
+      "author": "Bricocenter S.r.l."
     },
     "website": "http://www.bricocenter.it"
   },
@@ -548,12 +554,14 @@
       "detail": "brands/shop/doityourself"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Bricofer wordmark.svg",
+      "license": "Public domain",
+      "author": "Bricofer Group SpA"
     },
     "website": "https://www.bricofer.it/"
   },
@@ -688,8 +696,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Oniverse logo.svg",
+      "license": "Public domain",
+      "author": "Oniverse Holding SpA"
     },
     "website": "https://www.calzedonia.it/"
   },
@@ -705,7 +715,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:LOGO CAMAIEU BLACK.png",
+      "license": "CC BY-SA 4.0",
+      "author": "Camaieu",
       "verify": true
     },
     "website": null
@@ -820,12 +833,14 @@
       "detail": "brands/shop/interior_decoration"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Casa Belgium logo.svg",
+      "license": "Public domain",
+      "author": "Casa International N.V."
     },
     "website": "https://www.casashops.com"
   },
@@ -841,8 +856,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:CeX logo.svg",
+      "license": "Public domain",
+      "author": "CeX Ltd."
     },
     "website": "https://uk.webuy.com/"
   },
@@ -875,7 +892,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Cineplexx.png",
+      "license": "CC BY-SA 4.0",
+      "author": "Boja02",
       "verify": true
     },
     "website": "https://www.cineplexx.at/"
@@ -888,12 +908,14 @@
       "detail": "brands/amenity/cinema"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Cinestar logo.svg",
+      "license": "Public domain",
+      "author": "CMS Cinema Management Services GmbH &amp; Co. KG"
     },
     "website": "https://www.cinestar.de"
   },
@@ -943,8 +965,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Coccinelle - logo (Italy, 2017).svg",
+      "license": "Public domain",
+      "author": "Coccinelle"
     },
     "website": "https://www.coccinelle.com"
   },
@@ -960,7 +984,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Coin logo.png",
+      "license": "Public domain",
+      "author": "COIN",
       "verify": true
     },
     "website": "https://www.coin.it/"
@@ -1079,8 +1106,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Conbipel - logo (Italy).svg",
+      "license": "Public domain",
+      "author": "Hangar Design Group"
     },
     "website": "https://www.conbipel.com"
   },
@@ -1092,12 +1121,14 @@
       "detail": "brands/shop/furniture"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Conforama logo.svg",
+      "license": "Public domain",
+      "author": "Conforama"
     },
     "website": "https://www.conforama.fr/"
   },
@@ -1109,12 +1140,14 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Coop Italia logo.svg",
+      "license": "Public domain",
+      "author": "Albe Steiner and Bob Noorda for Coop Italia S.c.a.r.l."
     },
     "website": "https://www.e-coop.it/"
   },
@@ -1126,12 +1159,14 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Coopfi.svg",
+      "license": "Public domain",
+      "author": "Coop Italia S.c.a.r.l. e Unicoop Firenze"
     },
     "website": "https://www.coopfirenze.it/"
   },
@@ -1143,12 +1178,14 @@
       "detail": "brands/amenity/fuel"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Logo Costantin.svg",
+      "license": "CC BY-SA 4.0",
+      "author": "Cosbormeca"
     },
     "website": "http://www.costantin.com"
   },
@@ -1160,12 +1197,14 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:CRAI logo.svg",
+      "license": "Public domain",
+      "author": "CRAI"
     },
     "website": "http://www.crai-supermercati.it"
   },
@@ -1211,12 +1250,14 @@
       "detail": "Abbigliamento e calzature"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Decathlon - logo (France, 2024).svg",
+      "license": "Public domain",
+      "author": "Wolff Olins"
     },
     "website": "https://www.decathlon.com"
   },
@@ -1245,12 +1286,14 @@
       "detail": "brands/shop/chemist"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Dm-drogerie-Logo.svg",
+      "license": "Public domain",
+      "author": "Unknown authorUnknown author"
     },
     "website": "https://www.dm.de/"
   },
@@ -1300,8 +1343,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Douglas Logo 06.2018.svg",
+      "license": "Public domain",
+      "author": "Michael Krueger (Grafik-Design)"
     },
     "website": "https://www.douglas.de/"
   },
@@ -1330,12 +1375,14 @@
       "detail": "brands/amenity/pharmacy"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Dr.Max logo.svg",
+      "license": "Public domain",
+      "author": "Česká lékárna holding"
     },
     "website": "https://www.drmax.eu/"
   },
@@ -1402,7 +1449,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Logo EnerCoop.png",
+      "license": "Public domain",
+      "author": "Coop Italia S.c.a.r.l.",
       "verify": true
     },
     "website": "https://www.coopalleanza3-0.it/oltre-la-spesa/carburanti-coop.html"
@@ -1419,7 +1469,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Logo EnerGasQ8.jpg",
+      "license": "Public domain",
+      "author": "EnerGas S.p.A.",
       "verify": true
     },
     "website": "https://www.energasq8.it/"
@@ -1436,7 +1489,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Enerpetroli logo.png",
+      "license": "Public domain",
+      "author": "Enerpetroli S.r.l.",
       "verify": true
     },
     "website": "http://www.enerpetroli.it/"
@@ -1449,12 +1505,14 @@
       "detail": "brands/shop/convenience"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Eni wordmark.svg",
+      "license": "Public domain",
+      "author": "Eni SpA"
     },
     "website": "https://www.eni.com/"
   },
@@ -1517,12 +1575,14 @@
       "detail": "Elettronica"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Euronics Logo 2017.svg",
+      "license": "Public domain",
+      "author": "Euronics International Ltd."
     },
     "website": "https://www.euronics.com/"
   },
@@ -1551,12 +1611,14 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Eurospin New Logo.svg",
+      "license": "Public domain",
+      "author": "Eurospin Italia S.p.A."
     },
     "website": "https://www.eurospin.it/"
   },
@@ -1606,7 +1668,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Expert Österreich Logo.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Expert Österreich",
       "verify": true
     },
     "website": "https://www.expert.org/"
@@ -1675,8 +1740,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Fielmann logo, 2016.svg",
+      "license": "CC BY-SA 4.0",
+      "author": "Fielmann AG"
     },
     "website": "https://www.fielmann.de/"
   },
@@ -1739,12 +1806,14 @@
       "detail": "brands/amenity/fast_food"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Five Guys logo.svg",
+      "license": "Public domain",
+      "author": "Five GuysSVG conversion by Jbarta"
     },
     "website": "https://www.fiveguys.com"
   },
@@ -1777,8 +1846,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Flying Tiger Copenhagen.svg",
+      "license": "Public domain",
+      "author": "Flying Tiger Copenhagen"
     },
     "website": "https://flyingtiger.com"
   },
@@ -1811,7 +1882,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Logo-freddo.jpg",
+      "license": "Public domain",
+      "author": "Unknown authorUnknown author",
       "verify": true
     },
     "website": "https://freddo.com.ar/"
@@ -1845,8 +1919,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Gabor Shoes Logo.svg",
+      "license": "Public domain",
+      "author": "Unknown authorUnknown author"
     },
     "website": "https://www.gabor.com"
   },
@@ -1862,7 +1938,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Giap logo.png",
+      "license": "Public domain",
+      "author": "Giap – Gestione impianti autonomi petroli S.r.l.",
       "verify": true
     },
     "website": "https://www.giap.net/"
@@ -1879,7 +1958,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Gifi logo 2012.png",
+      "license": "Public domain",
+      "author": "Groupe Gifi",
       "verify": true
     },
     "website": "https://www.gifi.fr/"
@@ -1982,8 +2064,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Goldenpoint logo 2024.svg",
+      "license": "Public domain",
+      "author": "Goldenpoint S.p.A."
     },
     "website": "https://www.goldenpoint.com"
   },
@@ -1996,12 +2080,14 @@
       "verify": true
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Google Play 2022 logo.svg",
+      "license": "Public domain",
+      "author": "Google"
     },
     "website": "https://play.google.com/"
   },
@@ -2034,8 +2120,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Logo Grom.svg",
+      "license": "Public domain",
+      "author": "Gromart S.p.A."
     },
     "website": "http://www.gromgelato.com/it/it/home.html"
   },
@@ -2068,7 +2156,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:LOGO-HD.png",
+      "license": "CC BY-SA 4.0",
+      "author": "Gutteridge",
       "verify": true
     },
     "website": "https://www.gutteridge.com/"
@@ -2081,12 +2172,14 @@
       "detail": "Abbigliamento e calzature"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:H&M-Logo.svg",
+      "license": "Public domain",
+      "author": "Original: Unknown Vector:  Afrank99"
     },
     "website": "https://www2.hm.com"
   },
@@ -2102,7 +2195,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Hamleys logo.png",
+      "license": "CC BY-SA 4.0",
+      "author": "AwH108",
       "verify": true
     },
     "website": "https://www.hamleys.com/"
@@ -2217,12 +2313,14 @@
       "detail": "brands/shop/furniture"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Ikea logo.svg",
+      "license": "Public domain",
+      "author": "IKEA International Group"
     },
     "website": "https://www.ikea.com"
   },
@@ -2285,12 +2383,14 @@
       "detail": "brands/shop/mobile_phone"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Iliad logo.svg",
+      "license": "Public domain",
+      "author": "Iliad SA"
     },
     "website": "https://www.iliad.it/"
   },
@@ -2319,12 +2419,14 @@
       "detail": "brands/shop/convenience"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Logo InCoop.svg",
+      "license": "Public domain",
+      "author": "Coop Italia S.c.a.r.l."
     },
     "website": null
   },
@@ -2374,8 +2476,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Intimissimi vector logo.svg",
+      "license": "Public domain",
+      "author": "Vectorization:  Carnby"
     },
     "website": "http://www.intimissimi.com"
   },
@@ -2391,8 +2495,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:IP Logo.svg",
+      "license": "Public domain",
+      "author": "Anonima Petroli Italiana S.p.A."
     },
     "website": "https://ip.gruppoapi.com/"
   },
@@ -2404,12 +2510,14 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Iper La grande I Logo.svg",
+      "license": "Public domain",
+      "author": "Gruppo Finiper S.p.A. - upload: Giov.c"
     },
     "website": "http://www.iper.it"
   },
@@ -2425,7 +2533,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Iperal supermercati.png",
+      "license": "CC BY-SA 4.0",
+      "author": "Alessandro Marchesini",
       "verify": true
     },
     "website": "https://www.iperal.it"
@@ -2438,12 +2549,14 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Ipercoop Logo Red.svg",
+      "license": "Public domain",
+      "author": "Coop Italia S.c.a.r.l."
     },
     "website": null
   },
@@ -2474,12 +2587,14 @@
       "verify": true
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:ITA Airways Logo.svg",
+      "license": "Public domain",
+      "author": "ITA Airways"
     },
     "website": "https://www.ita-airways.com/"
   },
@@ -2530,7 +2645,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Logo Jack Wolfskin 2022.png",
+      "license": "Public domain",
+      "author": "Jack Wolfskin",
       "verify": true
     },
     "website": "https://www.jack-wolfskin.com/"
@@ -2547,7 +2665,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Logo Jean Louis David.jpg",
+      "license": "Public domain",
+      "author": "Jean Louis David",
       "verify": true
     },
     "website": "https://www.jeanlouisdavid.com"
@@ -2581,7 +2702,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Logo Jennyfer.png",
+      "license": "CC BY-SA 3.0",
+      "author": "Amigone",
       "verify": true
     },
     "website": "http://www.jennyfer.com"
@@ -2632,7 +2756,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Logo Jules 2019.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "JULES.COM",
       "verify": true
     },
     "website": "http://www.jules.fr/"
@@ -2645,12 +2772,14 @@
       "detail": "brands/amenity/cafe"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Julius Meinl (2004).svg",
+      "license": "Public domain",
+      "author": "Unbekannt, im Auftrag von Julius Meinl AG"
     },
     "website": "https://juliusmeinl.com/"
   },
@@ -2683,8 +2812,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Kate Spade New York logo.svg",
+      "license": "Public domain",
+      "author": "Kate Spade New York"
     },
     "website": "http://www.katespade.com/"
   },
@@ -2730,12 +2861,14 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Logo KiK.svg",
+      "license": "Public domain",
+      "author": "KiK Textilien und Non-Food GmbH"
     },
     "website": "https://www.kik.de/"
   },
@@ -2867,12 +3000,14 @@
       "detail": "brands/shop/books"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:LaFeltrinelli logo.svg",
+      "license": "Public domain",
+      "author": "StomboyCarGeek"
     },
     "website": "https://laFeltrinelli.it"
   },
@@ -2905,7 +3040,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Rinascente logo black new.jpg",
+      "license": "Public domain",
+      "author": "Gianmarco Guarnera",
       "verify": true
     },
     "website": "http://www.rinascente.it"
@@ -2935,12 +3073,14 @@
       "detail": "Casa e bricolage"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Leroy Merlin - logo (France, 1995-).svg",
+      "license": "Public domain",
+      "author": "Leroy Merlin\n\nOriginal uploader was Александр Мотин at ru.wikipedia"
     },
     "website": "https://lemanapro.ru"
   },
@@ -2952,12 +3092,14 @@
       "detail": "GDO / supermercati"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Lidl-Logo.svg",
+      "license": "Public domain",
+      "author": "Lidl Stiftung &amp; Co. KG"
     },
     "website": "https://www.lidl.de"
   },
@@ -3007,8 +3149,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Maisons du Monde logo.svg",
+      "license": "Public domain",
+      "author": "Maisons du Monde"
     },
     "website": "https://www.maisonsdumonde.com"
   },
@@ -3054,12 +3198,14 @@
       "detail": "brands/shop/perfumery"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Logo Marionnaud.svg",
+      "license": "Public domain",
+      "author": "Marionnaud Parfumeries"
     },
     "website": "https://www.marionnaud.fr/"
   },
@@ -3088,12 +3234,14 @@
       "detail": "brands/leisure/fitness_centre"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Markenlogo McFIT.svg",
+      "license": "CC BY-SA 4.0",
+      "author": "RSG Group"
     },
     "website": "https://www.mcfit.com"
   },
@@ -3122,12 +3270,14 @@
       "detail": "brands/shop/electronics"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Media Markt logo.svg",
+      "license": "Public domain",
+      "author": "Media-Saturn-Holding GmbH"
     },
     "website": "https://www.mediamarkt.com/"
   },
@@ -3190,12 +3340,14 @@
       "detail": "brands/shop/wholesale"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:MetroC+C-Logo.svg",
+      "license": "Public domain",
+      "author": "Unknown authorUnknown author"
     },
     "website": "https://www.metro.de/"
   },
@@ -3207,12 +3359,14 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Migros.svg",
+      "license": "Public domain",
+      "author": "Unknown authorUnknown author"
     },
     "website": "https://www.migros.ch/en"
   },
@@ -3241,12 +3395,14 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:MIX Markt Logo.svg",
+      "license": "Public domain",
+      "author": "Unknown authorUnknown author"
     },
     "website": "https://www.mixmarkt.eu/"
   },
@@ -3258,12 +3414,14 @@
       "detail": "brands/shop/books"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Mondadori group logo.svg",
+      "license": "Public domain",
+      "author": "Bob Noorda"
     },
     "website": "https://www.mondadorigroup.com"
   },
@@ -3326,12 +3484,14 @@
       "detail": "brands/shop/department_store"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:MUJI logo.svg",
+      "license": "Public domain",
+      "author": "MUJI"
     },
     "website": "https://ryohin-keikaku.jp"
   },
@@ -3381,7 +3541,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Natura-store-logo.png",
+      "license": "CC BY-SA 4.0",
+      "author": "https://www.naturaselection.com",
       "verify": true
     },
     "website": "https://www.naturaselection.com/"
@@ -3398,7 +3561,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Naturasi logo.jpg",
+      "license": "Public domain",
+      "author": "EcorNaturaSì Spa",
       "verify": true
     },
     "website": "https://www.naturasi.it"
@@ -3429,12 +3595,14 @@
       "verify": true
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Netflix 2015 logo.svg",
+      "license": "Public domain",
+      "author": "TM/®Netflix Inc."
     },
     "website": "https://www.netflix.com/"
   },
@@ -3548,12 +3716,14 @@
       "detail": "brands/shop/doityourself"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:OBI-Logo-2026.svg",
+      "license": "Public domain",
+      "author": "OBI Home and Garden GmbH"
     },
     "website": "https://www.obi.com/"
   },
@@ -3565,12 +3735,14 @@
       "detail": "brands/amenity/cinema"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Odeon logo.svg",
+      "license": "Public domain",
+      "author": "Odeon Cinemas"
     },
     "website": "https://www.odeon.co.uk/"
   },
@@ -3684,12 +3856,14 @@
       "detail": "Abbigliamento e calzature"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:OVS logo 2014.svg",
+      "license": "Public domain",
+      "author": "OVS S.p.A."
     },
     "website": "https://www.ovs.it/it/it/"
   },
@@ -3722,7 +3896,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Pam-local.jpg",
+      "license": "Public domain",
+      "author": "http://www.gruppopam.it/",
       "verify": true
     },
     "website": "https://www.gruppopam.it/pam-local/"
@@ -3735,12 +3912,14 @@
       "detail": "brands/amenity/fast_food"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Logo Pans.svg",
+      "license": "Public domain",
+      "author": "Pans &amp; Company, Pansfood, S.A. Sociedad Unipersonal"
     },
     "website": "https://www.pansandcompany.com/"
   },
@@ -3773,8 +3952,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Patagonia (Unternehmen) logo.svg",
+      "license": "Public domain",
+      "author": "Unknown authorUnknown author"
     },
     "website": "https://www.patagonia.com"
   },
@@ -3803,12 +3984,14 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Penny-Logo.svg",
+      "license": "Public domain",
+      "author": "PENNY-Markt GmbH"
     },
     "website": "https://www.penny.de"
   },
@@ -3820,12 +4003,14 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Pepco logo.svg",
+      "license": "Public domain",
+      "author": "pepco"
     },
     "website": "https://pepco.pl/"
   },
@@ -3875,8 +4060,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Piazza Italia logo.svg",
+      "license": "Public domain",
+      "author": "Piazza Italia S.p.A."
     },
     "website": "http://www.piazzaitalia.it"
   },
@@ -3892,8 +4079,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Pimkie Logo 03.2022.svg",
+      "license": "Public domain",
+      "author": "Pimkie"
     },
     "website": "https://www.pimkie.com"
   },
@@ -4042,12 +4231,14 @@
       "detail": "brands/shop/baby_goods"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Prenatal logo.svg",
+      "license": "Public domain",
+      "author": "Prénatal"
     },
     "website": "https://www.prenatal.com"
   },
@@ -4110,12 +4301,14 @@
       "detail": "brands/amenity/fuel"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Q8 logo.svg",
+      "license": "Public domain",
+      "author": "Kuwait Petroleum International"
     },
     "website": "https://www.q8.com/"
   },
@@ -4127,12 +4320,14 @@
       "detail": "brands/amenity/fuel"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Q8 logo.svg",
+      "license": "Public domain",
+      "author": "Kuwait Petroleum International"
     },
     "website": "https://www.q8.it/"
   },
@@ -4144,12 +4339,14 @@
       "detail": "brands/shop/optician"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Ray-Ban logo 2.svg",
+      "license": "Public domain",
+      "author": "Unknown authorUnknown author"
     },
     "website": "https://www.ray-ban.com/"
   },
@@ -4165,7 +4362,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Retitalia logo.png",
+      "license": "Public domain",
+      "author": "Retitalia S.p.A.",
       "verify": true
     },
     "website": "https://www.retitalia.eu/"
@@ -4178,12 +4378,13 @@
       "detail": "brands/shop/electrical"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Logo-rexel.svg",
+      "license": "Public domain"
     },
     "website": "https://www.rexel.com/"
   },
@@ -4250,7 +4451,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Rossopomodoro2019.jpg",
+      "license": "Public domain",
+      "author": "sebeto spa",
       "verify": true
     },
     "website": "http://www.rossopomodoro.it"
@@ -4267,8 +4471,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Logo Salmoiraghi & Viganò.svg",
+      "license": "Public domain",
+      "author": "Unknown authorUnknown author"
     },
     "website": "https://www.salmoiraghievigano.it"
   },
@@ -4335,8 +4541,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Seidensticker-Wortmarke.svg",
+      "license": "Public domain",
+      "author": "Unknown authorUnknown author"
     },
     "website": "https://www.seidensticker.com"
   },
@@ -4352,8 +4560,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Sephora logo.svg",
+      "license": "Public domain",
+      "author": "Fresh"
     },
     "website": "https://www.sephora.com"
   },
@@ -4437,8 +4647,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Sisley logo.svg",
+      "license": "Public domain",
+      "author": "Original:  Benetton Group S.r.l.\nVectorization:  Carnby"
     },
     "website": "https://sisley.com"
   },
@@ -4454,7 +4666,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Smöoy-logo.png",
+      "license": "CC BY-SA 4.0",
+      "author": "smöoy",
       "verify": true
     },
     "website": "https://smooy.com"
@@ -4467,12 +4682,14 @@
       "detail": "brands/shop/shoes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Snipes logo.svg",
+      "license": "Public domain",
+      "author": "Snipes"
     },
     "website": "https://www.snipes.com"
   },
@@ -4488,7 +4705,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Sonepar New Logo.png",
+      "license": "CC BY-SA 4.0",
+      "author": "GustavorsWiki",
       "verify": true
     },
     "website": "https://www.sonepar.com/"
@@ -4518,12 +4738,14 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Spar-logo.svg",
+      "license": "Public domain",
+      "author": "SPAR"
     },
     "website": "https://www.spar-international.com/"
   },
@@ -4552,12 +4774,14 @@
       "detail": "brands/amenity/fast_food"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Spizzico logo.svg",
+      "license": "Public domain",
+      "author": "Spizzico"
     },
     "website": "https://www.spizzico.it/"
   },
@@ -4590,7 +4814,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Sportler AG Logo.jpg",
+      "license": "Public domain",
+      "author": "Sportler AG",
       "verify": true
     },
     "website": "https://www.sportler.com/"
@@ -4604,12 +4831,14 @@
       "verify": true
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:2024 Spotify Logo.svg",
+      "license": "Public domain",
+      "author": "Spotify AB, Dinamo Typefaces"
     },
     "website": "https://www.spotify.com"
   },
@@ -4625,8 +4854,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Starbucks Reserve logo.svg",
+      "license": "Public domain",
+      "author": "Starbucks"
     },
     "website": "https://www.starbucksreserve.com/"
   },
@@ -4642,7 +4873,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Stefanel logo 2021.png",
+      "license": "Public domain",
+      "author": "Stefanel S.p.A.",
       "verify": true
     },
     "website": "https://www.stefanel.com"
@@ -4727,7 +4961,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Sushi Shop.jpg",
+      "license": "Public domain",
+      "author": "Sushi Shop",
       "verify": true
     },
     "website": "http://www.sushishop.eu/"
@@ -4757,12 +4994,14 @@
       "detail": "brands/amenity/fast_food"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:1984TacoBellSign.svg",
+      "license": "Public domain",
+      "author": "NissanFanatic245"
     },
     "website": "https://www.tacobell.com/"
   },
@@ -4774,12 +5013,14 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:TakkoLogo.svg",
+      "license": "Public domain",
+      "author": "Takko"
     },
     "website": "https://www.takko.com/"
   },
@@ -4791,12 +5032,14 @@
       "detail": "brands/amenity/fuel"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Tamoil.svg",
+      "license": "Public domain",
+      "author": "Unknown authorUnknown author"
     },
     "website": "https://www.tamoil.com"
   },
@@ -4825,12 +5068,14 @@
       "detail": "brands/shop/doityourself"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Tecnomat logo.svg",
+      "license": "Public domain",
+      "author": "Groupe Adeo"
     },
     "website": "https://www.bricoman.it"
   },
@@ -4842,12 +5087,14 @@
       "detail": "brands/shop/variety_store"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:TEDi-Logo.svg",
+      "license": "Public domain",
+      "author": "Unknown authorUnknown author"
     },
     "website": "https://www.tedi.com/"
   },
@@ -4863,8 +5110,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Logo-TheCoffee.svg",
+      "license": "Public domain",
+      "author": "The Coffee"
     },
     "website": "https://www.thecoffee.jp"
   },
@@ -4893,12 +5142,14 @@
       "detail": "brands/shop/gift"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Thun - logo (Italy).svg",
+      "license": "Public domain",
+      "author": "Matteo Thun"
     },
     "website": "https://www.thun.com"
   },
@@ -4914,8 +5165,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:TicketMaster wordmark.svg",
+      "license": "Public domain",
+      "author": "Ticketmaster"
     },
     "website": "https://www.ticketmaster.com"
   },
@@ -5013,12 +5266,14 @@
       "detail": "brands/shop/mobile_phone"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:TIM logo (2016-present).svg",
+      "license": "Public domain",
+      "author": "Telecom Italia S.p.A."
     },
     "website": "https://www.tim.it/"
   },
@@ -5034,7 +5289,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Logo Todis lungo verde.jpg",
+      "license": "Public domain",
+      "author": "Goodmind S.r.l. - Pininfarina Group",
       "verify": true
     },
     "website": "https://www.todis.it/"
@@ -5065,12 +5323,14 @@
       "verify": true
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Trenitalia logo.svg",
+      "license": "Public domain",
+      "author": "Unknown authorUnknown author, uploaded by Teo.raff"
     },
     "website": "https://www.trenitalia.com"
   },
@@ -5133,12 +5393,14 @@
       "detail": "brands/amenity/cinema"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:UCI Logo.svg",
+      "license": "Public domain",
+      "author": "United Cinemas International Multiplex GmbH"
     },
     "website": "https://www.uci-kinowelt.de/"
   },
@@ -5188,7 +5450,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Unieuro Logo 2015.png",
+      "license": "Public domain",
+      "author": "The original uploader was Schwarzkopf 91 at Italian Wikipedia.",
       "verify": true
     },
     "website": "https://www.unieuro.it/"
@@ -5222,8 +5487,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Valmano Logo (2020).svg",
+      "license": "Public domain",
+      "author": "Valmano"
     },
     "website": "https://www.valmano.de/"
   },
@@ -5239,7 +5506,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:Logo VEGA Carburanti.png",
+      "license": "Public domain",
+      "author": "VEGA S.r.l.",
       "verify": true
     },
     "website": "http://www.vegacarburanti.it/"
@@ -5269,12 +5539,14 @@
       "detail": "brands/leisure/fitness_centre"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Virgin Active.svg",
+      "license": "Public domain",
+      "author": "w:Virgin Active"
     },
     "website": "https://www.virginactive.co.uk/"
   },
@@ -5286,12 +5558,14 @@
       "detail": "brands/shop/mobile_phone"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Vodafone logo 2017.svg",
+      "license": "Public domain",
+      "author": "Vodafone Group"
     },
     "website": "https://www.vodafone.com/"
   },
@@ -5354,12 +5628,14 @@
       "detail": "brands/shop/mobile_phone"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Wind Tre logo 2020.svg",
+      "license": "Public domain",
+      "author": "Wind Tre S.p.A."
     },
     "website": "https://www.windtre.it/"
   },
@@ -5371,12 +5647,14 @@
       "detail": "brands/amenity/fast_food"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Wok to Walk Logo.svg",
+      "license": "Public domain",
+      "author": "Wok to Walk"
     },
     "website": "https://www.woktowalk.com/"
   },
@@ -5392,8 +5670,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Wolford Logo 2005.svg",
+      "license": "Public domain",
+      "author": "Unknown authorUnknown author"
     },
     "website": "https://www.wolford.com/"
   },
@@ -5422,12 +5702,14 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Yamamay logo.svg",
+      "license": "Public domain",
+      "author": "Vectorization:  Carnby"
     },
     "website": "http://www.yamamay.com/"
   },
@@ -5443,7 +5725,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "wikimedia-commons",
+      "detail": "File:LOGO YESSS.png",
+      "license": "CC BY-SA 4.0",
+      "author": "YESSS Electrique",
       "verify": true
     },
     "website": "https://www.yesss-fr.com/"
@@ -5457,12 +5742,14 @@
       "verify": true
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Zalando Logo 2024.svg",
+      "license": "Public domain",
+      "author": "Zalando SE"
     },
     "website": "https://www.zalando.de/"
   },
@@ -5478,8 +5765,10 @@
       "verify": true
     },
     "logo": {
-      "source": "missing",
-      "verify": true
+      "source": "wikimedia-commons",
+      "detail": "File:Zara Logo.svg",
+      "license": "Public domain",
+      "author": "Inditex S.A."
     },
     "website": "https://www.zara.com/"
   },
