@@ -54,11 +54,13 @@ revisione umana della wiki ─► handoff ─► KB del team
 
 _Generati da `.claude/devkit.json`: per cambiarli modifica quel file e rilancia lo script di setup._
 
-- Forge: `github` · branch base: `main` · un solo branch: tutto parte da e punta a `main`
+- Forge: `github` · branch base: `develop` · un solo branch: tutto parte da e punta a `develop`
 - Branch protetti: `main`, `master`, `develop`, `development`, `release/*`
 - Prefissi branch: feature `feat/`, fix `fix/`, hotfix `hotfix/`, remediation `fix/review-`
 - Verifica prima di ogni MR/PR (devono passare tutti):
-  - _(nessuno configurato: da impostare in `.claude/devkit.json`)_
+  - `npx tsc --noEmit`
+  - `npm run lint`
+  - `npm test`
 - Reviewer AI trattati da `review-remediator`: `coderabbitai[bot]`, `copilot-pull-request-reviewer[bot]` · politica: `stacked`
 - `grill-me`: modalità `auto` · KB del team: cartella locale `docs/kb`
 <!-- devkit:end skills -->

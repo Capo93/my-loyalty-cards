@@ -2,7 +2,7 @@
   "_doc": "Edit freely. Every key is explained in docs/devkit-json.md of wavelop-devkit (README: 'Guida ai settings').",
   "_configured": true,
   "forge": "github",
-  "base_branch": "main",
+  "base_branch": "develop",
   "integration_branch": "",
   "release_branch_pattern": "",
   "protected_branches": [
