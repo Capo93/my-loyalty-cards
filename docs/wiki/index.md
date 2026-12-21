@@ -40,12 +40,16 @@ Tutte le pagine sono `status: draft`: generate da un agente e in attesa di revis
 - [[GH-8-d3-nessun-feature-flag]]
 - [[GH-8-d4-app-json-android-e-splash]]
 - [[GH-8-d5-catalogo-rigenerato-da-script]]
+- [[GH-8-d6-targa-logo-larga]]
+- [[GH-8-d7-brandfetch-brand-api]]
+- [[GH-8-d8-colore-dai-pixel-e-dal-sito]]
+- [[GH-8-d9-correzioni-manuali-catalogo]]
 
 ## Features
 - [[GH-1-init-progetto]]: prima versione dell'app ([[implementation-report]]).
 - [[GH-3-sync-cloud]]: sincronizzazione con iCloud e Google Drive; il report è nella cartella della feature.
 - [[GH-4-catalogo-brand]]: catalogo dei brand con logo e colore; il report è nella cartella della feature.
-- [[GH-8-testflight-logo-brand]]: logo, icone, splash, 142 loghi brand e scorciatoia nuova carta per TestFlight; il report è nella cartella della feature.
+- [[GH-8-testflight-logo-brand]]: logo, icone, splash, loghi brand più grandi (185 loghi), colori del catalogo da Brandfetch e dai loghi, scorciatoia nuova carta per TestFlight; il report è nella cartella della feature.
 
 ## Knowledge base del team
 La KB locale è in `docs/kb` (formato OKF, contenuti non verificati, [[GH-1-d4-kb-locale-non-verificata]]).

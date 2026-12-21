@@ -26,3 +26,6 @@ Torna all'[[index]].
 
 ## 2026-12-19
 - **Delivery GH-8** (branch `feat/8-testflight-logo-brand`, draft PR #9): create [[GH-8-testflight-logo-brand]], il suo `implementation-report.md` e le decisioni GH-8-d1…d5, tutte in `status: draft`. Aggiornate [[architettura-app]] (scorciatoia e generazione delle icone) e [[GH-4-catalogo-brand]] (142 loghi). Nessuna delle due pagine era verificata da una persona.
+
+## 2026-12-21
+- **Delivery GH-8, aggiornamento** (branch `feat/8-testflight-logo-brand`, draft PR #9): create le decisioni [[GH-8-d6-targa-logo-larga]], [[GH-8-d7-brandfetch-brand-api]], [[GH-8-d8-colore-dai-pixel-e-dal-sito]] e [[GH-8-d9-correzioni-manuali-catalogo]], tutte in `status: draft`. Aggiornati [[GH-8-testflight-logo-brand]], il suo `implementation-report.md` (sezione del 2026-12-21) e [[GH-4-catalogo-brand]] (fonti dei colori, Brandfetch, uscita esplicita dello script). Nessuna di queste pagine era verificata da una persona.
