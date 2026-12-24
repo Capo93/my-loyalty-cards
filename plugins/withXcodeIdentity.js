@@ -10,6 +10,7 @@ function withXcodeIdentity(config) {
   const version = config.version ?? '1.0.0';
   const build = config.ios?.buildNumber ?? '1';
   const displayName = config.name;
+  const category = config.ios?.infoPlist?.LSApplicationCategoryType;
 
   config = withXcodeProject(config, (cfg) => {
     const configurations = cfg.modResults.pbxXCBuildConfigurationSection();
@@ -20,6 +21,8 @@ function withXcodeIdentity(config) {
       settings.MARKETING_VERSION = quote(version);
       settings.CURRENT_PROJECT_VERSION = quote(build);
       if (displayName) settings.INFOPLIST_KEY_CFBundleDisplayName = quote(displayName);
+      // App Category: Xcode la mostra da qui, l'Info.plist la riceve già da ios.infoPlist.
+      if (category) settings.INFOPLIST_KEY_LSApplicationCategoryType = quote(category);
     }
     return cfg;
   });

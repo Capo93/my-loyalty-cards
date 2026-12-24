@@ -28,8 +28,9 @@ La build iOS si fa **sul Mac**: il devcontainer serve solo per il target web (`C
 | Version | `expo.version` |
 | Build | `expo.ios.buildNumber` |
 | Team | `expo.ios.appleTeamId` |
+| App Category | `expo.ios.infoPlist.LSApplicationCategoryType` (oggi `public.app-category.shopping`) |
 
-Di suo Expo scrive versione, build e nome solo nell'Info.plist. Il pannello General invece legge le impostazioni di build, che il template lascia a `1.0`, `1` e vuoto. Il config plugin locale `plugins/withXcodeIdentity.js` (primo in `plugins` di `app.json`) imposta `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` e `INFOPLIST_KEY_CFBundleDisplayName` dai valori di `app.json`, e fa puntare l'Info.plist a `$(MARKETING_VERSION)` e `$(CURRENT_PROJECT_VERSION)`: un solo valore, visibile anche in General.
+Di suo Expo scrive versione, build e nome solo nell'Info.plist. Il pannello General invece legge le impostazioni di build, che il template lascia a `1.0`, `1` e vuoto. Il config plugin locale `plugins/withXcodeIdentity.js` (primo in `plugins` di `app.json`) imposta `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` e `INFOPLIST_KEY_CFBundleDisplayName` e `INFOPLIST_KEY_LSApplicationCategoryType` dai valori di `app.json`, e fa puntare l'Info.plist a `$(MARKETING_VERSION)` e `$(CURRENT_PROJECT_VERSION)`: un solo valore, visibile anche in General.
 
 ## node_modules separati tra Mac e container
 Il Mac e il devcontainer condividono la cartella del progetto (bind mount). Se condividono anche `node_modules`, ogni `npm install` sovrascrive i binari nativi dell'altra piattaforma (es. `lightningcss-darwin-arm64` contro `lightningcss-linux-arm64-gnu`). La soluzione adottata:
