@@ -29,3 +29,6 @@ Torna all'[[index]].
 
 ## 2026-12-21
 - **Delivery GH-8, aggiornamento** (branch `feat/8-testflight-logo-brand`, draft PR #9): create le decisioni [[GH-8-d6-targa-logo-larga]], [[GH-8-d7-brandfetch-brand-api]], [[GH-8-d8-colore-dai-pixel-e-dal-sito]] e [[GH-8-d9-correzioni-manuali-catalogo]], tutte in `status: draft`. Aggiornati [[GH-8-testflight-logo-brand]], il suo `implementation-report.md` (sezione del 2026-12-21) e [[GH-4-catalogo-brand]] (fonti dei colori, Brandfetch, uscita esplicita dello script). Nessuna di queste pagine era verificata da una persona.
+
+## 2026-12-24
+- **Delivery GH-8, chiusura dell'aggiornamento** (draft PR #9): codice committato (`913d6b8`, `9b88cd5`). Aggiornato l'`implementation-report.md` di [[GH-8-testflight-logo-brand]] con numeri allineati al catalogo, esito della self-review e follow-up. Corretti i numeri in [[GH-8-d7-brandfetch-brand-api]] e [[GH-8-d8-colore-dai-pixel-e-dal-sito]]. Su conferma esplicita dell'utente, [[GH-8-d6-targa-logo-larga]], [[GH-8-d7-brandfetch-brand-api]], [[GH-8-d8-colore-dai-pixel-e-dal-sito]] e [[GH-8-d9-correzioni-manuali-catalogo]] passano a `status: done` con `verified` umano.

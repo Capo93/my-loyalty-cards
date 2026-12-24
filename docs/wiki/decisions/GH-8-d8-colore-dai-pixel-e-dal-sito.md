@@ -1,12 +1,13 @@
 ---
 title: D8 — Colore misurato sui pixel del logo e dall'icona del sito
 type: decision
-status: draft
+status: done
 sources: [GH-8]
 created: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-24
 tags: [decisione, GH-8, brand, catalogo, colori]
 description: Senza colore dichiarato, lo script misura il colore che copre più superficie nel logo o, in mancanza, nell'icona del sito del brand.
+verified: { by: "human:Capo93", at: 2026-12-24T09:23:30Z }
 ---
 
 # D8 — Colore misurato sui pixel del logo e dall'icona del sito
@@ -29,4 +30,4 @@ La superficie è ciò che l'occhio percepisce come "colore del brand". L'icona d
 - Aggiungere una dipendenza npm per decodificare le immagini: richiede approvazione. ImageMagick è già un requisito di `scripts/build-app-icons.sh`.
 
 ## Consequences
-Esito: 96 colori dal logo e 65 dall'icona del sito; 66 restano sulla palette di ripiego. Le pagine dei siti che non rispondono non vanno in cache, quindi a ogni lancio vengono riprovate: un lancio dura circa 7 minuti.
+Esito nel catalogo committato: 95 colori dal logo e 65 dall'icona del sito; 67 restano sulla palette di ripiego. Le pagine dei siti che non rispondono non vanno in cache, quindi a ogni lancio vengono riprovate: un lancio dura circa 7 minuti.

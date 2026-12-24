@@ -1,12 +1,13 @@
 ---
 title: D9 — Correzioni manuali del catalogo in overrides.json
 type: decision
-status: draft
+status: done
 sources: [GH-8]
 created: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-24
 tags: [decisione, GH-8, brand, catalogo]
 description: scripts/brands/overrides.json raccoglie i colori scelti a mano e i loghi Brandfetch da scartare; lo script li applica a ogni rigenerazione.
+verified: { by: "human:Capo93", at: 2026-12-24T09:23:30Z }
 ---
 
 # D9 — Correzioni manuali del catalogo in overrides.json

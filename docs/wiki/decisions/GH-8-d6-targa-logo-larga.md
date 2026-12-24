@@ -1,12 +1,13 @@
 ---
 title: D6 — Logo su una targa larga quanto il riquadro
 type: decision
-status: draft
+status: done
 sources: [GH-8]
 created: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-24
 tags: [decisione, GH-8, ui, brand]
 description: In Home e nella scelta del brand il logo sta su una targa bianca larga quanto il riquadro, non più in un quadratino.
+verified: { by: "human:Capo93", at: 2026-12-24T09:23:30Z }
 ---
 
 # D6 — Logo su una targa larga quanto il riquadro
