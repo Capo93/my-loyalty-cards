@@ -12,6 +12,7 @@ export default function AddLayout() {
       <Stack.Screen name="new-brand" />
       <Stack.Screen name="scan" options={{ contentStyle: { backgroundColor: COLORS.dark } }} />
       <Stack.Screen name="manual" />
+      <Stack.Screen name="paste" />
     </Stack>
   );
 }

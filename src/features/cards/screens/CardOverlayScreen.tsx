@@ -14,6 +14,7 @@ import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { Screen } from '@/components/Screen';
 import { Slider } from '@/components/Slider';
+import { useShareCard } from '@/features/share/hooks/useShareCard';
 import { useScreenBrightness } from '@/hooks/useScreenBrightness';
 import { confirm } from '@/services/confirm';
 import { COLORS, RADII, SPACING, TYPOGRAPHY } from '@/theme';
@@ -33,6 +34,7 @@ export function CardOverlayScreen() {
   const [brandId] = useState(initialCard?.brandId);
   const brand = useBrand(brandId);
   const cards = useBrandCards(brandId);
+  const { share, message: shareFeedback } = useShareCard();
   const deleteCard = useCardsStore((s) => s.deleteCard);
   const { width } = useWindowDimensions();
   const listRef = useRef<FlatList<LoyaltyCard>>(null);
@@ -151,6 +153,22 @@ export function CardOverlayScreen() {
             onPress={() => router.push({ pathname: '/add', params: { brandId: brand.id } })}
           />
         ) : null}
+        <Button
+          label="Condividi"
+          accessibilityHint={`Invia i dati della carta ${brand.name} a un'altra persona`}
+          icon="share"
+          variant="secondary"
+          onPress={() => void share(brand, current)}
+        />
+        {shareFeedback ? (
+          <Text
+            style={[styles.feedback, shareFeedback.error && styles.feedbackError]}
+            accessibilityRole={shareFeedback.error ? 'alert' : 'text'}
+            accessibilityLiveRegion="polite"
+          >
+            {shareFeedback.text}
+          </Text>
+        ) : null}
         <View style={styles.actions}>
           <Button
             label="Modifica"
@@ -187,4 +205,6 @@ const styles = StyleSheet.create({
   list: { flexGrow: 0 },
   footer: { gap: SPACING.lg, marginTop: 'auto' },
   actions: { flexDirection: 'row', gap: SPACING.lg },
+  feedback: { ...TYPOGRAPHY.small, color: COLORS.darkTextSecondary, textAlign: 'center' },
+  feedbackError: { color: COLORS.white },
 });

@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 
+import { Button } from '@/components/Button';
 import { IconButton } from '@/components/IconButton';
 import { Screen } from '@/components/Screen';
 import { SearchField } from '@/components/SearchField';
@@ -95,6 +96,13 @@ export function PickBrandStep() {
               </Text>
               <Text style={styles.subtitle}>Scegli il brand della carta</Text>
             </View>
+            <Button
+              label="Incolla carta condivisa"
+              accessibilityHint="Aggiungi una carta dal messaggio che ti hanno mandato"
+              icon="clipboard"
+              variant="secondary"
+              onPress={() => router.push('/add/paste')}
+            />
             <SearchField
               value={query}
               onChangeText={setQuery}

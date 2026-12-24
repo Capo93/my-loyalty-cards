@@ -22,7 +22,8 @@ export type IconName =
   | 'cloud'
   | 'share'
   | 'download'
-  | 'info';
+  | 'info'
+  | 'clipboard';
 
 interface IconProps {
   name: IconName;
@@ -165,6 +166,16 @@ function renderGlyph(name: IconName, p: Common) {
       return <Path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" {...p} />;
     case 'download':
       return <Path d="M12 3v12M7 10l5 5 5-5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" {...p} />;
+    case 'clipboard':
+      return (
+        <>
+          <Rect x={8} y={2} width={8} height={4} rx={1} {...p} />
+          <Path
+            d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
+            {...p}
+          />
+        </>
+      );
     case 'info':
       return (
         <>

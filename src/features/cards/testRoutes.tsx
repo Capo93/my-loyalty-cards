@@ -5,6 +5,7 @@ import { EditCardScreen } from './screens/EditCardScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { ManualEntryScreen } from './screens/ManualEntryScreen';
 import { NewBrandScreen } from './screens/NewBrandScreen';
+import { PasteSharedCardScreen } from '@/features/share/screens/PasteSharedCardScreen';
 
 /** Rotte per renderRouter: stesse schermate di app/, senza il layout (font e splash). */
 export const TEST_ROUTES = {
@@ -15,4 +16,5 @@ export const TEST_ROUTES = {
   'add/index': ChooseBrandScreen,
   'add/new-brand': NewBrandScreen,
   'add/manual': ManualEntryScreen,
+  'add/paste': PasteSharedCardScreen,
 };
