@@ -18,6 +18,7 @@ export async function shareText(message: string, title: string): Promise<ShareTe
       // altri errori (es. permesso negato): si ripiega sugli appunti
     }
   }
-  await Clipboard.setStringAsync(message);
+  if (!(await Clipboard.setStringAsync(message)))
+    throw new Error('Copia negli appunti non riuscita');
   return 'copied';
 }

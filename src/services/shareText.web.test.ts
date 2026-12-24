@@ -33,4 +33,10 @@ describe('shareText (web)', () => {
     await expect(shareText('ciao', 'Carta')).resolves.toBe('copied');
     expect(Clipboard.setStringAsync).toHaveBeenCalledTimes(2);
   });
+
+  it('segnala un errore se la copia negli appunti non riesce', async () => {
+    mockNavigator();
+    jest.mocked(Clipboard.setStringAsync).mockResolvedValueOnce(false);
+    await expect(shareText('ciao', 'Carta')).rejects.toThrow();
+  });
 });

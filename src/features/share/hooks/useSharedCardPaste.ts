@@ -37,8 +37,8 @@ export function useSharedCardPaste(text: string) {
     }
     const incoming = sharedCardData(payload, new Date(), 'anteprima');
     const plan = planImport({ customBrands, cards }, incoming, new Date(), () => 'anteprima');
-    const card = plan.toAdd.cards[0];
-    const brandId = card?.brandId ?? payload.b;
+    // Anche se la carta c'è già, l'anteprima mostra il brand salvato da chi riceve.
+    const brandId = plan.toAdd.cards[0]?.brandId ?? plan.brandIds[payload.b] ?? payload.b;
     const brand =
       findCatalogBrand(brandId) ??
       customBrands.find((b) => b.id === brandId) ??

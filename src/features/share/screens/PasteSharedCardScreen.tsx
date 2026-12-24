@@ -20,11 +20,25 @@ export function PasteSharedCardScreen() {
   const [pasteError, setPasteError] = useState<string>();
   const { preview, add, saveError } = useSharedCardPaste(text);
 
+  const onChangeText = (value: string) => {
+    setText(value);
+    setPasteError(undefined);
+  };
+
   const pasteFromClipboard = async () => {
     try {
-      const value = await Clipboard.getStringAsync();
-      setPasteError(value ? undefined : 'Gli appunti sono vuoti: copia prima il messaggio.');
-      if (value) setText(value);
+      // hasStringAsync non chiede il permesso: distingue appunti vuoti da incolla non consentito.
+      const hasText = await Clipboard.hasStringAsync();
+      const value = hasText ? await Clipboard.getStringAsync() : '';
+      if (value) {
+        onChangeText(value);
+      } else {
+        setPasteError(
+          hasText
+            ? 'Incolla non consentito: tieni premuto nel campo e scegli Incolla.'
+            : 'Gli appunti sono vuoti: copia prima il messaggio.',
+        );
+      }
     } catch {
       setPasteError('Non è stato possibile leggere gli appunti: incolla il testo nel campo.');
     }
@@ -60,7 +74,7 @@ export function PasteSharedCardScreen() {
       <TextField
         label="Messaggio"
         value={text}
-        onChangeText={setText}
+        onChangeText={onChangeText}
         placeholder="Ti condivido la mia carta…"
         multiline
         autoCapitalize="none"

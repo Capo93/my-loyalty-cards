@@ -125,4 +125,15 @@ describe('Carta in sovraimpressione', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Condividi' }));
     expect(await screen.findByText(/Messaggio copiato/)).toBeOnTheScreen();
   });
+
+  it('se la condivisione non riesce lo dice', async () => {
+    jest.mocked(shareText).mockRejectedValueOnce(new Error('rotto'));
+    const card = makeCard({ brandId: 'cinema-lux' });
+    resetStore([card]);
+    await renderRouter(TEST_ROUTES, { initialUrl: `/card/${card.id}` });
+    await fireEvent.press(screen.getByRole('button', { name: 'Condividi' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Non è stato possibile condividere la carta. Riprova.',
+    );
+  });
 });

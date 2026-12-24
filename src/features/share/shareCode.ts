@@ -9,7 +9,11 @@ import { monogram } from '@/utils/text';
 /** Versione del formato dei dati nel messaggio: va alzata se cambia in modo incompatibile. */
 export const SHARE_CODE_VERSION = 1;
 const MARKER = 'lemiecarte:v';
-const CODE_PATTERN = /lemiecarte:v(\d+):([A-Za-z0-9_-]+)/;
+/**
+ * Riga dei dati: termina con un punto, così si riconosce anche se un'app la spezza andando a capo
+ * (gli spazi in mezzo si tolgono prima di decodificare). Senza punto vale fino al primo spazio.
+ */
+const CODE_PATTERN = /lemiecarte:v(\d+):(?:([A-Za-z0-9_\-\s]+?)\.|([A-Za-z0-9_-]+))/;
 
 /** Colore del brand quando il messaggio non lo indica. */
 const FALLBACK_COLOR = '#5B6472';
@@ -19,7 +23,10 @@ const payloadSchema = z.object({
   b: z.string().min(1).max(100),
   /** Nome del brand, per ritrovarlo per nome se l'id non c'è. */
   bn: brandSchema.shape.name,
-  /** Colore del brand, solo per i brand creati dall'utente. */
+  /**
+   * Colore del brand: serve se chi riceve non ha quel brand (creato dall'utente, o del catalogo
+   * di una versione più recente dell'app).
+   */
   bc: brandSchema.shape.color.optional(),
   n: cardNumberSchema,
   f: codeFormatSchema,
@@ -39,7 +46,8 @@ function toBase64Url(text: string): string {
 }
 
 function fromBase64Url(code: string): string {
-  const binary = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
+  const base64 = code.replace(/-/g, '+').replace(/_/g, '/');
+  const binary = atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, '='));
   return decodeURIComponent(
     Array.from(binary, (c) => `%${c.charCodeAt(0).toString(16).padStart(2, '0')}`).join(''),
   );
@@ -53,11 +61,11 @@ export function shareMessage(
   const payload: SharedCardPayload = {
     b: brand.id,
     bn: brand.name,
-    ...(isCatalogBrandId(brand.id) ? {} : { bc: brand.color }),
+    bc: brand.color,
     n: card.number,
     f: card.format,
   };
-  const code = `${MARKER}${SHARE_CODE_VERSION}:${toBase64Url(JSON.stringify(payload))}`;
+  const code = `${MARKER}${SHARE_CODE_VERSION}:${toBase64Url(JSON.stringify(payload))}.`;
   return [
     `Ti condivido la mia carta ${brand.name}.`,
     `Codice: ${card.number}`,
@@ -83,7 +91,7 @@ export function parseShareMessage(text: string): SharedCardPayload {
   }
   let raw: unknown;
   try {
-    raw = JSON.parse(fromBase64Url(match[2]!));
+    raw = JSON.parse(fromBase64Url((match[2] ?? match[3] ?? '').replace(/\s+/g, '')));
   } catch {
     raw = null;
   }

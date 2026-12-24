@@ -14,6 +14,7 @@ describe('shareMessage / parseShareMessage', () => {
     expect(parseShareMessage(pasted)).toEqual({
       b: '100-montaditos',
       bn: '100 Montaditos',
+      bc: '#CE6F73',
       n: '4006 3813',
       f: 'barcode',
     });
@@ -30,20 +31,42 @@ describe('shareMessage / parseShareMessage', () => {
     });
   });
 
+  it('si rilegge anche se un’app spezza la riga dei dati andando a capo', () => {
+    const message = shareMessage(CUSTOM, { number: '4006381333921234', format: 'barcode' });
+    const wrapped = message.replace(/(lemiecarte:v1:\S{20})(\S{20})/, '$1\n$2 ');
+    expect(wrapped).not.toBe(message);
+    expect(parseShareMessage(wrapped)).toMatchObject({ n: '4006381333921234' });
+  });
+
+  const encode = (payload: unknown) =>
+    `lemiecarte:v1:${Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url')}.`;
+  const valid = { b: 'coop', bn: 'Coop', bc: '#E30613', n: '123', f: 'barcode' };
+
   it.each([
     ['senza dati', 'ciao, ecco la carta', 'Nel testo non c’è una carta condivisa'],
-    ['di una versione futura', 'lemiecarte:v9:abc', 'versione più recente'],
-    ['con dati alterati', 'lemiecarte:v1:abc', 'incompleto o modificato'],
+    ['di una versione futura', 'lemiecarte:v9:abc.', 'versione più recente'],
+    ['troncato', 'lemiecarte:v1:abc', 'incompleto o modificato'],
+    ['con un formato sconosciuto', encode({ ...valid, f: 'pdf' }), 'incompleto o modificato'],
+    ['con un codice non ASCII', encode({ ...valid, n: 'cód€' }), 'incompleto o modificato'],
     [
-      'con un codice non valido',
-      shareMessage(CATALOG, { number: 'x', format: 'barcode' }).replace(/:v1:\S+/, (code) =>
-        code.slice(0, -4),
-      ),
+      'con un codice troppo lungo',
+      encode({ ...valid, n: '1'.repeat(257) }),
       'incompleto o modificato',
     ],
+    [
+      'con un nome di brand troppo lungo',
+      encode({ ...valid, bn: 'x'.repeat(41) }),
+      'incompleto o modificato',
+    ],
+    ['con un colore non valido', encode({ ...valid, bc: 'red' }), 'incompleto o modificato'],
+    ['senza brand', encode({ ...valid, b: '' }), 'incompleto o modificato'],
   ])('rifiuta un messaggio %s', (_case, text, message) => {
     expect(() => parseShareMessage(text)).toThrow(ShareCodeError);
     expect(() => parseShareMessage(text)).toThrow(message);
+  });
+
+  it('accetta i dati ben formati scritti a mano', () => {
+    expect(parseShareMessage(encode(valid))).toEqual(valid);
   });
 });
 

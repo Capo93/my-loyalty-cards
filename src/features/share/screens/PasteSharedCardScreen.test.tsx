@@ -9,15 +9,17 @@ import { makeCard, resetStore } from '@/features/cards/testUtils';
 
 import { shareMessage } from '../shareCode';
 
-jest.mock('expo-clipboard', () => ({ getStringAsync: jest.fn() }));
+jest.mock('expo-clipboard', () => ({ getStringAsync: jest.fn(), hasStringAsync: jest.fn() }));
 
 const mockClipboard = jest.mocked(Clipboard.getStringAsync);
+const mockHasString = jest.mocked(Clipboard.hasStringAsync);
 const BRAND = TEST_BRANDS[0]!;
 const message = (number: string) => shareMessage(BRAND, { number, format: 'barcode' });
 
 beforeEach(() => {
   resetStore();
   mockClipboard.mockReset();
+  mockHasString.mockReset().mockResolvedValue(true);
 });
 
 describe('Incolla carta condivisa', () => {
@@ -61,7 +63,7 @@ describe('Incolla carta condivisa', () => {
   });
 
   it('avvisa se gli appunti sono vuoti', async () => {
-    mockClipboard.mockResolvedValueOnce('');
+    mockHasString.mockResolvedValueOnce(false);
     await renderRouter(TEST_ROUTES, { initialUrl: '/add/paste' });
     await fireEvent.press(screen.getByRole('button', { name: 'Incolla' }));
     expect(await screen.findByRole('alert')).toHaveTextContent(/Gli appunti sono vuoti/);
@@ -80,5 +82,31 @@ describe('Incolla carta condivisa', () => {
     const state = useCardsStore.getState();
     expect(state.customBrands).toEqual([mine]);
     expect(state.cards).toEqual([expect.objectContaining({ brandId: 'custom-mio', number: '42' })]);
+  });
+
+  it('se l’incolla non è consentito (iOS) lo dice, e l’errore sparisce incollando a mano', async () => {
+    mockClipboard.mockResolvedValueOnce('');
+    await renderRouter(TEST_ROUTES, { initialUrl: '/add/paste' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Incolla' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(/Incolla non consentito/);
+
+    await fireEvent.changeText(screen.getByLabelText('Messaggio'), message('555'));
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Aggiungi carta' })).toBeEnabled();
+  });
+
+  it('se la carta c’è già, l’anteprima usa il brand salvato da chi riceve', async () => {
+    const mine = { ...BRAND, id: 'custom-mio', name: 'Palestra Centro' };
+    useCardsStore.setState({
+      customBrands: [mine],
+      cards: [makeCard({ brandId: 'custom-mio', number: '42' })],
+    });
+    const text = shareMessage(
+      { id: 'custom-altrui', name: 'palestra centro', color: '#123456' },
+      { number: '42', format: 'qr' },
+    );
+    await renderRouter(TEST_ROUTES, { initialUrl: '/add/paste' });
+    await fireEvent.changeText(screen.getByLabelText('Messaggio'), text);
+    expect(screen.getByRole('alert')).toHaveTextContent('Hai già questa carta di Palestra Centro.');
   });
 });
