@@ -56,6 +56,12 @@ Le pagine sono `status: draft` (generate da un agente, in attesa di revisione um
 - [[GH-10-d10-sezione-unica-e-elimina-nel-sync]]
 - [[GH-10-d11-id-del-file-conservati]]
 - [[GH-10-d12-selettore-expo-file-system]]
+- [[GH-11-d1-messaggio-da-incollare]]
+- [[GH-11-d2-incolla-nel-passo-1]]
+- [[GH-11-d3-expo-clipboard]]
+- [[GH-11-d4-dati-senza-alias]]
+- [[GH-11-d5-regole-dell-import]]
+- [[GH-11-d6-nessun-feature-flag]]
 
 ## Features
 - [[GH-1-init-progetto]]: prima versione dell'app ([[implementation-report]]).
@@ -63,6 +69,7 @@ Le pagine sono `status: draft` (generate da un agente, in attesa di revisione um
 - [[GH-4-catalogo-brand]]: catalogo dei brand con logo e colore; il report è nella cartella della feature.
 - [[GH-8-testflight-logo-brand]]: logo, icone, splash, loghi brand più grandi (185 loghi), colori del catalogo da Brandfetch e dai loghi, scorciatoia nuova carta per TestFlight; il report è nella cartella della feature.
 - [[GH-10-export-carte]]: export delle carte in un file JSON con il pannello di condivisione e import che aggiunge solo le carte mancanti, da Impostazioni; il report è nella cartella della feature.
+- [[GH-11-condivisione-carta]]: condivisione di una carta come messaggio di testo da incollare in Nuova carta; il report è nella cartella della feature.
 
 ## Knowledge base del team
 La KB locale è in `docs/kb` (formato OKF, contenuti non verificati, [[GH-1-d4-kb-locale-non-verificata]]).

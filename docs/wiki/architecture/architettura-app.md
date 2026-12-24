@@ -2,7 +2,7 @@
 title: Architettura dell'app
 type: architecture
 status: draft
-sources: [GH-1, GH-4, GH-3, GH-8, GH-10]
+sources: [GH-1, GH-4, GH-3, GH-8, GH-10, GH-11]
 created: 2026-12-11
 updated: 2026-12-24
 tags: [architettura, expo, react-native]
@@ -26,6 +26,7 @@ App React Native gestita con Expo, nata con [[GH-1-init-progetto]]. Si sviluppa 
 | Catalogo brand | dati generati da `scripts/build-brands.ts`, loghi con `expo-image` ([[GH-4-catalogo-brand]]) | `src/features/cards/catalog/`, `assets/brands/` |
 | Sync cloud | `react-native-cloud-storage` (iCloud, Drive `appDataFolder`), `@react-native-google-signin/google-signin` su Android, stub `.web.ts` ([[GH-3-sync-cloud]]) | `src/features/sync/`, `src/services/cloudFile.ts`, `src/services/cloudAccount.ts` |
 | Export e import | `expo-file-system` (file nella cache, selettore di file) ed `expo-sharing` (pannello di sistema) dietro `src/services/shareFile.ts` e `pickFile.ts`; sul web Web Share API o download e input file ([[GH-10-export-carte]]) | `src/features/export/`, `src/services/shareFile.ts`, `src/services/pickFile.ts` |
+| Condivisione carta | `Share` di React Native dietro `src/services/shareText.ts` (web: Web Share API o appunti); appunti con `expo-clipboard` ([[GH-11-condivisione-carta]]) | `src/features/share/`, `src/services/shareText.ts` |
 | Font | Plus Jakarta Sans 400–800 da `@expo-google-fonts` | `app/_layout.tsx`, `src/theme/typography.ts` |
 | Test | jest-expo, Testing Library 14, `expo-router/testing-library` | `*.test.ts(x)` accanto al codice |
 
@@ -36,7 +37,7 @@ Le motivazioni sono in [[GH-1-d2-stack-e-dipendenze]]. Non c'è un backend: i da
 - `app/`: solo rotte. Ogni file esporta una schermata di `src/features/cards/screens`. `_layout.tsx` carica i font, attende la reidratazione dello store e poi nasconde lo splash. Icone e splash nativi si generano da `assets/app-icon/` con `scripts/build-app-icons.sh` ([[GH-8-testflight-logo-brand]]).
 - `src/features/cards/`: dominio (tipi, schemi zod, catalogo brand, selettori, scelta della simbologia), store, hook, componenti e schermate.
 - `src/components/`: UI condivisa (Button, IconButton 44×44, TextField, SearchField, Screen con safe area e tastiera, Slider accessibile, EmptyState).
-- `src/services/`: integrazioni di piattaforma con varianti `.web.ts` (luminosità, conferma con `window.confirm`, storage, condivisione e scelta di file).
+- `src/services/`: integrazioni di piattaforma con varianti `.web.ts` (luminosità, conferma con `window.confirm`, storage, condivisione e scelta di file, condivisione di testo).
 - `src/theme/`: design token della issue. Nessun colore o misura sparso nei componenti.
 - `src/utils/`: funzioni pure (encoder, colori, testo).
 
@@ -51,6 +52,7 @@ Le motivazioni sono in [[GH-1-d2-stack-e-dipendenze]]. Non c'è un backend: i da
 | `/add/new-brand` | Passo 1b | stack annidato |
 | `/add/scan` | Passo 2a | stack annidato |
 | `/add/manual` | Passo 2b | stack annidato |
+| `/add/paste` | Incolla carta condivisa ([[GH-11-condivisione-carta]]) | stack annidato |
 | `/settings` | Impostazioni: sincronizzazione ([[GH-3-sync-cloud]]), export e import delle carte ([[GH-10-export-carte]]) | stack |
 | `/edit/[cardId]` | Modifica (punto aperto, [[GH-1-d3-scope-punti-aperti]]) | modale |
 
