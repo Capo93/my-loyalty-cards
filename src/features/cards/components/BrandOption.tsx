@@ -2,10 +2,10 @@ import { memo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
-import { COLORS, RADII, SPACING, TYPOGRAPHY } from '@/theme';
+import { COLORS, RADII, SIZES, SPACING, TYPOGRAPHY } from '@/theme';
 
 import type { Brand } from '../types';
-import { BrandMonogram } from './BrandMonogram';
+import { BrandLogoPlate } from './BrandLogoPlate';
 
 interface BrandOptionProps {
   brand: Brand;
@@ -26,7 +26,7 @@ export const BrandOption = memo(function BrandOption({
       onPress={() => onSelect(brand.id)}
       style={[styles.option, selected && styles.selected]}
     >
-      <BrandMonogram brand={brand} size="md" />
+      <BrandLogoPlate brand={brand} height={SIZES.pickLogoPlate} surface="light" />
       <Text style={styles.name} numberOfLines={2}>
         {brand.name}
       </Text>
@@ -42,16 +42,15 @@ export const BrandOption = memo(function BrandOption({
 const styles = StyleSheet.create({
   option: {
     flex: 1,
-    minHeight: 92,
-    paddingVertical: SPACING.md,
-    paddingHorizontal: SPACING.sm,
+    minHeight: 118,
+    padding: SPACING.sm,
     borderRadius: RADII.lg,
     borderWidth: 2,
     borderColor: COLORS.borderSubtle,
     backgroundColor: COLORS.background,
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: SPACING.md - 2,
+    justifyContent: 'flex-start',
+    gap: SPACING.sm,
   },
   selected: { borderColor: COLORS.accent },
   name: {
@@ -59,14 +58,17 @@ const styles = StyleSheet.create({
     fontFamily: TYPOGRAPHY.captionSemiBold.fontFamily,
     textAlign: 'center',
     color: COLORS.text,
+    paddingHorizontal: SPACING.xxs,
   },
   check: {
     position: 'absolute',
-    top: SPACING.sm,
-    right: SPACING.sm,
-    width: 20,
-    height: 20,
-    borderRadius: 10,
+    top: SPACING.xs,
+    right: SPACING.xs,
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    borderWidth: 2,
+    borderColor: COLORS.background,
     backgroundColor: COLORS.accent,
     alignItems: 'center',
     justifyContent: 'center',

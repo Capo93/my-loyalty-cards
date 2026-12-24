@@ -23,5 +23,7 @@ export const COLORS = {
   successIcon: '#1F3514',
   codeInk: '#1F1A16',
   white: '#FFFFFF',
+  /** Velatura chiara sul colore del brand (riquadro della sigla nella Home). */
+  plateVeil: 'rgba(255, 255, 255, 0.24)',
   shadow: '#0F172A',
 } as const;

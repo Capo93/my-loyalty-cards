@@ -30,7 +30,9 @@ export const SIZES = {
   input: 48,
   search: 46,
   button: 56,
-  homeTileHeight: 108,
+  homeTileHeight: 140,
+  homeLogoPlate: 84,
+  pickLogoPlate: 56,
   stackCardHeight: 210,
   stackVisibleStrip: 72,
 } as const;
