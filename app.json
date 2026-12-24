@@ -9,10 +9,10 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.wavelop.myloyaltycards",
-      "buildNumber": "3"
+      "buildNumber": "4"
     },
     "android": {
-      "versionCode": 3,
+      "versionCode": 4,
       "adaptiveIcon": {
         "backgroundColor": "#1F5BE6",
         "foregroundImage": "./assets/android-icon-foreground.png",
