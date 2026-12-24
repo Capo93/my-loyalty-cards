@@ -11,8 +11,11 @@
  *
  * Fonti, in ordine: name-suggestion-index (brand presenti in Italia + lista seed),
  * Wikidata (P154 logo, P465 colore, P856 sito), Wikimedia Commons (file del logo e licenza).
- * Fallback facoltativi per i loghi mancanti, solo se è definita la variabile d'ambiente:
- * LOGO_DEV_TOKEN (Logo.dev) e BRANDFETCH_CLIENT_ID (Brandfetch). Le chiavi non vanno mai committate.
+ * Brandfetch Brand API (BRANDFETCH_API_KEY), se la chiave è definita: colore di marca e logo
+ * (dopo gli SVG di Commons, prima dei PNG). Senza colore dichiarato, il colore si misura sui pixel
+ * del logo o dell'icona del sito (serve ImageMagick). Fallback facoltativi per i loghi mancanti:
+ * LOGO_DEV_TOKEN (Logo.dev) e BRANDFETCH_CLIENT_ID (CDN di Brandfetch). Le chiavi non vanno mai
+ * committate.
  *
  * Output (deterministico: rieseguendo con gli stessi dati i file non cambiano):
  *   src/features/cards/catalog/brands.json            Brand[] ordinato per brandName
@@ -21,6 +24,7 @@
  *   src/features/cards/catalog/REPORT.md              conteggi e brand da verificare
  *   assets/brands/<brandId>.svg|png|jpg               loghi
  */
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -30,12 +34,18 @@ import { optimize } from 'svgo';
 
 import {
   assignBrandIds,
+  type BrandfetchBrand,
+  brandfetchLogoCandidates,
+  dominantPixelColor,
   dominantSvgColor,
   hexToRgb,
   isSafeSvg,
   normalizeHex,
   normalizeName,
+  pickBrandfetchColor,
+  PIXEL_SAMPLE_SIZE,
   type PublishedIds,
+  siteIconUrls,
 } from './brands/lib.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -43,6 +53,7 @@ const CACHE_DIR = path.join(ROOT, 'scripts', '.cache');
 const CATALOG_DIR = path.join(ROOT, 'src', 'features', 'cards', 'catalog');
 const ASSETS_DIR = path.join(ROOT, 'assets', 'brands');
 const SEED_FILE = path.join(ROOT, 'scripts', 'brands', 'seed.json');
+const OVERRIDES_FILE = path.join(ROOT, 'scripts', 'brands', 'overrides.json');
 
 const NSI_URL = 'https://cdn.jsdelivr.net/npm/name-suggestion-index@latest/dist/nsi.min.json';
 const WIKIDATA_API = 'https://www.wikidata.org/w/api.php';
@@ -151,7 +162,10 @@ async function fetchBinary(
 ): Promise<{ bytes: Buffer; mime: string } | null> {
   const host = new URL(url).host;
   if (blockedHosts.has(host)) return null;
-  const response = await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
+  const response = await fetch(url, {
+    headers: { 'User-Agent': USER_AGENT },
+    signal: AbortSignal.timeout(30_000),
+  });
   if (response.status === 429 && retryDelay(response, attempt) > MAX_RETRY_WAIT_MS) {
     // Bloccati per minuti: si chiude il catalogo senza i loghi di questo host; la cache riprende.
     blockedHosts.add(host);
@@ -213,6 +227,150 @@ const FALLBACK_PALETTE = [
 function fallbackColor(brandId: string): string {
   const n = parseInt(createHash('sha1').update(brandId).digest('hex').slice(0, 8), 16);
   return FALLBACK_PALETTE[n % FALLBACK_PALETTE.length] ?? '#334155';
+}
+
+/** Il primo comando disponibile tra quelli indicati, oppure null. */
+function findCommand(names: string[], versionFlag: string): string | null {
+  for (const name of names) {
+    try {
+      execFileSync(name, [versionFlag], { stdio: 'ignore' });
+      return name;
+    } catch {
+      // non installato: si prova il successivo
+    }
+  }
+  return null;
+}
+
+/**
+ * Strumenti facoltativi per misurare il colore sui pixel: ImageMagick (PNG, JPEG, ICO, SVG) e
+ * rsvg-convert (SVG più fedele). Senza ImageMagick si ripiega sul conteggio dei colori nell'SVG.
+ */
+const IMAGEMAGICK = findCommand(['magick', 'convert'], '-version');
+const RSVG = findCommand(['rsvg-convert'], '--version');
+
+const IMAGE_FORMATS: Record<string, string> = {
+  'image/png': 'png',
+  'image/jpeg': 'jpeg',
+  'image/svg+xml': 'svg',
+  'image/x-icon': 'ico',
+  'image/vnd.microsoft.icon': 'ico',
+  'image/gif': 'gif',
+  'image/webp': 'webp',
+};
+
+/** Riconosce il formato dai primi byte: i server non sempre dichiarano il mime giusto. */
+function sniffFormat(bytes: Buffer, mime: string): string | null {
+  if (bytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])))
+    return 'png';
+  if (bytes[0] === 0xff && bytes[1] === 0xd8) return 'jpeg';
+  if (bytes.readUInt32BE(0) === 0x00000100) return 'ico';
+  if (
+    /^\s*(<\?xml[^>]*>\s*)?(<!--[\s\S]*?-->\s*)*<svg\b/i.test(
+      bytes.subarray(0, 2048).toString('utf8'),
+    )
+  )
+    return 'svg';
+  return IMAGE_FORMATS[mime] ?? null;
+}
+
+/** Colore dominante misurato sui pixel dell'immagine; null senza ImageMagick o se illeggibile. */
+function imageColor(bytes: Buffer, mime: string): string | null {
+  if (!IMAGEMAGICK || bytes.length < 4) return null;
+  let format = sniffFormat(bytes, mime);
+  if (!format) return null;
+  try {
+    let input = bytes;
+    if (format === 'svg') {
+      if (!isSafeSvg(bytes.toString('utf8'))) return null;
+      if (RSVG) {
+        input = execFileSync(RSVG, ['-w', '256', '-h', '256', '--keep-aspect-ratio'], {
+          input: bytes,
+          maxBuffer: 16 * 1024 * 1024,
+        });
+        format = 'png';
+      }
+    }
+    const size = `${PIXEL_SAMPLE_SIZE}x${PIXEL_SAMPLE_SIZE}`;
+    const rgba = execFileSync(
+      IMAGEMAGICK,
+      ['-background', 'none', `${format}:-[0]`, '-resize', `${size}!`, '-depth', '8', 'rgba:-'],
+      { input, maxBuffer: 16 * 1024 * 1024, stdio: ['pipe', 'pipe', 'ignore'] },
+    );
+    return dominantPixelColor(new Uint8Array(rgba));
+  } catch {
+    return null;
+  }
+}
+
+/** Colore dal logo: misurato sui pixel se possibile, altrimenti dal testo dell'SVG. */
+function logoColor(logo: LogoResult): { color: string; method: string } | null {
+  const mime =
+    logo.ext === 'svg' ? 'image/svg+xml' : logo.ext === 'png' ? 'image/png' : 'image/jpeg';
+  const fromPixels = imageColor(logo.bytes, mime);
+  if (fromPixels) return { color: fromPixels, method: 'pixel' };
+  const fromSvg = logo.ext === 'svg' ? dominantSvgColor(logo.bytes.toString('utf8')) : null;
+  return fromSvg ? { color: fromSvg, method: 'svg-fill' } : null;
+}
+
+/** Correzioni manuali (scripts/brands/overrides.json): colori e loghi Brandfetch da scartare. */
+type Overrides = { colors: Map<string, string>; rejectedBrandfetchLogos: Set<string> };
+
+async function loadOverrides(): Promise<Overrides> {
+  const out: Overrides = { colors: new Map(), rejectedBrandfetchLogos: new Set() };
+  if (!existsSync(OVERRIDES_FILE)) return out;
+  const raw = JSON.parse(await readFile(OVERRIDES_FILE, 'utf8')) as {
+    colors?: Record<string, string>;
+    rejectedBrandfetchLogos?: Record<string, string>;
+  };
+  for (const [brandId, value] of Object.entries(raw.colors ?? {})) {
+    const hex = normalizeHex(value);
+    if (!hex) throw new Error(`overrides.json: colore non valido per ${brandId}: ${value}`);
+    out.colors.set(brandId, hex);
+  }
+  for (const brandId of Object.keys(raw.rejectedBrandfetchLogos ?? {}))
+    out.rejectedBrandfetchLogos.add(brandId);
+  return out;
+}
+
+/**
+ * Colore dal sito del brand: l'icona più grande dichiarata nella home (apple-touch-icon,
+ * favicon), quasi sempre nel colore di marca. Null se il sito non risponde o l'icona è neutra.
+ */
+async function websiteColor(website: string): Promise<{ color: string; detail: string } | null> {
+  if (!IMAGEMAGICK) return null;
+  let html: string;
+  try {
+    html = await cachedUnlessEmpty(`site:${website}`, async () => {
+      await sleep(500);
+      try {
+        const response = await fetch(website, {
+          headers: { 'User-Agent': USER_AGENT },
+          redirect: 'follow',
+          signal: AbortSignal.timeout(15_000),
+        });
+        return response.ok ? (await response.text()).slice(0, 500_000) : '';
+      } catch {
+        return '';
+      }
+    });
+  } catch {
+    return null;
+  }
+  const urls = siteIconUrls(html, website).slice(0, 4);
+  for (const url of urls) {
+    const res = await cachedImage(`icon:${url}`, url).catch(() => null);
+    if (!res || res.bytes.length > MAX_RASTER_BYTES) continue;
+    const color = imageColor(res.bytes, res.mime);
+    if (color && !isNeutral(color)) return { color, detail: url };
+  }
+  return null;
+}
+
+/** Grigio, nero o bianco: da un'icona del sito non dice nulla sul brand. */
+function isNeutral(hex: string): boolean {
+  const [r, g, b] = hexToRgb(hex);
+  return Math.max(r, g, b) - Math.min(r, g, b) < 48;
 }
 
 // ---------------------------------------------------------------- fonti
@@ -377,6 +535,75 @@ async function loadCommons(files: string[]): Promise<Map<string, CommonsInfo>> {
   return out;
 }
 
+// ---------------------------------------------------------------- Brandfetch
+
+const BRANDFETCH_API_KEY = process.env.BRANDFETCH_API_KEY?.trim();
+/** Chiave rifiutata o quota esaurita: per questa esecuzione non si chiama più l'API. */
+let brandfetchStopped = false;
+
+function siteDomain(website: string | null): string | null {
+  if (!website) return null;
+  try {
+    return new URL(website).hostname.replace(/^www\./, '').toLowerCase();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Scheda del brand su Brandfetch (con cache per dominio, mai per chiave). Un brand assente (404)
+ * si mette in cache come vuoto, per non consumare quota a ogni esecuzione.
+ */
+async function loadBrandfetch(domain: string | null): Promise<BrandfetchBrand | null> {
+  if (!domain || !BRANDFETCH_API_KEY) return null;
+  const raw = await cachedUnlessEmpty(`brandfetch-api:v2:${domain}`, async () => {
+    if (brandfetchStopped) return '';
+    await sleep(300);
+    let response: Response;
+    try {
+      response = await fetch(`https://api.brandfetch.io/v2/brands/${encodeURIComponent(domain)}`, {
+        headers: { Authorization: `Bearer ${BRANDFETCH_API_KEY}`, 'User-Agent': USER_AGENT },
+        signal: AbortSignal.timeout(30_000),
+      });
+    } catch {
+      return '';
+    }
+    if (response.status === 404) return '{}';
+    if (response.status === 401 || response.status === 403 || response.status === 429) {
+      brandfetchStopped = true;
+      incompleteRun = true;
+      log(
+        `! Brandfetch risponde ${response.status}: chiave non valida o quota esaurita, API sospesa`,
+      );
+      return '';
+    }
+    return response.ok ? response.text() : '';
+  });
+  if (!raw) return null;
+  const brand = JSON.parse(raw) as BrandfetchBrand;
+  return brand.isNsfw ? null : brand;
+}
+
+/** Primo logo di Brandfetch scaricabile e utilizzabile (SVG sicuro o PNG/JPEG entro i limiti). */
+async function brandfetchLogo(
+  brandId: string,
+  domain: string,
+  brand: BrandfetchBrand,
+): Promise<LogoResult | null> {
+  for (const candidate of brandfetchLogoCandidates(brand).slice(0, 3)) {
+    const res = await cachedImage(`img:${candidate.src}`, candidate.src).catch(() => null);
+    if (!res) continue;
+    const mime = { svg: 'image/svg+xml', png: 'image/png', jpeg: 'image/jpeg' }[candidate.format];
+    const logo = toLogo(brandId, res.bytes, mime, {
+      source: 'brandfetch',
+      detail: `${domain} (${candidate.type}, ${candidate.format})`,
+      verify: true,
+    });
+    if (logo) return logo;
+  }
+  return null;
+}
+
 // ---------------------------------------------------------------- loghi
 
 type LogoResult = {
@@ -439,7 +666,9 @@ async function downloadLogo(
   commons: CommonsInfo | undefined,
   fileName: string | null,
   website: string | null,
+  brandfetch: BrandfetchBrand | null,
 ): Promise<LogoOutcome> {
+  let commonsRaster: LogoResult | null = null;
   if (commons && fileName) {
     const res = await cachedImage(`img:${commons.url}`, commons.url);
     // Download fallito (rete o limite): niente fallback, si riusa il logo già pubblicato.
@@ -451,10 +680,15 @@ async function downloadLogo(
       author: commons.author ?? undefined,
       verify: commons.mime !== 'image/svg+xml' ? true : undefined,
     });
-    if (logo) return { logo };
-    // File Commons non utilizzabile (non sicuro o troppo grande): si provano i fallback.
+    // Un SVG di Commons è la fonte migliore; un raster cede il passo a Brandfetch (spesso SVG).
+    if (logo?.ext === 'svg') return { logo };
+    commonsRaster = logo;
   }
-  const domain = website ? new URL(website).hostname.replace(/^www\./, '') : null;
+  const domain = siteDomain(website);
+  const fromBrandfetch =
+    domain && brandfetch ? await brandfetchLogo(brandId, domain, brandfetch) : null;
+  if (fromBrandfetch) return { logo: fromBrandfetch };
+  if (commonsRaster) return { logo: commonsRaster };
   if (domain && process.env.LOGO_DEV_TOKEN) {
     const res = await cachedImage(
       `logo.dev:${domain}`,
@@ -584,15 +818,20 @@ async function main(): Promise<void> {
   const writtenAssets = new Set<string>();
 
   const ids = assignBrandIds(ordered, previous?.ids ?? emptyPublished());
+  const overrides = await loadOverrides();
+  if (!IMAGEMAGICK)
+    log('! ImageMagick non trovato: colori stimati solo dal testo degli SVG, siti non letti');
 
   for (const [index, c] of ordered.entries()) {
     const brandId = ids[index] as string;
     const info = c.wikidata ? wikidata.get(c.wikidata) : undefined;
+    const brandfetch = await loadBrandfetch(siteDomain(info?.website ?? null));
     const outcome = await downloadLogo(
       brandId,
       info?.logoFile ? commons.get(info.logoFile) : undefined,
       info?.logoFile ?? null,
       info?.website ?? null,
+      overrides.rejectedBrandfetchLogos.has(brandId) ? null : brandfetch,
     );
     let logo = outcome.logo;
     if (!logo && 'failed' in outcome && outcome.failed) {
@@ -602,13 +841,37 @@ async function main(): Promise<void> {
 
     let color: string;
     let colorSource: FieldSource;
-    const fromLogo = logo?.ext === 'svg' ? dominantSvgColor(logo.bytes.toString('utf8')) : null;
-    if (info?.color) {
+    const override = overrides.colors.get(brandId);
+    const fromBrandfetch = brandfetch ? pickBrandfetchColor(brandfetch) : null;
+    const fromLogo = logo ? logoColor(logo) : null;
+    const fromSite =
+      !override && !info?.color && !fromBrandfetch && !fromLogo && info?.website
+        ? await websiteColor(info.website)
+        : null;
+    if (override) {
+      color = override;
+      colorSource = { source: 'curated', detail: 'scripts/brands/overrides.json' };
+    } else if (info?.color) {
       color = info.color;
       colorSource = { source: 'wikidata', detail: 'P465' };
+    } else if (fromBrandfetch) {
+      color = fromBrandfetch;
+      colorSource = {
+        source: 'brandfetch',
+        detail: siteDomain(info?.website ?? null) ?? undefined,
+        // Su un brand non rivendicato i colori sono estratti in automatico da Brandfetch.
+        verify: brandfetch?.claimed ? undefined : true,
+      };
     } else if (fromLogo) {
-      color = fromLogo;
-      colorSource = { source: 'estimated-from-logo', verify: true };
+      color = fromLogo.color;
+      colorSource = { source: 'estimated-from-logo', detail: fromLogo.method, verify: true };
+    } else if (fromSite) {
+      color = fromSite.color;
+      colorSource = {
+        source: 'estimated-from-website-icon',
+        detail: fromSite.detail,
+        verify: true,
+      };
     } else {
       color = fallbackColor(brandId);
       colorSource = { source: 'fallback-palette', verify: true };
@@ -680,11 +943,12 @@ async function main(): Promise<void> {
   const vector = withLogo.filter((b) => b.logo.endsWith('.svg'));
   const raster = withLogo.filter((b) => !b.logo.endsWith('.svg'));
   const missingLogo = brands.filter((b) => !b.logo);
-  const estimated = sources.filter((s) => s.color.source !== 'wikidata');
+  const estimated = sources.filter((s) => s.color.verify);
   const lowContrast = brands.filter(
     (b) => Math.max(contrastRatio(b.color, '#FFFFFF'), contrastRatio(b.color, '#111827')) < 4.5,
   );
   const toVerifyOrigin = sources.filter((s) => s.origin.verify);
+  const countColor = (source: string) => sources.filter((s) => s.color.source === source).length;
   const pct = (n: number) => `${((n / brands.length) * 100).toFixed(1)}%`;
   const list = (items: string[]) =>
     items.length ? items.map((i) => `- ${i}`).join('\n') : '- nessuno';
@@ -701,12 +965,15 @@ Generato da \`scripts/build-brands.ts\`. Non modificarlo a mano.
 | Logo vettoriale (SVG) | ${vector.length} (${pct(vector.length)}) |
 | Logo raster (PNG/JPG, non ridimensionato) | ${raster.length} |
 | Senza logo | ${missingLogo.length} |
-| Colore da Wikidata | ${brands.length - estimated.length} |
+| Colore da Wikidata | ${sources.filter((s) => s.color.source === 'wikidata').length} |
+| Colore da Brandfetch | ${countColor('brandfetch')} |
+| Colore scelto a mano (overrides.json) | ${sources.filter((s) => s.color.source === 'curated').length} |
+| Colore dal logo / dall'icona del sito / di ripiego | ${countColor('estimated-from-logo')} / ${countColor('estimated-from-website-icon')} / ${countColor('fallback-palette')} |
 | Colore stimato (da verificare) | ${estimated.length} |
 | Contrasto < 4.5:1 sia con bianco sia con #111827 | ${lowContrast.length} |
 | Brand del seed trovati con ricerca per nome (da verificare) | ${toVerifyOrigin.length} |
 | Brand mantenuti perché già pubblicati (non più nelle fonti) | ${sources.filter((s) => s.origin.source === 'retained').length} |
-${incompleteRun ? '\n> Esecuzione incompleta: alcuni loghi non sono stati scaricati (limiti o errori di rete; per Wikimedia impostare `BRANDS_UA_CONTACT`). Sono stati mantenuti quelli già pubblicati; rilanciare lo script: la cache riprende da dove si è fermato.\n' : ''}
+${incompleteRun ? '\n> Esecuzione incompleta: alcuni loghi o dati non sono stati scaricati (limiti o errori di rete, crediti Brandfetch esauriti; per Wikimedia impostare `BRANDS_UA_CONTACT`). Sono stati mantenuti i loghi già pubblicati; rilanciare lo script: la cache riprende da dove si è fermato.\n' : ''}
 ## Brand senza logo
 ${list(missingLogo.map((b) => `${b.brandName} (\`${b.brandId}\`)`))}
 
@@ -728,7 +995,12 @@ ${list(toVerifyOrigin.map((s) => `${nameOf(s.brandId)}: ${s.wikidata ?? 'nessun 
   );
 }
 
-main().catch((error: unknown) => {
-  process.stderr.write(`Errore: ${error instanceof Error ? error.message : String(error)}\n`);
-  process.exit(1);
-});
+// Uscita esplicita: connessioni keep-alive rimaste aperte (siti, API) non devono tenere
+// in vita il processo dopo che il catalogo è stato scritto.
+main().then(
+  () => process.exit(0),
+  (error: unknown) => {
+    process.stderr.write(`Errore: ${error instanceof Error ? error.message : String(error)}\n`);
+    process.exit(1);
+  },
+);

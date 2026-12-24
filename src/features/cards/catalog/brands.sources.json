@@ -7,14 +7,13 @@
       "detail": "brands/amenity/restaurant"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "spain.100montaditos.com",
       "verify": true
     },
     "logo": {
-      "source": "wikimedia-commons",
-      "detail": "File:100 Montaditos.png",
-      "license": "CC BY-SA 4.0",
-      "author": "Grupo Restalia",
+      "source": "brandfetch",
+      "detail": "spain.100montaditos.com (logo, svg)",
       "verify": true
     },
     "website": "https://spain.100montaditos.com/"
@@ -27,7 +26,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.aeo.it/icon/favicon.png",
       "verify": true
     },
     "logo": {
@@ -44,7 +44,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "abercrombie.com",
       "verify": true
     },
     "logo": {
@@ -63,7 +64,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "abercrombiekids.com",
       "verify": true
     },
     "logo": {
@@ -82,11 +84,13 @@
       "detail": "brands/shop/fashion_accessories"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "accessorize.com",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "accessorize.com (logo, svg)",
       "verify": true
     },
     "website": "https://www.accessorize.com/uk"
@@ -99,7 +103,8 @@
       "detail": "brands/shop/chemist"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "acquaesapone.it",
       "verify": true
     },
     "logo": {
@@ -116,7 +121,8 @@
       "detail": "brands/shop/variety_store"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "action.com",
       "verify": true
     },
     "logo": {
@@ -135,7 +141,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "alcott.eu",
       "verify": true
     },
     "logo": {
@@ -155,7 +162,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "aldi-sued.de",
       "verify": true
     },
     "logo": {
@@ -174,7 +182,8 @@
       "detail": "brands/shop/gift"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "ale-hop.org",
       "verify": true
     },
     "logo": {
@@ -193,11 +202,13 @@
       "detail": "brands/amenity/fast_food"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "alicepizza.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "alicepizza.it (icon, jpeg)",
       "verify": true
     },
     "website": "https://www.alicepizza.it"
@@ -210,8 +221,8 @@
       "detail": "Gift card multi-brand"
     },
     "color": {
-      "source": "estimated-from-logo",
-      "verify": true
+      "source": "brandfetch",
+      "detail": "amazon.com"
     },
     "logo": {
       "source": "wikimedia-commons",
@@ -229,11 +240,13 @@
       "detail": "brands/amenity/ice_cream"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "amorino.com",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "amorino.com (logo, png)",
       "verify": true
     },
     "website": "https://www.amorino.com/"
@@ -247,8 +260,8 @@
       "verify": true
     },
     "color": {
-      "source": "fallback-palette",
-      "verify": true
+      "source": "curated",
+      "detail": "scripts/brands/overrides.json"
     },
     "logo": {
       "source": "wikimedia-commons",
@@ -266,11 +279,13 @@
       "detail": "brands/shop/pet"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "arcaplanet.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "arcaplanet.it (logo, svg)",
       "verify": true
     },
     "website": "https://www.arcaplanet.it"
@@ -283,11 +298,13 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "ardsicilia.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "ardsicilia.it (logo, png)",
       "verify": true
     },
     "website": "https://www.ardsicilia.it/"
@@ -300,14 +317,13 @@
       "detail": "brands/amenity/fuel"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "as24.com",
       "verify": true
     },
     "logo": {
-      "source": "wikimedia-commons",
-      "detail": "File:LOGO AS 24.png",
-      "license": "Public domain",
-      "author": "Automatic Station",
+      "source": "brandfetch",
+      "detail": "as24.com (logo, png)",
       "verify": true
     },
     "website": "https://www.as24.com/"
@@ -320,7 +336,8 @@
       "detail": "brands/amenity/restaurant"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "autogrill.com",
       "verify": true
     },
     "logo": {
@@ -339,7 +356,8 @@
       "detail": "brands/shop/convenience"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "avia-international.com",
       "verify": true
     },
     "logo": {
@@ -358,11 +376,13 @@
       "detail": "brands/amenity/fuel"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "bpetrol.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "bpetrol.it (icon, jpeg)",
       "verify": true
     },
     "website": "https://www.bpetrol.it"
@@ -375,11 +395,12 @@
       "detail": "brands/leisure/fitness_centre"
     },
     "color": {
-      "source": "fallback-palette",
-      "verify": true
+      "source": "brandfetch",
+      "detail": "barrys.com"
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "barrys.com (logo, svg)",
       "verify": true
     },
     "website": "https://www.barrys.com/"
@@ -410,11 +431,13 @@
       "detail": "brands/shop/trade"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "bigmat.fr",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "bigmat.fr (logo, svg)",
       "verify": true
     },
     "website": "https://www.bigmat.fr"
@@ -427,7 +450,8 @@
       "detail": "brands/amenity/fast_food"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "billytacos.it",
       "verify": true
     },
     "logo": {
@@ -444,11 +468,13 @@
       "detail": "brands/shop/jewelry"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "bluespirit.com",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "bluespirit.com (logo, png)",
       "verify": true
     },
     "website": "https://www.bluespirit.com"
@@ -461,11 +487,13 @@
       "detail": "brands/shop/cosmetics"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "bottegaverde.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "bottegaverde.it (logo, svg)",
       "verify": true
     },
     "website": "https://www.bottegaverde.it/"
@@ -478,7 +506,8 @@
       "detail": "Casa e bricolage"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "brico.be",
       "verify": true
     },
     "logo": {
@@ -498,6 +527,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -516,7 +546,8 @@
       "detail": "brands/shop/doityourself"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "bricook.it",
       "verify": true
     },
     "logo": {
@@ -535,7 +566,8 @@
       "detail": "brands/shop/doityourself"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "bricocenter.it",
       "verify": true
     },
     "logo": {
@@ -554,7 +586,8 @@
       "detail": "brands/shop/doityourself"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "bricofer.it",
       "verify": true
     },
     "logo": {
@@ -573,11 +606,13 @@
       "detail": "brands/shop/paint"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "brillux.de",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "brillux.de (logo, svg)",
       "verify": true
     },
     "website": "https://www.brillux.de"
@@ -590,11 +625,13 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "brooksfield.com",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "brooksfield.com (icon, jpeg)",
       "verify": true
     },
     "website": "https://www.brooksfield.com/"
@@ -607,7 +644,8 @@
       "detail": "brands/shop/books"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "buchhandlung-walther-koenig.de",
       "verify": true
     },
     "logo": {
@@ -624,11 +662,13 @@
       "detail": "brands/shop/stationery"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "buffetti.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "buffetti.it (icon, jpeg)",
       "verify": true
     },
     "website": "https://buffetti.it/"
@@ -641,11 +681,13 @@
       "detail": "brands/shop/stationery"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "bureau-vallee.fr",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "bureau-vallee.fr (logo, png)",
       "verify": true
     },
     "website": "https://www.bureau-vallee.fr/"
@@ -658,11 +700,13 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "cache-cache.fr",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "cache-cache.fr (icon, jpeg)",
       "verify": true
     },
     "website": "https://www.cache-cache.fr/"
@@ -675,11 +719,13 @@
       "detail": "brands/shop/chemist"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "caddys.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "caddys.it (icon, png)",
       "verify": true
     },
     "website": "https://www.caddys.it/"
@@ -692,7 +738,8 @@
       "detail": "Abbigliamento e calzature"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "calzedonia.it",
       "verify": true
     },
     "logo": {
@@ -711,7 +758,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -765,11 +813,13 @@
       "detail": "brands/shop/electronics"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "capi.com",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "capi.com (logo, png)",
       "verify": true
     },
     "website": "https://www.capi.com/"
@@ -782,11 +832,13 @@
       "detail": "brands/shop/bag"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "carpisa.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "carpisa.it (logo, png)",
       "verify": true
     },
     "website": "https://www.carpisa.it"
@@ -799,11 +851,13 @@
       "detail": "GDO / supermercati"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "carrefour.com",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "carrefour.com (logo, svg)",
       "verify": true
     },
     "website": "https://www.carrefour.com"
@@ -816,11 +870,13 @@
       "detail": "brands/shop/convenience"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "carrefour.fr",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "carrefour.fr (logo, svg)",
       "verify": true
     },
     "website": "https://www.carrefour.fr/enseignes/contact"
@@ -833,7 +889,8 @@
       "detail": "brands/shop/interior_decoration"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "casashops.com",
       "verify": true
     },
     "logo": {
@@ -852,8 +909,8 @@
       "detail": "brands/shop/electronics"
     },
     "color": {
-      "source": "fallback-palette",
-      "verify": true
+      "source": "brandfetch",
+      "detail": "uk.webuy.com"
     },
     "logo": {
       "source": "wikimedia-commons",
@@ -871,11 +928,13 @@
       "detail": "brands/shop/furniture"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "chateau-dax.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "chateau-dax.it (logo, png)",
       "verify": true
     },
     "website": "https://www.chateau-dax.it"
@@ -888,14 +947,13 @@
       "detail": "brands/amenity/cinema"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "cineplexx.at",
       "verify": true
     },
     "logo": {
-      "source": "wikimedia-commons",
-      "detail": "File:Cineplexx.png",
-      "license": "CC BY-SA 4.0",
-      "author": "Boja02",
+      "source": "brandfetch",
+      "detail": "cineplexx.at (logo, png)",
       "verify": true
     },
     "website": "https://www.cineplexx.at/"
@@ -908,7 +966,8 @@
       "detail": "brands/amenity/cinema"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "cinestar.de",
       "verify": true
     },
     "logo": {
@@ -927,7 +986,8 @@
       "detail": "brands/shop/sports"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "cisalfasport.it",
       "verify": true
     },
     "logo": {
@@ -944,11 +1004,13 @@
       "detail": "brands/shop/toys"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "cittadelsole.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "cittadelsole.it (logo, svg)",
       "verify": true
     },
     "website": "https://www.cittadelsole.it/ita"
@@ -961,7 +1023,8 @@
       "detail": "brands/shop/bag"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "coccinelle.com",
       "verify": true
     },
     "logo": {
@@ -980,14 +1043,12 @@
       "detail": "brands/shop/interior_decoration"
     },
     "color": {
-      "source": "fallback-palette",
-      "verify": true
+      "source": "brandfetch",
+      "detail": "coin.it"
     },
     "logo": {
-      "source": "wikimedia-commons",
-      "detail": "File:Coin logo.png",
-      "license": "Public domain",
-      "author": "COIN",
+      "source": "brandfetch",
+      "detail": "coin.it (logo, png)",
       "verify": true
     },
     "website": "https://www.coin.it/"
@@ -1017,7 +1078,8 @@
       "detail": "brands/shop/electronics"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "gruppocomet.it",
       "verify": true
     },
     "logo": {
@@ -1051,11 +1113,13 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "conad.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "conad.it (logo, svg)",
       "verify": true
     },
     "website": "https://www.conad.it/"
@@ -1102,7 +1166,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "conbipel.com",
       "verify": true
     },
     "logo": {
@@ -1121,7 +1186,8 @@
       "detail": "brands/shop/furniture"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "conforama.fr",
       "verify": true
     },
     "logo": {
@@ -1140,7 +1206,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "e-coop.it",
       "verify": true
     },
     "logo": {
@@ -1159,7 +1226,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "coopfirenze.it",
       "verify": true
     },
     "logo": {
@@ -1178,7 +1246,8 @@
       "detail": "brands/amenity/fuel"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "costantin.com",
       "verify": true
     },
     "logo": {
@@ -1197,7 +1266,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "crai-supermercati.it",
       "verify": true
     },
     "logo": {
@@ -1216,11 +1286,13 @@
       "detail": "brands/shop/tea"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "dammann.fr",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "dammann.fr (logo, svg)",
       "verify": true
     },
     "website": "https://www.dammann.fr/"
@@ -1233,11 +1305,13 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "danjohn.com",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "danjohn.com (logo, svg)",
       "verify": true
     },
     "website": "https://www.danjohn.com/"
@@ -1250,8 +1324,8 @@
       "detail": "Abbigliamento e calzature"
     },
     "color": {
-      "source": "estimated-from-logo",
-      "verify": true
+      "source": "brandfetch",
+      "detail": "decathlon.com"
     },
     "logo": {
       "source": "wikimedia-commons",
@@ -1269,11 +1343,13 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "supermercatideco.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "supermercatideco.it (logo, png)",
       "verify": true
     },
     "website": "https://www.supermercatideco.it/"
@@ -1286,7 +1362,8 @@
       "detail": "brands/shop/chemist"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "dm.de",
       "verify": true
     },
     "logo": {
@@ -1305,11 +1382,13 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "doppelganger.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "doppelganger.it (logo, svg)",
       "verify": true
     },
     "website": "https://www.doppelganger.it/"
@@ -1322,11 +1401,13 @@
       "detail": "brands/amenity/restaurant"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "doppiomalto.com",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "doppiomalto.com (logo, svg)",
       "verify": true
     },
     "website": "https://www.doppiomalto.com/"
@@ -1339,7 +1420,8 @@
       "detail": "brands/shop/perfumery"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "douglas.de",
       "verify": true
     },
     "logo": {
@@ -1358,11 +1440,13 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "d-piu.com",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "d-piu.com (logo, png)",
       "verify": true
     },
     "website": "https://www.d-piu.com/"
@@ -1375,7 +1459,8 @@
       "detail": "brands/amenity/pharmacy"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "drmax.eu",
       "verify": true
     },
     "logo": {
@@ -1428,7 +1513,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.ekomdiscount.it/favicon.ico",
       "verify": true
     },
     "logo": {
@@ -1445,14 +1531,13 @@
       "detail": "brands/amenity/fuel"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "coopalleanza3-0.it",
       "verify": true
     },
     "logo": {
-      "source": "wikimedia-commons",
-      "detail": "File:Logo EnerCoop.png",
-      "license": "Public domain",
-      "author": "Coop Italia S.c.a.r.l.",
+      "source": "brandfetch",
+      "detail": "coopalleanza3-0.it (logo, png)",
       "verify": true
     },
     "website": "https://www.coopalleanza3-0.it/oltre-la-spesa/carburanti-coop.html"
@@ -1465,14 +1550,13 @@
       "detail": "brands/amenity/fuel"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "energasq8.it",
       "verify": true
     },
     "logo": {
-      "source": "wikimedia-commons",
-      "detail": "File:Logo EnerGasQ8.jpg",
-      "license": "Public domain",
-      "author": "EnerGas S.p.A.",
+      "source": "brandfetch",
+      "detail": "energasq8.it (logo, png)",
       "verify": true
     },
     "website": "https://www.energasq8.it/"
@@ -1485,14 +1569,13 @@
       "detail": "brands/amenity/fuel"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "enerpetroli.it",
       "verify": true
     },
     "logo": {
-      "source": "wikimedia-commons",
-      "detail": "File:Enerpetroli logo.png",
-      "license": "Public domain",
-      "author": "Enerpetroli S.r.l.",
+      "source": "brandfetch",
+      "detail": "enerpetroli.it (logo, svg)",
       "verify": true
     },
     "website": "http://www.enerpetroli.it/"
@@ -1505,7 +1588,8 @@
       "detail": "brands/shop/convenience"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "eni.com",
       "verify": true
     },
     "logo": {
@@ -1524,11 +1608,13 @@
       "detail": "brands/amenity/fuel"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "enilive.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "enilive.it (icon, jpeg)",
       "verify": true
     },
     "website": "https://www.enilive.it/"
@@ -1541,11 +1627,13 @@
       "detail": "brands/shop/perfumery"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "equivalenza.com",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "equivalenza.com (logo, png)",
       "verify": true
     },
     "website": "https://equivalenza.com"
@@ -1558,11 +1646,13 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "esselunga.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "esselunga.it (logo, svg)",
       "verify": true
     },
     "website": "https://www.esselunga.it/"
@@ -1575,7 +1665,8 @@
       "detail": "Elettronica"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "euronics.com",
       "verify": true
     },
     "logo": {
@@ -1594,11 +1685,13 @@
       "detail": "brands/amenity/fuel"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "europam.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "europam.it (logo, svg)",
       "verify": true
     },
     "website": "https://europam.it/"
@@ -1611,7 +1704,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "eurospin.it",
       "verify": true
     },
     "logo": {
@@ -1647,11 +1741,13 @@
       "detail": "brands/amenity/fast_food"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "exki.com",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "exki.com (logo, png)",
       "verify": true
     },
     "website": "https://exki.com/"
@@ -1664,14 +1760,13 @@
       "detail": "Elettronica"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "expert.org",
       "verify": true
     },
     "logo": {
-      "source": "wikimedia-commons",
-      "detail": "File:Expert Österreich Logo.jpg",
-      "license": "CC BY-SA 4.0",
-      "author": "Expert Österreich",
+      "source": "brandfetch",
+      "detail": "expert.org (logo, png)",
       "verify": true
     },
     "website": "https://www.expert.org/"
@@ -1684,7 +1779,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.famila.it/icon/favicon.png",
       "verify": true
     },
     "logo": {
@@ -1701,11 +1797,13 @@
       "detail": "brands/shop/trade"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "felbermayr.cc",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "felbermayr.cc (logo, svg)",
       "verify": true
     },
     "website": "https://www.felbermayr.cc"
@@ -1719,11 +1817,13 @@
       "verify": true
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "feltrinellieditore.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "feltrinellieditore.it (logo, svg)",
       "verify": true
     },
     "website": "https://www.feltrinellieditore.it/"
@@ -1736,7 +1836,8 @@
       "detail": "brands/shop/optician"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "fielmann.de",
       "verify": true
     },
     "logo": {
@@ -1755,11 +1856,13 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "fiorellarubino.com",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "fiorellarubino.com (icon, jpeg)",
       "verify": true
     },
     "website": "https://www.fiorellarubino.com/"
@@ -1772,11 +1875,13 @@
       "detail": "brands/leisure/fitness_centre"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "fitexpress.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "fitexpress.it (logo, png)",
       "verify": true
     },
     "website": "https://www.fitexpress.it"
@@ -1789,11 +1894,13 @@
       "detail": "brands/leisure/fitness_centre"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "fitactive.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "fitactive.it (logo, png)",
       "verify": true
     },
     "website": "https://www.fitactive.it/"
@@ -1806,7 +1913,8 @@
       "detail": "brands/amenity/fast_food"
     },
     "color": {
-      "source": "estimated-from-logo",
+      "source": "brandfetch",
+      "detail": "fiveguys.com",
       "verify": true
     },
     "logo": {
@@ -1825,11 +1933,13 @@
       "detail": "brands/amenity/fast_food"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "flowerburger.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "flowerburger.it (logo, svg)",
       "verify": true
     },
     "website": "https://www.flowerburger.it"
@@ -1842,7 +1952,8 @@
       "detail": "brands/shop/variety_store"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "flyingtiger.com",
       "verify": true
     },
     "logo": {
@@ -1861,11 +1972,13 @@
       "detail": "brands/amenity/restaurant"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "francomanca.co.uk",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "francomanca.co.uk (logo, svg)",
       "verify": true
     },
     "website": "https://www.francomanca.co.uk"
@@ -1878,7 +1991,8 @@
       "detail": "brands/amenity/ice_cream"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -1898,11 +2012,13 @@
       "detail": "brands/shop/books"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "funside.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "funside.it (logo, png)",
       "verify": true
     },
     "website": "https://funside.it/"
@@ -1915,7 +2031,8 @@
       "detail": "brands/shop/shoes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "gabor.com",
       "verify": true
     },
     "logo": {
@@ -1934,14 +2051,13 @@
       "detail": "brands/amenity/fuel"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "giap.net",
       "verify": true
     },
     "logo": {
-      "source": "wikimedia-commons",
-      "detail": "File:Giap logo.png",
-      "license": "Public domain",
-      "author": "Giap – Gestione impianti autonomi petroli S.r.l.",
+      "source": "brandfetch",
+      "detail": "giap.net (logo, png)",
       "verify": true
     },
     "website": "https://www.giap.net/"
@@ -1954,14 +2070,13 @@
       "detail": "brands/shop/variety_store"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "gifi.fr",
       "verify": true
     },
     "logo": {
-      "source": "wikimedia-commons",
-      "detail": "File:Gifi logo 2012.png",
-      "license": "Public domain",
-      "author": "Groupe Gifi",
+      "source": "brandfetch",
+      "detail": "gifi.fr (logo, svg)",
       "verify": true
     },
     "website": "https://www.gifi.fr/"
@@ -1974,7 +2089,8 @@
       "detail": "brands/shop/toys"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://giocheria.it/wp-content/uploads/2020/10/cropped-favicon_giocheria-192x192.png",
       "verify": true
     },
     "logo": {
@@ -2009,7 +2125,8 @@
       "detail": "brands/shop/books"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://giuntialpunto.it/cdn/shop/files/Giunti-favicon_1.png?crop=center&height=32&v=1674485900&width=32",
       "verify": true
     },
     "logo": {
@@ -2026,7 +2143,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.globomoda.com/wp-content/uploads/2020/05/favicon.ico",
       "verify": true
     },
     "logo": {
@@ -2043,7 +2161,8 @@
       "detail": "brands/amenity/fuel"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.nordpetroli.it/_favicons/apple-touch-icon.png",
       "verify": true
     },
     "logo": {
@@ -2060,7 +2179,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2081,6 +2201,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2099,7 +2220,8 @@
       "detail": "brands/shop/optician"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.grandvision.it/favicon/apple-touch-icon.png",
       "verify": true
     },
     "logo": {
@@ -2116,7 +2238,8 @@
       "detail": "brands/amenity/ice_cream"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2135,7 +2258,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.supergulliver.it/icon/favicon.png",
       "verify": true
     },
     "logo": {
@@ -2152,7 +2276,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2173,6 +2298,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2191,7 +2317,8 @@
       "detail": "brands/shop/toys"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2211,7 +2338,8 @@
       "detail": "brands/shop/houseware"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://shop.happycasastore.it/cdn/shop/files/fav-02_9f716e4f-629b-4604-a940-5486fe8864c2.png?crop=center&height=32&v=1748957906&width=32",
       "verify": true
     },
     "logo": {
@@ -2228,7 +2356,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "http://www.harmontblaine.com/on/demandware.static/Sites-harmont_and_blaine-Site/-/default/dw658dfc52/images/favicons/favicon-196x196.png",
       "verify": true
     },
     "logo": {
@@ -2245,7 +2374,8 @@
       "detail": "brands/shop/jewelry"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.histoiredor.com/on/demandware.static/Sites-HO-COM-Site/-/default/dw59fcba3c/images/favicons/favicon-196x196.png",
       "verify": true
     },
     "logo": {
@@ -2262,7 +2392,8 @@
       "detail": "brands/shop/sports"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.hoka.com/favicon.ico",
       "verify": true
     },
     "logo": {
@@ -2279,7 +2410,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://idexe.com/wp-content/uploads/2022/08/Logo_piccolo_400x400-300x300.jpeg",
       "verify": true
     },
     "logo": {
@@ -2296,7 +2428,8 @@
       "detail": "brands/amenity/fuel"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://molgroupitaly.it/templates/custom/molitaly_it/favicon.ico",
       "verify": true
     },
     "logo": {
@@ -2314,6 +2447,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2384,6 +2518,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2402,7 +2537,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.insmercato.it/wp-content/themes/ins/dist/img/icons/apple-touch-icon.png",
       "verify": true
     },
     "logo": {
@@ -2420,6 +2556,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2438,7 +2575,8 @@
       "detail": "brands/shop/electronics"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://cdn.prod.website-files.com/5aa66b2280d0970001ee26a8/6035929d5184622354334483_webclip.png",
       "verify": true
     },
     "logo": {
@@ -2472,7 +2610,8 @@
       "detail": "Abbigliamento e calzature"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2491,7 +2630,8 @@
       "detail": "Carburanti"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2511,6 +2651,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2529,7 +2670,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2550,6 +2692,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2588,6 +2731,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2606,7 +2750,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.italmark.it/android-icon-192x192.png",
       "verify": true
     },
     "logo": {
@@ -2641,7 +2786,8 @@
       "detail": "brands/shop/outdoor"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2661,7 +2807,8 @@
       "detail": "brands/shop/hairdresser"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2681,7 +2828,8 @@
       "detail": "brands/shop/chocolate"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.jeff-de-bruges.com/Assets/282964/Theme/Project/Theme/favicon/apple-touch-icon.png",
       "verify": true
     },
     "logo": {
@@ -2698,7 +2846,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2735,7 +2884,8 @@
       "detail": "brands/shop/toys"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.joueclub.fr/Assets/283466/Theme/Project/Joueclub/img/favicon/apple-touch-icon.png",
       "verify": true
     },
     "logo": {
@@ -2752,7 +2902,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2773,6 +2924,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2808,7 +2960,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2844,7 +2997,8 @@
       "detail": "brands/amenity/fuel"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://keropetrol.com/favicon.ico",
       "verify": true
     },
     "logo": {
@@ -2862,6 +3016,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -2915,7 +3070,8 @@
       "detail": "brands/leisure/fitness_centre"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.xn--krperformen-rfb.com/wp-content/uploads/2026/04/cropped-KF_Icon_Web_2-1-scaled-1-192x192.png",
       "verify": true
     },
     "logo": {
@@ -2932,7 +3088,8 @@
       "detail": "brands/shop/car"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://agenceauto.com/favicon.ico?favicon.420h5k0uhjo_v.ico",
       "verify": true
     },
     "logo": {
@@ -2966,7 +3123,8 @@
       "detail": "brands/shop/pet"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.isoladeitesori.it/on/demandware.static/Sites-idt-it-Site/-/default/dw3bf18df4/images/favicons/favicon-196x196.png",
       "verify": true
     },
     "logo": {
@@ -3001,6 +3159,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3036,7 +3195,8 @@
       "detail": "brands/shop/department_store"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3056,7 +3216,8 @@
       "detail": "brands/shop/travel_agency"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.lastminutetour.com/template/favicon.ico",
       "verify": true
     },
     "logo": {
@@ -3074,6 +3235,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3092,8 +3254,8 @@
       "detail": "GDO / supermercati"
     },
     "color": {
-      "source": "estimated-from-logo",
-      "verify": true
+      "source": "curated",
+      "detail": "scripts/brands/overrides.json"
     },
     "logo": {
       "source": "wikimedia-commons",
@@ -3111,7 +3273,8 @@
       "detail": "brands/amenity/fuel"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "http://www.loro.it/wp-content/uploads/2015/11/favicon.png",
       "verify": true
     },
     "logo": {
@@ -3128,7 +3291,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.lovable.it/cdn/shop/files/Lovable_favicon-144.png?crop=center&height=32&v=1758311659&width=32",
       "verify": true
     },
     "logo": {
@@ -3145,7 +3309,8 @@
       "detail": "brands/shop/furniture"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3199,6 +3364,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3217,7 +3383,8 @@
       "detail": "brands/shop/pet"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.maxizoo.fr/img/apple-touch-icon-fressnapf-petmoji.png",
       "verify": true
     },
     "logo": {
@@ -3235,6 +3402,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3253,7 +3421,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.mdspa.it/wp-content/uploads/cropped-logo-favicon-192x192.png",
       "verify": true
     },
     "logo": {
@@ -3271,6 +3440,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3341,6 +3511,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3360,6 +3531,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3396,6 +3568,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3415,6 +3588,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3433,7 +3607,8 @@
       "detail": "brands/shop/furniture"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://media.mondoconv.it/media/favicon/stores/1/favicon.png",
       "verify": true
     },
     "logo": {
@@ -3450,7 +3625,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.mpreis.at/android-icon-192x192.webp",
       "verify": true
     },
     "logo": {
@@ -3467,7 +3643,8 @@
       "detail": "brands/leisure/fitness_centre"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.mrssporty.de/wp-content/uploads/2023/07/apple-touch-icon.png",
       "verify": true
     },
     "logo": {
@@ -3485,6 +3662,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3520,7 +3698,8 @@
       "detail": "brands/shop/perfumery"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://cdn.shopify.com/s/files/1/0567/7590/1255/files/apple-touch-icon.webp?v=1718878142",
       "verify": true
     },
     "logo": {
@@ -3537,7 +3716,8 @@
       "detail": "brands/shop/gift"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3557,7 +3737,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3596,6 +3777,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3614,7 +3796,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.nkd.com/static/version1797364443/frontend/Creativestyle/theme-nkd/de_DE/Magento_Theme/apple-touch-icon.png",
       "verify": true
     },
     "logo": {
@@ -3631,7 +3814,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.nonsolosport.it/cdn/shop/files/favicon.png?crop=center&height=32&v=1769178706&width=32",
       "verify": true
     },
     "logo": {
@@ -3699,7 +3883,8 @@
       "detail": "brands/amenity/fast_food"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://oakberry.com/favicon.ico",
       "verify": true
     },
     "logo": {
@@ -3717,6 +3902,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3736,6 +3922,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3754,7 +3941,8 @@
       "detail": "brands/shop/confectionery"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://odstore.it/assets/logo-primario.svg",
       "verify": true
     },
     "logo": {
@@ -3805,7 +3993,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.oltre.com/favicon.ico",
       "verify": true
     },
     "logo": {
@@ -3839,7 +4028,8 @@
       "detail": "brands/shop/gold_buyer"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.orocash.it/img/favicon/android-icon-192x192.png",
       "verify": true
     },
     "logo": {
@@ -3857,6 +4047,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3892,7 +4083,8 @@
       "detail": "brands/shop/convenience"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3913,6 +4105,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3948,7 +4141,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -3985,6 +4179,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4004,6 +4199,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4022,7 +4218,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.petit-bateau.com/favicon.png",
       "verify": true
     },
     "logo": {
@@ -4039,7 +4236,8 @@
       "detail": "brands/shop/pet"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.petmark.it/images/apple-touch-icon.png",
       "verify": true
     },
     "logo": {
@@ -4056,7 +4254,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4075,7 +4274,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4163,7 +4363,8 @@
       "detail": "brands/amenity/fast_food"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://poke-house.com/wp-content/uploads/2026/10/cropped-Typemonogram-colorpink-sizexs-192x192.png",
       "verify": true
     },
     "logo": {
@@ -4180,7 +4381,8 @@
       "detail": "brands/shop/furniture"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.poltronesofa.com/favicon.ico",
       "verify": true
     },
     "logo": {
@@ -4232,6 +4434,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4284,7 +4487,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.prixquality.com/wp-content/uploads/2021/03/cropped-prix-icon-192x192.png",
       "verify": true
     },
     "logo": {
@@ -4302,6 +4506,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4321,6 +4526,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4340,6 +4546,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4358,7 +4565,8 @@
       "detail": "brands/amenity/fuel"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4379,6 +4587,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4413,7 +4622,8 @@
       "detail": "brands/shop/houseware"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.risparmiocasa.com/favicons/android-icon-192x192.png",
       "verify": true
     },
     "logo": {
@@ -4430,7 +4640,8 @@
       "detail": "brands/amenity/restaurant"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.roadhouse.it/wp-content/uploads/fbrfg/favicon.svg",
       "verify": true
     },
     "logo": {
@@ -4447,7 +4658,8 @@
       "detail": "brands/amenity/restaurant"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4467,7 +4679,8 @@
       "detail": "brands/shop/optician"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4486,7 +4699,8 @@
       "detail": "brands/amenity/fuel"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://smp.it/wp-content/uploads/cropped-favicon-smp-distribuzione-192x192.png",
       "verify": true
     },
     "logo": {
@@ -4503,7 +4717,8 @@
       "detail": "brands/shop/houseware"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.satur.it/media/favicon/stores/1/icon-satur-transparente.png",
       "verify": true
     },
     "logo": {
@@ -4537,7 +4752,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4556,7 +4772,8 @@
       "detail": "Profumerie e beauty"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4592,7 +4809,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "http://www.siconte.it/favicon.ico",
       "verify": true
     },
     "logo": {
@@ -4609,7 +4827,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.supersigma.com/wp-content/uploads/2025/12/cropped-sigma-appicon-192x192.png",
       "verify": true
     },
     "logo": {
@@ -4626,7 +4845,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.supersisa.com/wp-content/uploads/sites/5/2025/12/cropped-sisa-appicon-192x192.png",
       "verify": true
     },
     "logo": {
@@ -4643,7 +4863,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4662,7 +4883,8 @@
       "detail": "brands/amenity/ice_cream"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4683,6 +4905,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4701,7 +4924,8 @@
       "detail": "brands/shop/electrical"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4739,6 +4963,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4757,11 +4982,13 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "brandfetch",
+      "detail": "conad.it",
       "verify": true
     },
     "logo": {
-      "source": "missing",
+      "source": "brandfetch",
+      "detail": "conad.it (logo, svg)",
       "verify": true
     },
     "website": "https://www.conad.it/"
@@ -4775,6 +5002,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4810,7 +5038,8 @@
       "detail": "brands/shop/sports"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4832,6 +5061,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4850,7 +5080,8 @@
       "detail": "brands/amenity/cafe"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4869,7 +5100,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4889,7 +5121,8 @@
       "detail": "brands/shop/jewelry"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.stroilioro.com/on/demandware.static/Sites-ST-COM-Site/-/default/dwdfce776d/images/favicons/favicon.png",
       "verify": true
     },
     "logo": {
@@ -4923,7 +5156,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "http://www.superconti.eu/images/favicon.png",
       "verify": true
     },
     "logo": {
@@ -4940,7 +5174,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "http://www.supermercatizazzeron.com/favicon.ico",
       "verify": true
     },
     "logo": {
@@ -4957,7 +5192,8 @@
       "detail": "brands/amenity/fast_food"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -4977,7 +5213,8 @@
       "detail": "brands/amenity/restaurant"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://sushiko.it/wp-content/uploads/2022/03/cropped-Sushiko_pittogramma-192x192.png",
       "verify": true
     },
     "logo": {
@@ -4995,6 +5232,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5014,6 +5252,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5033,6 +5272,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5069,6 +5309,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5088,6 +5329,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5106,7 +5348,8 @@
       "detail": "brands/amenity/cafe"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5143,6 +5386,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5161,7 +5405,8 @@
       "detail": "brands/shop/ticket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5198,7 +5443,8 @@
       "detail": "brands/shop/chemist"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.tigota.it/favicon.svg",
       "verify": true
     },
     "logo": {
@@ -5215,7 +5461,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.oasitigre.it/etc.clientlibs/oasitigre/clientlibs-ot/clientlib-site/resources/images/icons/apple-touch-icon.png",
       "verify": true
     },
     "logo": {
@@ -5249,7 +5496,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.tigros.it/favicon.ico",
       "verify": true
     },
     "logo": {
@@ -5267,6 +5515,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5285,7 +5534,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5305,7 +5555,8 @@
       "detail": "brands/shop/toys"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://media.toys.prenatal-services.com/2019/06/96b3be79-cropped-f04623ad-toys-logo-icon-300x300.png",
       "verify": true
     },
     "logo": {
@@ -5324,6 +5575,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5376,7 +5628,8 @@
       "detail": "brands/shop/books"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://media.ubiklibri.it/ux/resources/icon.png",
       "verify": true
     },
     "logo": {
@@ -5394,6 +5647,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5429,7 +5683,8 @@
       "detail": "brands/shop/supermarket"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.unes.it/favicon.ico",
       "verify": true
     },
     "logo": {
@@ -5446,7 +5701,8 @@
       "detail": "brands/shop/electronics"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5483,7 +5739,8 @@
       "detail": "brands/shop/jewelry"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5502,7 +5759,8 @@
       "detail": "brands/amenity/fuel"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5522,7 +5780,8 @@
       "detail": "brands/shop/travel_agency"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.viajeselcorteingles.es/estaticos/iconos/webMobile/iOS/touch-icon-iphone.png",
       "verify": true
     },
     "logo": {
@@ -5540,6 +5799,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5559,6 +5819,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5577,7 +5838,8 @@
       "detail": "brands/shop/deli"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://it.benetton.com/cdn/shop/files/punto_maglia64x64_green.png?v=1772011637&width=180",
       "verify": true
     },
     "logo": {
@@ -5611,7 +5873,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.wheelup.it/media/favicon/default/Favicon.png",
       "verify": true
     },
     "logo": {
@@ -5629,6 +5892,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5648,6 +5912,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5666,7 +5931,8 @@
       "detail": "brands/shop/clothes"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5703,6 +5969,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5721,7 +5988,8 @@
       "detail": "brands/shop/electrical"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5743,6 +6011,7 @@
     },
     "color": {
       "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5761,7 +6030,8 @@
       "detail": "Abbigliamento e calzature"
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-logo",
+      "detail": "pixel",
       "verify": true
     },
     "logo": {
@@ -5781,7 +6051,8 @@
       "verify": true
     },
     "color": {
-      "source": "fallback-palette",
+      "source": "estimated-from-website-icon",
+      "detail": "https://www.zooplus.de/favicon.ico",
       "verify": true
     },
     "logo": {

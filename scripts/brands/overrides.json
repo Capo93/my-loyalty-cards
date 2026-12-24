@@ -1,0 +1,11 @@
+{
+  "_doc": "Correzioni manuali al catalogo, per le stime sbagliate segnalate in src/features/cards/catalog/REPORT.md. 'colors': brandId → HEX, vince su ogni fonte automatica. 'rejectedBrandfetchLogos': brandId → motivo; quel brand non prende il logo da Brandfetch.",
+  "colors": {
+    "apple": "#000000",
+    "lidl": "#0050AA"
+  },
+  "rejectedBrandfetchLogos": {
+    "buchhandlung-walther-konig": "l'icona è la foto di un edificio",
+    "cisalfa-sport": "il logo è quello di Nike"
+  }
+}

@@ -62,6 +62,97 @@ export function dominantSvgColor(svg: string): string | null {
   return best;
 }
 
+/** Lato dell'immagine (in pixel) su cui si misura il colore dominante. */
+export const PIXEL_SAMPLE_SIZE = 64;
+
+/**
+ * Colore di marca da un'immagine (RGBA, 8 bit per canale): il colore che copre più superficie,
+ * contando solo i pixel opachi e ignorando il bianco (fondo). Un colore saturo vince se copre
+ * almeno MIN_CHROMATIC_SHARE della parte disegnata; altrimenti il logo è monocromo e vale il
+ * suo tono scuro (es. nero). Null se l'immagine è vuota o tutta bianca.
+ */
+export function dominantPixelColor(rgba: Uint8Array): string | null {
+  type Bucket = { count: number; r: number; g: number; b: number };
+  const chromatic = new Map<number, Bucket>();
+  const neutral = new Map<number, Bucket>();
+  let drawn = 0;
+  let chromaticCount = 0;
+  for (let i = 0; i + 3 < rgba.length; i += 4) {
+    const [r, g, b, a] = [rgba[i] ?? 0, rgba[i + 1] ?? 0, rgba[i + 2] ?? 0, rgba[i + 3] ?? 0];
+    if (a < 160) continue; // trasparenza e bordi sfumati
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    if (min > 225) continue; // bianco o quasi: è il fondo
+    drawn += 1;
+    const saturated = max - min >= 48;
+    if (saturated) chromaticCount += 1;
+    const key = ((r >> 5) << 6) | ((g >> 5) << 3) | (b >> 5);
+    const buckets = saturated ? chromatic : neutral;
+    const bucket = buckets.get(key) ?? { count: 0, r: 0, g: 0, b: 0 };
+    bucket.count += 1;
+    bucket.r += r;
+    bucket.g += g;
+    bucket.b += b;
+    buckets.set(key, bucket);
+  }
+  if (drawn === 0) return null;
+  const pool = chromaticCount / drawn >= MIN_CHROMATIC_SHARE ? chromatic : neutral;
+  let best: [number, Bucket] | null = null;
+  for (const entry of pool) {
+    // A parità di conteggio vince la chiave minore: il risultato non dipende dall'ordine.
+    if (
+      !best ||
+      entry[1].count > best[1].count ||
+      (entry[1].count === best[1].count && entry[0] < best[0])
+    )
+      best = entry;
+  }
+  if (!best) return null;
+  const { count, r, g, b } = best[1];
+  return normalizeHex(
+    [r, g, b]
+      .map((c) =>
+        Math.round(c / count)
+          .toString(16)
+          .padStart(2, '0'),
+      )
+      .join(''),
+  );
+}
+
+/** Quota minima di pixel saturi perché un logo non sia considerato monocromo. */
+const MIN_CHROMATIC_SHARE = 0.12;
+
+/**
+ * Icone dichiarate da una pagina HTML, dalla più grande alla più piccola, come URL assoluti;
+ * in coda le posizioni convenzionali (/apple-touch-icon.png, /favicon.ico).
+ */
+export function siteIconUrls(html: string, pageUrl: string): string[] {
+  const found: { url: string; score: number }[] = [];
+  for (const m of html.matchAll(/<link\b[^>]*>/gi)) {
+    const tag = m[0];
+    const rel = /\brel\s*=\s*["']([^"']+)["']/i.exec(tag)?.[1]?.toLowerCase() ?? '';
+    const href = /\bhref\s*=\s*["']([^"']+)["']/i.exec(tag)?.[1];
+    if (!href || !/(^|\s)(icon|apple-touch-icon(-precomposed)?)(\s|$)/.test(rel)) continue;
+    const sizes = /\bsizes\s*=\s*["'](\d+)x\d+["']/i.exec(tag)?.[1];
+    const isSvg = /\.svg(\?|$)/i.test(href) || /image\/svg/i.test(tag);
+    const score = isSvg ? 1000 : sizes ? Number(sizes) : rel.includes('apple') ? 180 : 16;
+    try {
+      found.push({ url: new URL(href, pageUrl).href, score });
+    } catch {
+      // href non valido: si ignora
+    }
+  }
+  found.sort((a, b) => b.score - a.score || a.url.localeCompare(b.url));
+  const origin = new URL(pageUrl).origin;
+  const urls = [
+    ...found.map((f) => f.url),
+    `${origin}/apple-touch-icon.png`,
+    `${origin}/favicon.ico`,
+  ];
+  return [...new Set(urls)];
+}
+
 /**
  * Un SVG finisce negli asset dell'app (sul web servito dalla sua origine): niente script,
  * gestori di eventi, contenuti HTML incorporati né riferimenti esterni.
@@ -121,4 +212,66 @@ export function assignBrandIds(
     used.add(id);
     return id;
   });
+}
+
+/** Parte della risposta di api.brandfetch.io/v2/brands/{dominio} usata dallo script. */
+export interface BrandfetchBrand {
+  isNsfw?: boolean;
+  /** Scheda rivendicata dal brand: colori e loghi caricati dal brand stesso. */
+  claimed?: boolean;
+  colors?: { hex: string; type?: string }[];
+  logos?: {
+    type?: string;
+    theme?: string | null;
+    formats?: { src: string; format: string; width?: number | null }[];
+  }[];
+}
+
+/** Ordine di preferenza dei tipi di colore di Brandfetch: "brand" e "accent" sono la marca. */
+const BRANDFETCH_COLOR_TYPES = ['brand', 'accent', 'dark', 'light'];
+
+/**
+ * Colore di marca dichiarato su Brandfetch, oppure null. Si scartano i quasi bianchi: come fondo
+ * del riquadro non distinguono il brand (e la targa del logo è già bianca).
+ */
+export function pickBrandfetchColor(brand: BrandfetchBrand): string | null {
+  const usable = (brand.colors ?? []).flatMap((c) => {
+    const hex = normalizeHex(c.hex);
+    return hex && Math.min(...hexToRgb(hex)) <= 235 ? [{ hex, type: c.type }] : [];
+  });
+  for (const type of BRANDFETCH_COLOR_TYPES) {
+    const hit = usable.find((c) => c.type === type);
+    if (hit) return hit.hex;
+  }
+  return null;
+}
+
+/**
+ * Loghi di Brandfetch adatti a una targa bianca, dal migliore: prima il logo esteso, poi il
+ * simbolo, poi l'icona; tema "dark" (logo scuro, per fondi chiari) o senza tema; SVG prima di PNG.
+ * I loghi a tema "light" (chiari, per fondi scuri) sul bianco sparirebbero: esclusi.
+ */
+export function brandfetchLogoCandidates(
+  brand: BrandfetchBrand,
+): { src: string; format: 'svg' | 'png' | 'jpeg'; type: string }[] {
+  const typeRank = (t: string | undefined) => ['logo', 'symbol', 'icon'].indexOf(t ?? '');
+  const formatRank = (f: string) => ['svg', 'png', 'jpeg'].indexOf(f);
+  const out: { src: string; format: 'svg' | 'png' | 'jpeg'; type: string; rank: number }[] = [];
+  for (const logo of brand.logos ?? []) {
+    const type = typeRank(logo.type);
+    if (type < 0 || logo.theme === 'light') continue;
+    for (const f of logo.formats ?? []) {
+      const format = formatRank(f.format);
+      if (format < 0 || !/^https:\/\//.test(f.src)) continue;
+      out.push({
+        src: f.src,
+        format: f.format as 'svg' | 'png' | 'jpeg',
+        type: logo.type ?? '',
+        rank: type * 10 + format,
+      });
+    }
+  }
+  return out
+    .sort((a, b) => a.rank - b.rank || a.src.localeCompare(b.src))
+    .map(({ src, format, type }) => ({ src, format, type }));
 }
