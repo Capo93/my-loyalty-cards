@@ -6,7 +6,7 @@ import { TEST_BRANDS } from '@/features/cards/testFixtures';
 import { makeCard, resetStore } from '@/features/cards/testUtils';
 import { useCardsStore } from '@/features/cards/store/useCardsStore';
 import { serializeExport } from '@/features/export/exportFile';
-import { pickTextFile } from '@/services/pickFile';
+import { FileTooLargeError, pickTextFile } from '@/services/pickFile';
 import { shareTextFile, ShareUnavailableError } from '@/services/shareFile';
 
 import { useSyncStore } from '../store/useSyncStore';
@@ -14,7 +14,10 @@ import { syncController } from '../syncController';
 import { SettingsScreen } from './SettingsScreen';
 
 jest.mock('@/services/cloudFile', () => ({ cloudFile: {} }));
-jest.mock('@/services/pickFile', () => ({ pickTextFile: jest.fn() }));
+jest.mock('@/services/pickFile', () => ({
+  pickTextFile: jest.fn(),
+  FileTooLargeError: class FileTooLargeError extends Error {},
+}));
 jest.mock('@/services/shareFile', () => ({
   shareTextFile: jest.fn(() => Promise.resolve()),
   ShareUnavailableError: class ShareUnavailableError extends Error {},
@@ -158,5 +161,14 @@ describe('SettingsScreen', () => {
     const position = (name: string) => buttons.indexOf(screen.getByRole('button', { name }));
     expect(position('Elimina dati dal cloud')).toBeGreaterThan(position('Sincronizza ora'));
     expect(position('Elimina dati dal cloud')).toBeLessThan(position('Esporta carte'));
+  });
+
+  it('spiega se il file scelto è troppo grande', async () => {
+    mockPick.mockRejectedValueOnce(new FileTooLargeError());
+    await renderRouter(routes, { initialUrl: '/settings' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Importa carte' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Il file è troppo grande per essere un export delle carte.',
+    );
   });
 });

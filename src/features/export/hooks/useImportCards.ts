@@ -1,20 +1,28 @@
 import { useCallback, useRef, useState } from 'react';
 
 import { useCardsStore } from '@/features/cards/store/useCardsStore';
-import { pickTextFile } from '@/services/pickFile';
+import { FileTooLargeError, pickTextFile } from '@/services/pickFile';
 import { createId } from '@/utils/text';
 
-import { ImportFileError, type ImportPlan, parseImportFile, planImport } from '../importCards';
+import {
+  ImportFileError,
+  type ImportPlan,
+  MAX_IMPORT_BYTES,
+  parseImportFile,
+  planImport,
+} from '../importCards';
 
 export type ImportStatus = 'idle' | 'importing' | 'done' | 'error';
 
 /** Riepilogo dell'import da mostrare all'utente. */
-export function importSummary({ added, skipped, unreadable }: ImportPlan): string {
+export function importSummary({ added, skipped, repeated, unreadable }: ImportPlan): string {
   const parts: string[] = [];
   if (added === 0) parts.push('Nessuna carta nuova da aggiungere.');
   else parts.push(added === 1 ? 'Aggiunta 1 carta.' : `Aggiunte ${added} carte.`);
   if (skipped === 1) parts.push('1 carta era già presente ed è stata saltata.');
   else if (skipped > 1) parts.push(`${skipped} carte erano già presenti e sono state saltate.`);
+  if (repeated === 1) parts.push('1 carta era ripetuta nel file.');
+  else if (repeated > 1) parts.push(`${repeated} carte erano ripetute nel file.`);
   if (unreadable === 1) parts.push('1 elemento del file non è leggibile.');
   else if (unreadable > 1) parts.push(`${unreadable} elementi del file non sono leggibili.`);
   return parts.join(' ');
@@ -30,17 +38,34 @@ export function useImportCards() {
   const inFlight = useRef(false);
 
   const importCards = useCallback(async () => {
-    if (inFlight.current) return;
+    // La guardia copre solo la lettura del file: se il selettore non risponde (sul web alcuni
+    // browser non segnalano la chiusura), il bottone non resta bloccato.
+    let text: string | null;
+    try {
+      text = await pickTextFile(MAX_IMPORT_BYTES);
+    } catch (error) {
+      setStatus('error');
+      setMessage(
+        error instanceof FileTooLargeError
+          ? 'Il file è troppo grande per essere un export delle carte.'
+          : 'Non è stato possibile leggere il file. Riprova.',
+      );
+      return;
+    }
+    if (text === null || inFlight.current) return;
     inFlight.current = true;
     try {
-      const text = await pickTextFile();
-      if (text === null) return;
       setStatus('importing');
       setMessage(null);
       const incoming = parseImportFile(text);
       // Calcolo e scrittura senza await in mezzo: nessuna modifica concorrente va persa.
-      const { customBrands, cards, addImported } = useCardsStore.getState();
-      const plan = planImport({ customBrands, cards }, incoming, new Date(), createId);
+      const { customBrands, cards, deletedCards, addImported } = useCardsStore.getState();
+      const plan = planImport(
+        { customBrands, cards, deletedCards },
+        incoming,
+        new Date(),
+        createId,
+      );
       if (plan.added > 0) addImported(plan.toAdd);
       setStatus('done');
       setMessage(importSummary(plan));
@@ -49,7 +74,7 @@ export function useImportCards() {
       setMessage(
         error instanceof ImportFileError
           ? error.message
-          : 'Non è stato possibile leggere il file. Riprova.',
+          : 'Non è stato possibile importare le carte. Riprova.',
       );
     } finally {
       inFlight.current = false;

@@ -1,7 +1,8 @@
+import { placeholderBrand } from '@/features/cards/catalog';
 import { TEST_BRANDS } from '@/features/cards/testFixtures';
 import { makeCard } from '@/features/cards/testUtils';
 import type { Brand } from '@/features/cards/types';
-import { SNAPSHOT_SCHEMA_VERSION } from '@/features/sync/snapshot';
+import { mergeData, SNAPSHOT_SCHEMA_VERSION } from '@/features/sync/snapshot';
 
 import { serializeExport } from './exportFile';
 import { ImportFileError, parseImportFile, planImport } from './importCards';
@@ -78,11 +79,9 @@ describe('planImport', () => {
       newId,
     );
 
-    expect(plan).toMatchObject({ added: 2, skipped: 1, unreadable: 2 });
-    expect(plan.toAdd.cards).toEqual([
-      { ...otherBrand, id: 'nuovo-1', updatedAt: NOW.toISOString() },
-      { ...otherCode, id: 'nuovo-2', updatedAt: NOW.toISOString() },
-    ]);
+    expect(plan).toMatchObject({ added: 2, skipped: 1, repeated: 0, unreadable: 2 });
+    // Id e date del file restano: la sync le riconosce come le stesse carte del cloud.
+    expect(plan.toAdd.cards).toEqual([otherBrand, otherCode]);
     expect(plan.toAdd.customBrands).toEqual([]);
     expect(local.cards).toEqual([existing]);
   });
@@ -96,7 +95,7 @@ describe('planImport', () => {
       NOW,
       newId,
     );
-    expect(plan).toMatchObject({ added: 1, skipped: 1 });
+    expect(plan).toMatchObject({ added: 1, skipped: 0, repeated: 1 });
   });
 
   it('riconosce un brand dell’utente con un altro id ma lo stesso nome', () => {
@@ -151,5 +150,125 @@ describe('planImport', () => {
     expect(plan.toAdd.customBrands).toEqual([
       expect.objectContaining({ id: 'brand-futuro', name: 'Brand non disponibile' }),
     ]);
+  });
+
+  it('dà un id nuovo solo se l’id del file è già di un’altra carta locale', () => {
+    const local = makeCard({ brandId: MERCATO.id, number: '1' });
+    const clash = { ...makeCard({ brandId: MERCATO.id, number: '2' }), id: local.id };
+    const plan = planImport(
+      { customBrands: [...TEST_BRANDS], cards: [local] },
+      { customBrands: [], cards: [clash], unreadable: 0 },
+      NOW,
+      newId,
+    );
+    expect(plan.toAdd.cards).toEqual([{ ...clash, id: 'nuovo-1', updatedAt: NOW.toISOString() }]);
+  });
+
+  it('rende di nuovo visibile una carta eliminata qui: updatedAt più recente del tombstone', () => {
+    const card = makeCard({
+      brandId: MERCATO.id,
+      number: '5',
+      updatedAt: '2026-01-01T00:00:00.000Z',
+    });
+    const plan = planImport(
+      {
+        customBrands: [...TEST_BRANDS],
+        cards: [],
+        deletedCards: { [card.id]: '2026-06-01T00:00:00.000Z' },
+      },
+      { customBrands: [], cards: [card], unreadable: 0 },
+      NOW,
+      newId,
+    );
+    expect(plan.toAdd.cards).toEqual([{ ...card, updatedAt: NOW.toISOString() }]);
+  });
+
+  it('non duplica le carte quando la sync unisce l’import con il cloud', () => {
+    const original = makeCard({ brandId: MERCATO.id, number: '77' });
+    const plan = planImport(
+      { customBrands: [...TEST_BRANDS], cards: [] },
+      { customBrands: [], cards: [original], unreadable: 0 },
+      NOW,
+      newId,
+    );
+    const merged = mergeData(
+      { customBrands: [...TEST_BRANDS], cards: plan.toAdd.cards, deletedCards: {} },
+      { customBrands: [...TEST_BRANDS], cards: [original], deletedCards: {} },
+      NOW,
+    );
+    expect(merged.cards).toHaveLength(1);
+  });
+
+  it('a parità di id vince il brand locale anche se il nome è diverso', () => {
+    const local = { customBrands: [customBrand('custom-1', 'Nome locale')], cards: [] };
+    const card = makeCard({ brandId: 'custom-1', number: '3' });
+    const plan = planImport(
+      local,
+      { customBrands: [customBrand('custom-1', 'Nome remoto')], cards: [card], unreadable: 0 },
+      NOW,
+      newId,
+    );
+    expect(plan.toAdd).toEqual({ customBrands: [], cards: [card] });
+  });
+
+  it('un brand del file con l’id di un brand del catalogo usa il catalogo', () => {
+    const card = makeCard({ brandId: '100-montaditos', number: '3' });
+    const plan = planImport(
+      { customBrands: [], cards: [] },
+      { customBrands: [customBrand('100-montaditos', 'Altro nome')], cards: [card], unreadable: 0 },
+      NOW,
+      newId,
+    );
+    expect(plan.toAdd).toEqual({ customBrands: [], cards: [card] });
+  });
+
+  it('due brand nuovi del file con lo stesso nome diventano uno solo', () => {
+    const a = customBrand('custom-a', 'Gelateria Neve');
+    const b = customBrand('custom-b', 'gelateria neve');
+    const cards = [
+      makeCard({ brandId: 'custom-a', number: '1' }),
+      makeCard({ brandId: 'custom-b', number: '2' }),
+    ];
+    const plan = planImport(
+      { customBrands: [], cards: [] },
+      { customBrands: [a, b], cards, unreadable: 0 },
+      NOW,
+      newId,
+    );
+    expect(plan.toAdd.customBrands).toEqual([a]);
+    expect(plan.toAdd.cards.map((c) => c.brandId)).toEqual(['custom-a', 'custom-a']);
+  });
+
+  it('a parità di nome il brand dell’utente vince sul catalogo', () => {
+    const local = { customBrands: [customBrand('custom-mio', '100 Montaditos')], cards: [] };
+    const card = makeCard({ brandId: 'custom-remoto', number: '1' });
+    const plan = planImport(
+      local,
+      {
+        customBrands: [customBrand('custom-remoto', '100 montaditos')],
+        cards: [card],
+        unreadable: 0,
+      },
+      NOW,
+      newId,
+    );
+    expect(plan.toAdd.cards[0]!.brandId).toBe('custom-mio');
+  });
+
+  it('non abbina per nome i brand segnaposto', () => {
+    const local = {
+      customBrands: [placeholderBrand('vecchio-b')],
+      cards: [makeCard({ brandId: 'vecchio-b', number: '123' })],
+    };
+    const card = makeCard({ brandId: 'vecchio-a', number: '123' });
+    const plan = planImport(
+      local,
+      { customBrands: [placeholderBrand('vecchio-a')], cards: [card], unreadable: 0 },
+      NOW,
+      newId,
+    );
+    expect(plan).toMatchObject({ added: 1, skipped: 0 });
+    expect(plan.toAdd.customBrands).toEqual([placeholderBrand('vecchio-a')]);
+    expect(plan.toAdd.cards[0]!.brandId).toBe('vecchio-a');
   });
 });

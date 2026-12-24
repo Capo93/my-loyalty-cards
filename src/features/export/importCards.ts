@@ -6,6 +6,9 @@ import { normalizeForSearch } from '@/utils/text';
 
 type CardsData = Pick<SyncedCardsData, 'customBrands' | 'cards'>;
 
+/** Dimensione massima di un file di import: un export reale pesa pochi KB. */
+export const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
+
 /** File di import non valido, con un messaggio da mostrare all'utente. */
 export class ImportFileError extends Error {}
 
@@ -37,8 +40,10 @@ export interface ImportPlan {
   /** Brand e carte da aggiungere ai dati locali. */
   toAdd: CardsData;
   added: number;
-  /** Carte con brand e codice già presenti (o ripetute nel file): non si toccano. */
+  /** Carte con brand e codice già presenti: non si toccano. */
   skipped: number;
+  /** Carte ripetute nel file stesso (stesso brand e codice): si aggiungono una volta sola. */
+  repeated: number;
   unreadable: number;
 }
 
@@ -46,48 +51,58 @@ const brandName = (name: string) => normalizeForSearch(name).replace(/\s+/g, ' '
 const cardKey = (brandId: string, number: string) =>
   `${brandId}\u0000${number.replace(/\s+/g, '')}`;
 
+/** I segnaposto hanno tutti lo stesso nome: si riconoscono solo per id. */
+const isPlaceholder = (b: Brand) => b.name === placeholderBrand(b.id).name;
+
 /**
  * Calcola cosa aggiungere importando un file (issue #10):
  * - un brand del file è quello locale con lo stesso id o, se non c'è, con lo stesso nome
- *   (catalogo o brand dell'utente); altrimenti si aggiunge;
+ *   (catalogo o brand dell'utente, segnaposto esclusi); altrimenti si aggiunge;
  * - una carta con brand e codice (spazi ignorati) già presenti si salta, senza sovrascriverla;
- * - le altre si aggiungono con un id nuovo e updatedAt = now: un id del file potrebbe avere un
- *   tombstone, e la sync la farebbe sparire. createdAt resta quello del file.
+ * - le altre si aggiungono con id e updatedAt del file, così la sync le riconosce come le stesse
+ *   carte del cloud e non le duplica. Id nuovo solo se l'id è già di un'altra carta locale;
+ *   updatedAt = now se la carta era stata eliminata qui (tombstone locale): reimportarla è voluto.
  */
 export function planImport(
-  local: CardsData,
+  local: CardsData & Partial<Pick<SyncedCardsData, 'deletedCards'>>,
   incoming: Pick<ParsedSnapshot, 'customBrands' | 'cards' | 'unreadable'>,
   now: Date,
   newId: () => string,
 ): ImportPlan {
   const localIds = new Set(local.customBrands.map((b) => b.id));
   const byName = new Map<string, string>();
-  for (const b of [...CATALOG_BRANDS, ...local.customBrands]) {
+  for (const b of CATALOG_BRANDS) {
     if (!byName.has(brandName(b.name))) byName.set(brandName(b.name), b.id);
   }
   // I brand dell'utente vincono sul catalogo a parità di nome: le sue carte usano quelli.
-  for (const b of local.customBrands) byName.set(brandName(b.name), b.id);
+  for (const b of local.customBrands) {
+    if (!isPlaceholder(b)) byName.set(brandName(b.name), b.id);
+  }
 
   const known = (id: string) => isCatalogBrandId(id) || localIds.has(id);
   const newBrands: Brand[] = [];
   const brandMap = new Map<string, string>();
   for (const b of incoming.customBrands) {
     if (brandMap.has(b.id)) continue;
-    const match = known(b.id) ? b.id : byName.get(brandName(b.name));
+    const match = known(b.id) ? b.id : isPlaceholder(b) ? undefined : byName.get(brandName(b.name));
     if (match) {
       brandMap.set(b.id, match);
     } else {
       newBrands.push(b);
       localIds.add(b.id);
-      byName.set(brandName(b.name), b.id);
+      if (!isPlaceholder(b)) byName.set(brandName(b.name), b.id);
       brandMap.set(b.id, b.id);
     }
   }
 
-  const keys = new Set(local.cards.map((c) => cardKey(c.brandId, c.number)));
-  const updatedAt = now.toISOString();
+  const localKeys = new Set(local.cards.map((c) => cardKey(c.brandId, c.number)));
+  const addedKeys = new Set<string>();
+  const cardIds = new Set(local.cards.map((c) => c.id));
+  const deleted = local.deletedCards ?? {};
+  const nowIso = now.toISOString();
   const cards: LoyaltyCard[] = [];
   let skipped = 0;
+  let repeated = 0;
   for (const card of incoming.cards) {
     const brandId = brandMap.get(card.brandId) ?? card.brandId;
     if (!known(brandId)) {
@@ -96,12 +111,23 @@ export function planImport(
       localIds.add(brandId);
     }
     const key = cardKey(brandId, card.number);
-    if (keys.has(key)) {
+    if (localKeys.has(key)) {
       skipped += 1;
       continue;
     }
-    keys.add(key);
-    cards.push({ ...card, id: newId(), brandId, updatedAt });
+    if (addedKeys.has(key)) {
+      repeated += 1;
+      continue;
+    }
+    addedKeys.add(key);
+    if (cardIds.has(card.id)) {
+      cards.push({ ...card, id: newId(), brandId, updatedAt: nowIso });
+    } else if (deleted[card.id]) {
+      cards.push({ ...card, brandId, updatedAt: nowIso });
+    } else {
+      cards.push({ ...card, brandId });
+    }
+    cardIds.add(cards[cards.length - 1]!.id);
   }
 
   const usedBrands = new Set(cards.map((c) => c.brandId));
@@ -109,6 +135,7 @@ export function planImport(
     toAdd: { customBrands: newBrands.filter((b) => usedBrands.has(b.id)), cards },
     added: cards.length,
     skipped,
+    repeated,
     unreadable: incoming.unreadable,
   };
 }
