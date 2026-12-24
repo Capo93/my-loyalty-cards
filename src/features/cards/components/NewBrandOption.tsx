@@ -26,7 +26,7 @@ export function NewBrandOption({ onPress }: NewBrandOptionProps) {
 const styles = StyleSheet.create({
   option: {
     flex: 1,
-    minHeight: 92,
+    minHeight: 118,
     paddingVertical: SPACING.md,
     paddingHorizontal: SPACING.sm,
     borderRadius: RADII.lg,

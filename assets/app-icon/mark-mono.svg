@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Variante monocromatica (icona a tema di Android 13+): conta solo l'opacità. -->
+  <defs>
+    <mask id="gap">
+      <rect width="1024" height="1024" fill="#fff"/>
+      <g transform="rotate(3 512 560)">
+        <rect x="262" y="392" width="500" height="320" rx="44" fill="#000" stroke="#000" stroke-width="48"/>
+      </g>
+    </mask>
+    <mask id="front">
+      <rect width="1024" height="1024" fill="#fff"/>
+      <g transform="rotate(3 512 560)" fill="#000">
+        <rect x="312" y="440" width="96" height="96" rx="26"/>
+        <rect x="432" y="456" width="200" height="22" rx="11"/>
+        <rect x="432" y="498" width="130" height="22" rx="11"/>
+        <rect x="312" y="582" width="14" height="84"/>
+        <rect x="338" y="582" width="7" height="84"/>
+        <rect x="356" y="582" width="20" height="84"/>
+        <rect x="388" y="582" width="7" height="84"/>
+        <rect x="406" y="582" width="14" height="84"/>
+        <rect x="432" y="582" width="7" height="84"/>
+        <rect x="450" y="582" width="20" height="84"/>
+        <rect x="482" y="582" width="10" height="84"/>
+        <rect x="504" y="582" width="7" height="84"/>
+        <rect x="522" y="582" width="20" height="84"/>
+        <rect x="554" y="582" width="7" height="84"/>
+        <rect x="572" y="582" width="14" height="84"/>
+        <rect x="598" y="582" width="7" height="84"/>
+        <rect x="616" y="582" width="20" height="84"/>
+        <rect x="648" y="582" width="10" height="84"/>
+        <rect x="670" y="582" width="7" height="84"/>
+        <rect x="690" y="582" width="20" height="84"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#gap)" fill="#000">
+    <rect x="262" y="330" width="500" height="320" rx="44" transform="rotate(-14 512 560)" opacity="0.55"/>
+  </g>
+  <g fill="#000" mask="url(#front)">
+    <rect x="262" y="392" width="500" height="320" rx="44" transform="rotate(3 512 560)"/>
+  </g>
+</svg>

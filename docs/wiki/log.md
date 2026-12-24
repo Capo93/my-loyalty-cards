@@ -23,3 +23,13 @@ Torna all'[[index]].
 - **Creazione** (branch `feat/ios-bundle-id`, senza ticket): [[avvio-locale-ios]] in `status: draft`. L'avvio su iOS con `expo run:ios` è stato provato dall'utente sul Mac. Il volume `node_modules` del devcontainer non era ancora attivo: va verificato dopo il rebuild del container.
 - **Aggiornamento**: [[avvio-locale-ios]]: avvio iOS confermato dall'utente, modifica al devcontainer (volume `node_modules`) committata, script `ios`/`android` di `package.json` ora usano `expo run:*`. Il volume non era ancora montato nel container in uso. Resta `status: draft`.
 - **Handoff**: [[avvio-locale-ios]] proposta alla KB locale come `docs/kb/runbooks/expo-ios-build-locale-con-devcontainer.md` (non verificata, decisione GH-1-d4), nel draft PR #7.
+
+## 2026-12-19
+- **Delivery GH-8** (branch `feat/8-testflight-logo-brand`, draft PR #9): create [[GH-8-testflight-logo-brand]], il suo `implementation-report.md` e le decisioni GH-8-d1…d5, tutte in `status: draft`. Aggiornate [[architettura-app]] (scorciatoia e generazione delle icone) e [[GH-4-catalogo-brand]] (142 loghi). Nessuna delle due pagine era verificata da una persona.
+
+## 2026-12-21
+- **Delivery GH-8, aggiornamento** (branch `feat/8-testflight-logo-brand`, draft PR #9): create le decisioni [[GH-8-d6-targa-logo-larga]], [[GH-8-d7-brandfetch-brand-api]], [[GH-8-d8-colore-dai-pixel-e-dal-sito]] e [[GH-8-d9-correzioni-manuali-catalogo]], tutte in `status: draft`. Aggiornati [[GH-8-testflight-logo-brand]], il suo `implementation-report.md` (sezione del 2026-12-21) e [[GH-4-catalogo-brand]] (fonti dei colori, Brandfetch, uscita esplicita dello script). Nessuna di queste pagine era verificata da una persona.
+
+## 2026-12-24
+- **Delivery GH-8, chiusura dell'aggiornamento** (draft PR #9): codice committato (`913d6b8`, `9b88cd5`). Aggiornato l'`implementation-report.md` di [[GH-8-testflight-logo-brand]] con numeri allineati al catalogo, esito della self-review e follow-up. Corretti i numeri in [[GH-8-d7-brandfetch-brand-api]] e [[GH-8-d8-colore-dai-pixel-e-dal-sito]]. Su conferma esplicita dell'utente, [[GH-8-d6-targa-logo-larga]], [[GH-8-d7-brandfetch-brand-api]], [[GH-8-d8-colore-dai-pixel-e-dal-sito]] e [[GH-8-d9-correzioni-manuali-catalogo]] passano a `status: done` con `verified` umano.
+- **Handoff**: [[GH-8-d6-targa-logo-larga]], [[GH-8-d7-brandfetch-brand-api]], [[GH-8-d8-colore-dai-pixel-e-dal-sito]] e [[GH-8-d9-correzioni-manuali-catalogo]] proposti alla KB in https://github.com/Capo93/my-loyalty-cards/pull/12
