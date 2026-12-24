@@ -9,6 +9,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.wavelop.myloyaltycards",
+      "appleTeamId": "C83X53A764",
       "buildNumber": "4"
     },
     "android": {
