@@ -29,7 +29,15 @@ const envelopeSchema = z.object({
   deletedCards: z.unknown().optional(),
 });
 
-export class SnapshotError extends Error {}
+/** File illeggibile (`unreadable`) o scritto da una versione più recente dell'app (`newer`). */
+export class SnapshotError extends Error {
+  constructor(
+    message: string,
+    readonly reason: 'unreadable' | 'newer' = 'unreadable',
+  ) {
+    super(message);
+  }
+}
 
 /** Snapshot letto dal cloud, con il numero di record che questa versione non sa leggere. */
 export type ParsedSnapshot = SyncSnapshot & { unreadable: number };
@@ -50,6 +58,7 @@ export function parseSnapshot(text: string): ParsedSnapshot {
   if (envelope.data.schemaVersion > SNAPSHOT_SCHEMA_VERSION) {
     throw new SnapshotError(
       'I dati nel cloud sono stati salvati da una versione più recente dell’app: aggiornala.',
+      'newer',
     );
   }
   let unreadable = 0;

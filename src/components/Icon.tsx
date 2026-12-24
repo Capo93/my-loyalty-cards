@@ -20,7 +20,9 @@ export type IconName =
   | 'qr'
   | 'barcode'
   | 'cloud'
-  | 'share';
+  | 'share'
+  | 'download'
+  | 'info';
 
 interface IconProps {
   name: IconName;
@@ -161,5 +163,14 @@ function renderGlyph(name: IconName, p: Common) {
       return <Path d="M4 5v14M7 5v14M10 5v14M14 5v14M16 5v14M20 5v14" {...p} />;
     case 'share':
       return <Path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" {...p} />;
+    case 'download':
+      return <Path d="M12 3v12M7 10l5 5 5-5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" {...p} />;
+    case 'info':
+      return (
+        <>
+          <Circle cx={12} cy={12} r={9} {...p} />
+          <Path d="M12 11v5M12 8h.01" {...p} />
+        </>
+      );
   }
 }
