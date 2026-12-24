@@ -1,3 +1,5 @@
+import { PasteSharedCardScreen } from '@/features/share/screens/PasteSharedCardScreen';
+
 import { BrandDetailScreen } from './screens/BrandDetailScreen';
 import { CardOverlayScreen } from './screens/CardOverlayScreen';
 import { ChooseBrandScreen } from './screens/ChooseBrandScreen';
@@ -15,4 +17,5 @@ export const TEST_ROUTES = {
   'add/index': ChooseBrandScreen,
   'add/new-brand': NewBrandScreen,
   'add/manual': ManualEntryScreen,
+  'add/paste': PasteSharedCardScreen,
 };

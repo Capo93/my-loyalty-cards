@@ -55,4 +55,4 @@ Le carte stanno sul dispositivo e, se la sync è attiva, in una cartella privata
 - [[GH-10-d12-selettore-expo-file-system]]
 
 ## Related
-[[GH-3-sync-cloud]] · [[architettura-app]]
+[[GH-3-sync-cloud]] · [[architettura-app]] · [[GH-11-condivisione-carta]] (riusa `planImport` per la carta incollata)

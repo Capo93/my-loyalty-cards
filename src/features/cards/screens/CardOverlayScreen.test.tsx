@@ -2,13 +2,16 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 import { Dimensions } from 'react-native';
 
+import { parseShareMessage } from '@/features/share/shareCode';
 import { confirm } from '@/services/confirm';
+import { shareText } from '@/services/shareText';
 
 import { useCardsStore } from '../store/useCardsStore';
 import { makeCard, resetStore } from '../testUtils';
 import { TEST_ROUTES } from '../testRoutes';
 
 jest.mock('@/services/confirm', () => ({ confirm: jest.fn() }));
+jest.mock('@/services/shareText', () => ({ shareText: jest.fn(() => Promise.resolve('shared')) }));
 const mockConfirm = jest.mocked(confirm);
 
 describe('Carta in sovraimpressione', () => {
@@ -99,5 +102,38 @@ describe('Carta in sovraimpressione', () => {
     await waitFor(() => expect(useCardsStore.getState().cards.map((x) => x.alias)).toEqual(['A']));
     await waitFor(() => expect(screen.queryByLabelText(/Scorri per le altre carte/)).toBeNull());
     expect(screen.getByText('A')).toBeOnTheScreen();
+  });
+
+  it('Condividi invia un messaggio con i dati della carta, senza alias', async () => {
+    const card = makeCard({ brandId: 'cinema-lux', alias: 'Personale', number: '4006 3813' });
+    resetStore([card]);
+    await renderRouter(TEST_ROUTES, { initialUrl: `/card/${card.id}` });
+    await fireEvent.press(screen.getByRole('button', { name: 'Condividi' }));
+
+    const [message, title] = jest.mocked(shareText).mock.calls[0]!;
+    expect(message).toContain('Codice: 4006 3813');
+    expect(message).not.toContain('Personale');
+    expect(parseShareMessage(message)).toMatchObject({ b: 'cinema-lux', n: '4006 3813' });
+    expect(title).toMatch(/^Carta /);
+  });
+
+  it('sul web senza condivisione avvisa che il messaggio è stato copiato', async () => {
+    jest.mocked(shareText).mockResolvedValueOnce('copied');
+    const card = makeCard({ brandId: 'cinema-lux' });
+    resetStore([card]);
+    await renderRouter(TEST_ROUTES, { initialUrl: `/card/${card.id}` });
+    await fireEvent.press(screen.getByRole('button', { name: 'Condividi' }));
+    expect(await screen.findByText(/Messaggio copiato/)).toBeOnTheScreen();
+  });
+
+  it('se la condivisione non riesce lo dice', async () => {
+    jest.mocked(shareText).mockRejectedValueOnce(new Error('rotto'));
+    const card = makeCard({ brandId: 'cinema-lux' });
+    resetStore([card]);
+    await renderRouter(TEST_ROUTES, { initialUrl: `/card/${card.id}` });
+    await fireEvent.press(screen.getByRole('button', { name: 'Condividi' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Non è stato possibile condividere la carta. Riprova.',
+    );
   });
 });

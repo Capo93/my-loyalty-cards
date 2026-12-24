@@ -13,6 +13,7 @@ interface TextFieldProps extends Pick<
   | 'maxLength'
   | 'onSubmitEditing'
   | 'returnKeyType'
+  | 'multiline'
 > {
   label: string;
   /** Testo grigio accanto all'etichetta, es. "(facoltativo)". */
@@ -51,6 +52,7 @@ export function TextField({
         style={[
           styles.input,
           large && styles.inputLarge,
+          inputProps.multiline && styles.multiline,
           highlighted && styles.highlighted,
           error ? styles.errorBorder : null,
         ]}
@@ -85,6 +87,11 @@ const styles = StyleSheet.create({
     ...TYPOGRAPHY.bodySemiBold,
     fontSize: 17,
     letterSpacing: 1.5,
+  },
+  multiline: {
+    minHeight: SIZES.input * 3,
+    paddingVertical: SPACING.md,
+    textAlignVertical: 'top',
   },
   highlighted: { borderWidth: 2, borderColor: COLORS.accent },
   errorBorder: { borderColor: COLORS.danger },

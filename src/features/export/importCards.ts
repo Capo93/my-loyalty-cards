@@ -44,6 +44,8 @@ export interface ImportPlan {
   skipped: number;
   /** Carte ripetute nel file stesso (stesso brand e codice): si aggiungono una volta sola. */
   repeated: number;
+  /** Id del brand locale (o nuovo) per ogni id di brand del file. */
+  brandIds: Record<string, string>;
   unreadable: number;
 }
 
@@ -136,6 +138,7 @@ export function planImport(
     added: cards.length,
     skipped,
     repeated,
+    brandIds: Object.fromEntries(brandMap),
     unreadable: incoming.unreadable,
   };
 }
