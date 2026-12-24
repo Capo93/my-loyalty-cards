@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 
 import { useCardsStore } from '@/features/cards/store/useCardsStore';
 import { shareTextFile, ShareUnavailableError } from '@/services/shareFile';
@@ -12,8 +12,12 @@ export function useExportCards() {
   const cardCount = useCardsStore((s) => s.cards.length);
   const [status, setStatus] = useState<ExportStatus>('idle');
   const [message, setMessage] = useState<string | null>(null);
+  // Due tap prima del re-render aprirebbero due pannelli (su Android il secondo fallisce).
+  const inFlight = useRef(false);
 
   const exportCards = useCallback(async () => {
+    if (inFlight.current) return;
+    inFlight.current = true;
     setStatus('exporting');
     setMessage(null);
     const now = new Date();
@@ -34,6 +38,8 @@ export function useExportCards() {
           ? 'La condivisione dei file non è disponibile su questo dispositivo.'
           : 'Non è stato possibile esportare le carte. Riprova.',
       );
+    } finally {
+      inFlight.current = false;
     }
   }, []);
 

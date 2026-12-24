@@ -4,7 +4,7 @@ import { renderRouter } from 'expo-router/testing-library';
 import { TEST_ROUTES } from '@/features/cards/testRoutes';
 import { TEST_BRANDS } from '@/features/cards/testFixtures';
 import { makeCard, resetStore } from '@/features/cards/testUtils';
-import { shareTextFile } from '@/services/shareFile';
+import { shareTextFile, ShareUnavailableError } from '@/services/shareFile';
 
 import { useSyncStore } from '../store/useSyncStore';
 import { syncController } from '../syncController';
@@ -88,6 +88,16 @@ describe('SettingsScreen', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Esporta carte' }));
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'Non è stato possibile esportare le carte. Riprova.',
+    );
+  });
+
+  it('spiega se la condivisione dei file non è disponibile', async () => {
+    resetStore([makeCard({ brandId: TEST_BRANDS[0]!.id })]);
+    mockShare.mockRejectedValueOnce(new ShareUnavailableError());
+    await renderRouter(routes, { initialUrl: '/settings' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Esporta carte' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'La condivisione dei file non è disponibile su questo dispositivo.',
     );
   });
 });

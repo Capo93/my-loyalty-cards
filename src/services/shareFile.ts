@@ -22,9 +22,9 @@ export class ShareUnavailableError extends Error {}
 export async function shareTextFile(file: SharedTextFile): Promise<void> {
   if (!(await Sharing.isAvailableAsync())) throw new ShareUnavailableError();
   const target = new File(Paths.cache, file.name);
-  if (target.exists) target.delete();
-  target.create();
-  target.write(file.content);
+  target.create({ overwrite: true });
+  // In expo-file-system 58 write() è asincrona: il pannello deve ricevere il file già scritto.
+  await target.write(file.content);
   await Sharing.shareAsync(target.uri, {
     mimeType: file.mimeType,
     UTI: file.uti,

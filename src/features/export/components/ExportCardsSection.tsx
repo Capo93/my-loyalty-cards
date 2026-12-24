@@ -28,7 +28,11 @@ export function ExportCardsSection() {
         onPress={() => void exportCards()}
       />
       {status === 'error' && message ? (
-        <Text style={[styles.text, styles.error]} accessibilityRole="alert">
+        <Text
+          style={[styles.text, styles.error]}
+          accessibilityRole="alert"
+          accessibilityLiveRegion="polite"
+        >
           {message}
         </Text>
       ) : null}
