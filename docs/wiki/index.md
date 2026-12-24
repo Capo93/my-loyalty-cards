@@ -6,7 +6,7 @@ description: Catalogo della wiki del progetto my-loyalty-cards.
 
 # Wiki — my-loyalty-cards
 
-Tutte le pagine sono `status: draft`: generate da un agente e in attesa di revisione umana. Storico: [[log]].
+Le pagine sono `status: draft` (generate da un agente, in attesa di revisione umana) salvo quelle `status: done` con `verified` umano, oggi [[GH-8-d6-targa-logo-larga]], [[GH-8-d7-brandfetch-brand-api]], [[GH-8-d8-colore-dai-pixel-e-dal-sito]] e [[GH-8-d9-correzioni-manuali-catalogo]]. Storico: [[log]].
 
 ## Architecture
 - [[architettura-app]]: struttura dell'app, rotte, dati e persistenza.
@@ -44,12 +44,19 @@ Tutte le pagine sono `status: draft`: generate da un agente e in attesa di revis
 - [[GH-8-d7-brandfetch-brand-api]]
 - [[GH-8-d8-colore-dai-pixel-e-dal-sito]]
 - [[GH-8-d9-correzioni-manuali-catalogo]]
+- [[GH-10-d1-expo-sharing-e-file-system]]
+- [[GH-10-d2-formato-del-sync-senza-tombstone]]
+- [[GH-10-d3-sezione-sempre-visibile]]
+- [[GH-10-d4-nome-file-con-secondi]]
+- [[GH-10-d5-nessun-feature-flag]]
+- [[GH-10-d6-senza-config-plugin-expo-sharing]]
 
 ## Features
 - [[GH-1-init-progetto]]: prima versione dell'app ([[implementation-report]]).
 - [[GH-3-sync-cloud]]: sincronizzazione con iCloud e Google Drive; il report è nella cartella della feature.
 - [[GH-4-catalogo-brand]]: catalogo dei brand con logo e colore; il report è nella cartella della feature.
 - [[GH-8-testflight-logo-brand]]: logo, icone, splash, loghi brand più grandi (185 loghi), colori del catalogo da Brandfetch e dai loghi, scorciatoia nuova carta per TestFlight; il report è nella cartella della feature.
+- [[GH-10-export-carte]]: export delle carte in un file JSON con il pannello di condivisione, da Impostazioni; il report è nella cartella della feature.
 
 ## Knowledge base del team
 La KB locale è in `docs/kb` (formato OKF, contenuti non verificati, [[GH-1-d4-kb-locale-non-verificata]]).
