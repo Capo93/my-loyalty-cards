@@ -5,6 +5,7 @@ import { Button } from '@/components/Button';
 import { IconButton } from '@/components/IconButton';
 import { Screen } from '@/components/Screen';
 import { TopBar } from '@/components/TopBar';
+import { ExportCardsSection } from '@/features/export/components/ExportCardsSection';
 import { CLOUD_PROVIDER_LABEL } from '@/services/cloudAccount';
 import { confirm } from '@/services/confirm';
 import { COLORS, RADII, SIZES, SPACING, TYPOGRAPHY } from '@/theme';
@@ -92,6 +93,8 @@ export function SettingsScreen() {
         {provider ? ` ${provider}` : ' cloud'}, in una cartella privata dell’app non visibile nei
         tuoi file. Nessun dato passa dai nostri server.
       </Text>
+
+      <ExportCardsSection />
 
       {provider ? (
         <Button
