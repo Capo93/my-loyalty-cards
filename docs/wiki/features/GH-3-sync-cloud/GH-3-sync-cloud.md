@@ -2,9 +2,9 @@
 title: GH-3 — Sincronizzazione con iCloud e Google Drive
 type: feature
 status: draft
-sources: [GH-3]
+sources: [GH-3, GH-10]
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-24
 tags: [feature, GH-3, sync, icloud, google-drive]
 description: Sincronizzazione facoltativa e offline-first delle carte con il cloud personale dell'utente (iCloud su iOS, Google Drive appDataFolder su Android).
 ---
@@ -23,8 +23,9 @@ Con i soli dati locali ([[GH-1-init-progetto]]), chi reinstalla l'app o cambia t
   - interruttore "Sincronizza con iCloud" o "Sincronizza con Google Drive";
   - stato e ora dell'ultima sincronizzazione;
   - "Sincronizza ora";
-  - "Elimina dati dal cloud", con conferma;
-  - nota sulla privacy.
+  - "Elimina dati dal cloud", con conferma, dentro la sezione Sincronizzazione (spostato da [[GH-10-export-carte]]);
+  - nota sulla privacy;
+  - sezione "Export e import", aggiunta da [[GH-10-export-carte]].
 - **Primo avvio:** la sync è spenta. Attivarla su Android avvia il login Google con il solo scope `drive.appdata`. Se l'utente nega il permesso, la schermata lo dice ([[GH-3-d3-ripristino-con-consenso]]).
 - **Quando si sincronizza:** all'avvio, al ritorno in primo piano e 2 secondi dopo l'ultima modifica locale. Una sola sync alla volta; quelle richieste nel frattempo vengono accodate.
 - **Offline o senza account:** l'app funziona solo in locale e le Impostazioni mostrano l'errore. I dati locali non vengono mai toccati da un errore del cloud.

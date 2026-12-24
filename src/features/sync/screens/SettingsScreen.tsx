@@ -5,6 +5,7 @@ import { Button } from '@/components/Button';
 import { IconButton } from '@/components/IconButton';
 import { Screen } from '@/components/Screen';
 import { TopBar } from '@/components/TopBar';
+import { ExportImportSection } from '@/features/export/components/ExportImportSection';
 import { CLOUD_PROVIDER_LABEL } from '@/services/cloudAccount';
 import { confirm } from '@/services/confirm';
 import { COLORS, RADII, SIZES, SPACING, TYPOGRAPHY } from '@/theme';
@@ -78,6 +79,13 @@ export function SettingsScreen() {
                 onPress={() => void syncController.sync()}
               />
             ) : null}
+            <Button
+              label="Elimina dati dal cloud"
+              variant="neutral"
+              icon="trash"
+              disabled={busy}
+              onPress={() => void onDelete()}
+            />
           </>
         ) : (
           <Text style={styles.status}>
@@ -93,15 +101,7 @@ export function SettingsScreen() {
         tuoi file. Nessun dato passa dai nostri server.
       </Text>
 
-      {provider ? (
-        <Button
-          label="Elimina dati dal cloud"
-          variant="neutral"
-          icon="trash"
-          disabled={busy}
-          onPress={() => void onDelete()}
-        />
-      ) : null}
+      <ExportImportSection />
     </Screen>
   );
 }

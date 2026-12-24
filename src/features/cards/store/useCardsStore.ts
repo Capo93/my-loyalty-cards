@@ -27,6 +27,8 @@ interface CardsState {
   addCard: (input: NewCardInput) => LoyaltyCard;
   updateCard: (id: string, patch: CardPatch) => void;
   deleteCard: (id: string) => void;
+  /** Aggiunge brand e carte importati da un file (già validati e senza doppioni, issue #10). */
+  addImported: (data: Pick<SyncedCardsData, 'customBrands' | 'cards'>) => void;
   /** Sostituisce i dati con il risultato di una sincronizzazione (già unito e validato). */
   applySynced: (data: SyncedCardsData) => void;
 }
@@ -159,6 +161,12 @@ export const useCardsStore = create<CardsState>()(
         set({
           cards: get().cards.filter((c) => c.id !== id),
           deletedCards: { ...get().deletedCards, [id]: new Date().toISOString() },
+        }),
+
+      addImported: ({ customBrands, cards }) =>
+        set({
+          customBrands: [...get().customBrands, ...customBrands],
+          cards: [...get().cards, ...cards],
         }),
 
       applySynced: ({ customBrands, cards, deletedCards }) =>
