@@ -10,7 +10,10 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.wavelop.myloyaltycards",
       "appleTeamId": "C83X53A764",
-      "buildNumber": "4"
+      "buildNumber": "4",
+      "infoPlist": {
+        "LSApplicationCategoryType": "public.app-category.shopping"
+      }
     },
     "android": {
       "versionCode": 4,
@@ -29,6 +32,7 @@
     },
     "scheme": "myloyaltycards",
     "plugins": [
+      "./plugins/withXcodeIdentity",
       "expo-router",
       "expo-font",
       [
