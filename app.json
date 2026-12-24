@@ -29,6 +29,7 @@
     },
     "scheme": "myloyaltycards",
     "plugins": [
+      "./plugins/withXcodeIdentity",
       "expo-router",
       "expo-font",
       [
